@@ -1,0 +1,967 @@
+{
+  "schema": 1,
+  "class_code": "nec",
+  "priority": 2,
+  "deferred": false,
+  "source_inventory_sha256": "11b24a3fc8d01529146304b770a44fbf3c2b38f016a39fe0163bf4573bef7b2f",
+  "fixture_policy": "Record learned skills/equipment/synergies; separate loadouts or sessions when prerequisites conflict",
+  "family_classification": "Table-based scheduling hint, requires per-skill review",
+  "skills": [
+    {
+      "skill_id": 66,
+      "skill": "Amplify Damage",
+      "proposed_family": "state",
+      "required_cases": [
+        "self_or_ally",
+        "refresh",
+        "expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "partial_original_curse_start_area_and_target_overlays_headless_lifecycle_verified",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-amplify-damage-original-analysis-2026-11-30.md",
+      "prior_individual_evidence": null,
+      "execution_readiness": "curse_cast_area_target_overlay_sampled_expiry_and_gpu_pending",
+      "resource_paths": [
+        "data/global/missiles/CurseArea.dcc",
+        "data/global/missiles/CurseCast.dcc",
+        "data/global/overlays/CurseAmplifyDamageEffect.dcc",
+        "data/global/overlays/CurseHit.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "observed_private_desktop_minimized_curse_overlays_partial",
+      "individual_runtime_evidence": "tools/original-observer/necromancer-amplify-original-draw-2026-11-30.json",
+      "validation_evidence": "tools/original-observer/necromancer-amplify-validation-2026-11-30/validation.json",
+      "individual_progress": "Original run20261130-100731-13919af7 used prepared target18 and selected target18. Captured cursecast class147, cursecenter191, curseamplifydamage181, plus target overlays69/128. Added CltSt18 cursecast presentation and deferred Amplify persistent marker until cast stage. Target attribution and DCC/backend pixel parity remain partial. Validation totals:41 core +36 observer =77 passed."
+    },
+    {
+      "skill_id": 67,
+      "skill": "Teeth",
+      "proposed_family": "missile",
+      "required_cases": [
+        "cast",
+        "direction",
+        "hit_or_expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "partial_original_flight_and_impact_resource_lifecycle_verified",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-teeth-impact-original-analysis-2026-11-30.md",
+      "prior_individual_evidence": "docs/necromancer-teeth-presentation-analysis-2026-11-24.md",
+      "execution_readiness": "flight_and_impact_sampled_identity_attribution_exact_timing_and_gpu_pending",
+      "resource_paths": [
+        "data/global/missiles/BoneCast.dcc",
+        "data/global/missiles/teethMissile.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "observed_private_desktop_minimized_flight_and_impact_partial",
+      "individual_runtime_evidence": "tools/original-observer/necromancer-teeth-original-draw-2026-11-30.json",
+      "validation_evidence": "tools/original-observer/necromancer-teeth-validation-2026-11-30/validation.json",
+      "individual_progress": "756 original Teeth draws in 36 closed batches of 21; SC mode observed; frames clamp at29, unique direction56 relative trajectory supports .75 subtile/tick. Fixed native speed and fp16 movement. Native collector passed; outer capture failed after original exit. Impact204 and final GPU parity remain unverified. Follow-up compares all21 lanes across399 pre-clamp original draws using production directions and one-to-one matching within2.01px per axis; authoritative fan reuse regression passed. No new original capture or impact parity claim. Prepared native class19 target:run20261130-095642-fe9261ec observed18 teethexplode draws atframes2,4,6..11. Spawn returned15, client selected16; no identity attribution. Added required_id lock; retry failed before world entry, so only unit tested. 13 core +35 observer tests passed.",
+      "individual_fan_validation_evidence": "tools/original-observer/necromancer-teeth-validation-2026-11-30/fan-followup-validation.json",
+      "individual_impact_attempt_evidence": "tools/original-observer/necromancer-teeth-validation-2026-11-30/impact-attempt.json",
+      "individual_impact_evidence": "tools/original-observer/necromancer-teeth-impact-original-draw-2026-11-30.json",
+      "individual_impact_validation_evidence": "tools/original-observer/necromancer-teeth-impact-validation-2026-11-30/validation.json"
+    },
+    {
+      "skill_id": 68,
+      "skill": "Bone Armor",
+      "proposed_family": "state",
+      "required_cases": [
+        "self_or_ally",
+        "refresh",
+        "expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "partial_original_birth_phase_early_hit_and_depletion_verified",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-bone-armor-hit-cleanup-analysis-2026-11-26.md",
+      "prior_individual_evidence": "docs/necromancer-bone-armor-presentation-analysis-2026-11-24.md",
+      "execution_readiness": "birth_phase_early_damage_and_depletion_sampled_recast_single_pair_gpu_pending",
+      "resource_paths": [
+        "data/global/overlays/BoneShieldBack.dcc",
+        "data/global/overlays/BoneShieldEmerge.dcc",
+        "data/global/overlays/BoneShieldFront.dcc",
+        "data/global/overlays/null.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "observed_private_desktop_minimized_early_hit_and_depletion_partial",
+      "individual_runtime_evidence": "tools/original-observer/necromancer-bone-armor-hit-evidence-2026-11-26.json",
+      "individual_progress": "Retains prior birth/47 triple-phase batch evidence. Added natural-combat private-desktop cases: 56 armor draws with16 live-body empty batches after disappearance; second native collector passed with87 armor draws and555 client feedback samples, but outer failed after original exit. Actual fixed pool53760->19632, native count3->2, then state/list/overlays cleared. Fixed early-hit removal to match newest front/back or mode4 continuation while preserving null timers. Per-hit attribution, stable one-pair, recast and GPU remain unverified.",
+      "validation_evidence": "tools/original-observer/necromancer-bone-armor-hit-validation-2026-11-26/validation.json",
+      "individual_capture_attempt_history": "docs/necromancer-bone-armor-animation-chain-analysis-2026-11-26.md",
+      "individual_birth_evidence": "tools/original-observer/necromancer-bone-armor-original-draw-2026-11-26.json"
+    },
+    {
+      "skill_id": 69,
+      "skill": "Skeleton Mastery",
+      "proposed_family": "passive",
+      "required_cases": [
+        "state_and_equipment"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "not_compared_in_class_batch",
+      "batch_evidence": null,
+      "comparison_evidence": null,
+      "prior_individual_evidence": null,
+      "execution_readiness": "needs_fixture_and_family_collector",
+      "resource_paths": [],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass"
+    },
+    {
+      "skill_id": 70,
+      "skill": "Raise Skeleton",
+      "proposed_family": "summon",
+      "required_cases": [
+        "create",
+        "activity",
+        "despawn"
+      ],
+      "runtime_status": "original_hidden_d2gfx_observed_with_cleanup_warning",
+      "observation_mode": "hidden_minimized_d2gfx_callchain",
+      "comparison_status": "original_summon_transition_observed_birth_sequence_fixed",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-skeleton-original-d2gfx-capture-2026-11-25.md",
+      "prior_individual_evidence": "core/src/test/java/com/riiablo/engine/server/NecromancerSummonIntegrationTest.java",
+      "execution_readiness": "birth_activity_trace_observed_despawn_pending",
+      "resource_paths": [
+        "data/global/missiles/BloodLarge01.dcc",
+        "data/global/missiles/BloodLarge02.dcc",
+        "data/global/missiles/CorpseExplodeGuts.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass"
+    },
+    {
+      "skill_id": 71,
+      "skill": "Dim Vision",
+      "proposed_family": "state",
+      "required_cases": [
+        "self_or_ally",
+        "refresh",
+        "expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "necromancer_target_state_and_overlay_regression_passed",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-dim-vision-presentation-analysis-2026-11-25.md",
+      "prior_individual_evidence": "core/src/test/java/com/riiablo/engine/server/NecromancerCurseIntegrationTest.java",
+      "execution_readiness": "riiablo_state_overlay_ai_validated_original_runtime_pending",
+      "resource_paths": [
+        "data/global/missiles/CurseArea.dcc",
+        "data/global/missiles/CurseCast.dcc",
+        "data/global/overlays/CurseDimVisionEffect.dcc",
+        "data/global/overlays/CurseHit.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass"
+    },
+    {
+      "skill_id": 72,
+      "skill": "Weaken",
+      "proposed_family": "state",
+      "required_cases": [
+        "self_or_ally",
+        "refresh",
+        "expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "partial_original_weaken_area_and_cast_target_overlay_staging_verified",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-weaken-original-analysis-2026-11-30.md",
+      "prior_individual_evidence": null,
+      "execution_readiness": "correct_route_and_target_stage_verified_expiry_and_gpu_pending",
+      "resource_paths": [
+        "data/global/missiles/CurseArea.dcc",
+        "data/global/missiles/CurseCast.dcc",
+        "data/global/overlays/CurseHit.dcc",
+        "data/global/overlays/CurseWeakenEffect.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "observed_private_desktop_minimized_weaken_partial",
+      "individual_runtime_evidence": "tools/original-observer/necromancer-weaken-original-draw-2026-11-30.json",
+      "validation_evidence": "tools/original-observer/necromancer-weaken-validation-2026-11-30/validation.json",
+      "individual_progress": "Route bug fixed: prior entry pointed to amplify-d2gfx/skill66. New route tests job and worker selection. run20261130-153647-f8708612 correctly sampled class183=812, class181=0; target17 spawned and selected; D2Gfx collector passed5276, outer failed after game exit. Added Weaken cast-stage overlay deferral; 41core+7D2GS+39observer tests passed."
+    },
+    {
+      "skill_id": 73,
+      "skill": "Poison Dagger",
+      "proposed_family": "action_or_target",
+      "required_cases": [
+        "cast",
+        "direction",
+        "hit_or_expiry",
+        "target_and_equipment_preconditions"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "partial_original_equipped_A1_metadata_and_headless_integer_attack_clock_verified",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-poison-dagger-original-analysis-2026-11-30.md",
+      "prior_individual_evidence": "docs/necromancer-client-fixes-2026-11-01.md",
+      "execution_readiness": "equipped_attack_sampled_poison_palette_hit_attribution_two_resource_mappings_and_gpu_pending",
+      "resource_paths": [
+        "data/global/chars/NE/cof/NEA11HT.cof",
+        "data/global/chars/NE/LG/NELGlitA11hs.dcc",
+        "data/global/chars/NE/TR/NETRlitA11hs.dcc",
+        "data/global/chars/NE/RA/NERAlitA11ht.dcc",
+        "data/global/chars/NE/S1/NES1litA11hs.dcc",
+        "data/global/chars/NE/HD/NEHDlitA11hs.dcc",
+        "data/global/chars/NE/LA/NELAlitA11hs.dcc",
+        "data/global/chars/NE/S2/NES2litA11hs.dcc",
+        "data/global/chars/NE/RH/NERHdgrA11ht.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "observed_private_desktop_minimized_equipped_dagger_A1_partial",
+      "validation_evidence": "tools/original-observer/necromancer-poison-dagger-original-validation-2026-11-30/validation.json",
+      "individual_progress": "Prior cursor aiming/retarget fix retained. Original run20261130-180501-99632155: legal RARM dgr fixture; spawned and selected target22; playerA1 mode7,220 layer entries,10 metadata components;8 candidate DCC resources resolved and2(SH/S3) unresolved. Collector passed5341; outer failed after game exit, cleanup confirmed. Fixed skill73 A1 float frame15 skip by following authoritative AnimData cursor. Actual Player/equipment dgr307 and dir256 clocks, idle exit and controlled rate/hold/seek verified.33 core+7 separate D2GS+43 observer=83 passed. Poison palette, exact hit/kill attribution and final pixels remain unverified.",
+      "individual_runtime_evidence": "tools/original-observer/necromancer-poison-dagger-original-draw-2026-11-30.json",
+      "prior_targeting_evidence": "docs/necromancer-poison-dagger-targeting-analysis-2026-11-30.md",
+      "prior_targeting_validation_evidence": "tools/original-observer/necromancer-poison-dagger-targeting-validation-2026-11-30/validation.json",
+      "unresolved_resource_candidates": [
+        "data/global/chars/NE/SH/NESHlitA11hs.dcc",
+        "data/global/chars/NE/S3/NES3litA11ht.dcc"
+      ]
+    },
+    {
+      "skill_id": 74,
+      "skill": "Corpse Explosion",
+      "proposed_family": "missile",
+      "required_cases": [
+        "cast",
+        "direction",
+        "hit_or_expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "partial_original_flame_fragment_and_light_carrier_reconstructed_direction_pixels_and_gpu_open",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-corpse-explosion-light-followup-2026-12-01.md",
+      "prior_individual_evidence": "core/src/test/java/com/riiablo/presentation/NecromancerExplosionPresentationTest.java",
+      "execution_readiness": "relative_blood_motion_and_light_carrier_headless_validated_direction_pixels_original_cleanup_and_gpu_open",
+      "resource_paths": [
+        "data/global/missiles/BloodLarge01.dcc",
+        "data/global/missiles/BloodLarge02.dcc",
+        "data/global/missiles/CorpseExplodeGuts.dcc",
+        "data/global/missiles/ExpArrowExplode.dcc",
+        "data/global/missiles/null.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "partial_cast_and_effect_observed_session_exit_warning",
+      "individual_runtime_evidence": "tools/original-observer/necromancer-corpse-explosion-original-normalized-2026-11-25.json",
+      "individual_progress": "Prior original evidence run20261125-090136-9b8aee9a remains partial and had a transient non-activating restored-window setup step; current pass did not relaunch it. The trace sampled cltmissilec redlightmissile (class151) at corpse position; effective row is null.dcc with Light5 RGB(255,178,64), Range10+LevRange10. Riiablo already maps missile Light/RGB into local shader lights but omitted this carrier. Added corpse-only presentation missile C at authoritative corpse position, using row range plus skill level. Focused 26 core tests passed; D2GS unchanged. Direction pixels, GPU light blending and actual cleanup remain open.",
+      "light_followup_validation_evidence": "tools/original-observer/necromancer-corpse-explosion-light-validation-2026-12-01/validation.json",
+      "fragment_validation_evidence": "tools/original-observer/necromancer-corpse-fragment-validation-2026-11-25/validation.json"
+    },
+    {
+      "skill_id": 75,
+      "skill": "Clay Golem",
+      "proposed_family": "summon",
+      "required_cases": [
+        "create",
+        "activity",
+        "despawn"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "partial_original_birth_walk_idle_draws_and_headless_birth_replay_validated",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-clay-golem-original-draw-analysis-2026-11-26.md",
+      "prior_individual_evidence": "docs/necromancer-golem-birth-presentation-analysis-2026-11-25.md",
+      "execution_readiness": "birth_draw_sequence_sampled_attack_removal_gpu_and_motion_timing_pending",
+      "resource_paths": [],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "observed_minimized_d2gfx_partial",
+      "individual_runtime_evidence": "tools/original-observer/necromancer-clay-golem-original-draw-2026-11-26.json",
+      "individual_progress": "112 minimized G1 draws: stationary S1 frames 4..13, moving WL 0..7, stationary NU 0..2. Native helper passed and cleaned up; outer task failed with Original exited. Headless real skill/animation pipeline preserves birth tail and defers NecroPet follow until NU. Existing birth fix retained; no additional production animation defect confirmed.",
+      "validation_evidence": "tools/original-observer/necromancer-clay-golem-validation-2026-11-26/validation.json"
+    },
+    {
+      "skill_id": 76,
+      "skill": "Iron Maiden",
+      "proposed_family": "state",
+      "required_cases": [
+        "self_or_ally",
+        "refresh",
+        "expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "headless_curse_cast_and_Iron_Maiden_target_area_path_verified_original_draw_pending",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-iron-maiden-client-analysis-2026-12-01.md",
+      "prior_individual_evidence": null,
+      "execution_readiness": "headless_cltst18_cltdo30_and_specific_target_resource_verified_original_capture_pending",
+      "resource_paths": [
+        "data/global/missiles/CurseArea.dcc",
+        "data/global/missiles/CurseCast.dcc",
+        "data/global/overlays/CurseHit.dcc",
+        "data/global/overlays/CurseIronMaidenEffect.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "three_capture_attempts_stopped_before_skill_draw",
+      "individual_capture_attempt_evidence": "tools/original-observer/necromancer-iron-maiden-validation-2026-12-01/validation.json",
+      "validation_evidence": "tools/original-observer/necromancer-iron-maiden-validation-2026-12-01/validation.json",
+      "individual_progress": "Added allow-listed private-desktop skill76 route, CXNecro fixture and existing-target fallback. 30 observer +46 core tests passed. Headless production callbacks emit cursecast, cursecenter and curseironmaiden. Original attempts20261201-063540-36d31a62 and20261201-064047-80ee4cb4 failed during target-helper preparation (30s deadline, then Win32 5 attach denial). Attempt20261201-070153-136652e2 avoided the helper but found no screen-visible living monster; sampler saw NE/NU only, skill input was not sent, and D2Gfx returned0 events. All owned originals closed; broker ready. Original animation and GPU parity remain pending."
+    },
+    {
+      "skill_id": 77,
+      "skill": "Terror",
+      "proposed_family": "state",
+      "required_cases": [
+        "self_or_ally",
+        "refresh",
+        "expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "headless_curse_cast_and_Terror_target_area_path_verified_original_draw_pending",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-terror-client-analysis-2026-12-01.md",
+      "prior_individual_evidence": null,
+      "execution_readiness": "headless_cltst18_cltdo30_and_specific_target_resource_verified_original_capture_pending",
+      "resource_paths": [
+        "data/global/missiles/CurseArea.dcc",
+        "data/global/missiles/CurseCast.dcc",
+        "data/global/overlays/CurseHit.dcc",
+        "data/global/overlays/CurseTerrorEffect.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "not_run_for_terror_original_capture",
+      "validation_evidence": "tools/original-observer/necromancer-terror-validation-2026-12-01/validation.json",
+      "individual_progress": "Added headless Terror callback coverage:47 focused core tests passed. Production emits cursecast, preserves native InitSteps, creates cursecenter and emits curseterror. No original run for Terror yet; D2Gfx frame/direction/GPU parity remain pending."
+    },
+    {
+      "skill_id": 78,
+      "skill": "Bone Wall",
+      "proposed_family": "summon",
+      "required_cases": [
+        "create",
+        "activity",
+        "despawn"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "partial_original_birth_idle_draws_and_headless_sequence_clock_direction_verified",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-bone-wall-original-draw-analysis-2026-11-30.md",
+      "prior_individual_evidence": "docs/bone-prison-background-comparison-2026-11-19.md",
+      "execution_readiness": "birth_idle_sampled_death_expiry_stagger_and_gpu_pending",
+      "resource_paths": [],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "observed_private_desktop_minimized_birth_idle_partial",
+      "individual_runtime_evidence": "tools/original-observer/necromancer-bone-wall-original-draw-2026-11-30.json",
+      "validation_evidence": "tools/original-observer/necromancer-bone-wall-validation-2026-11-30/validation.json",
+      "individual_progress": "Original run20261130-094136-ed98815e:482 BW/TR draws, S1 frames0..23(212 draws), NU frame0(270 draws), export cell direction0. Native collector passed5332 events; outer failed after original exit, cleanup confirmed. Added S1->NU sequence and direction0 for wall S1/NU. No claim on maker timing, unique segment count, DT/DD, expiry or GPU parity. Headless18 core +7 D2GS +33 observer tests passed; birth frame15 float skip fixed by integer authoritative cursor."
+    },
+    {
+      "skill_id": 79,
+      "skill": "Golem Mastery",
+      "proposed_family": "passive",
+      "required_cases": [
+        "state_and_equipment"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "not_compared_in_class_batch",
+      "batch_evidence": null,
+      "comparison_evidence": null,
+      "prior_individual_evidence": null,
+      "execution_readiness": "needs_fixture_and_family_collector",
+      "resource_paths": [],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass"
+    },
+    {
+      "skill_id": 80,
+      "skill": "Raise Skeletal Mage",
+      "proposed_family": "summon",
+      "required_cases": [
+        "create",
+        "activity",
+        "despawn"
+      ],
+      "runtime_status": "original_hidden_d2gfx_observed_with_cleanup_warning",
+      "observation_mode": "hidden_minimized_d2gfx_callchain",
+      "comparison_status": "original_mage_summon_transition_observed_shared_birth_sequence",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-skeleton-mage-original-d2gfx-capture-2026-11-25.md",
+      "prior_individual_evidence": "core/src/test/java/com/riiablo/engine/server/NecromancerSummonIntegrationTest.java",
+      "execution_readiness": "birth_activity_trace_observed_despawn_pending",
+      "resource_paths": [
+        "data/global/missiles/BloodLarge01.dcc",
+        "data/global/missiles/BloodLarge02.dcc",
+        "data/global/missiles/CorpseExplodeGuts.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass"
+    },
+    {
+      "skill_id": 81,
+      "skill": "Confuse",
+      "proposed_family": "state",
+      "required_cases": [
+        "self_or_ally",
+        "refresh",
+        "expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "headless_curse_cast_and_Confuse_target_area_path_verified_original_draw_pending",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-confuse-client-analysis-2026-12-01.md",
+      "prior_individual_evidence": null,
+      "execution_readiness": "headless_cltst18_cltdo30_and_specific_target_resource_verified_original_capture_pending",
+      "resource_paths": [
+        "data/global/missiles/CurseArea.dcc",
+        "data/global/missiles/CurseCast.dcc",
+        "data/global/overlays/CurseConfuseEffect.dcc",
+        "data/global/overlays/CurseHit.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "not_run_for_confuse_original_capture",
+      "validation_evidence": "tools/original-observer/necromancer-confuse-validation-2026-12-01/validation.json",
+      "individual_progress": "Added headless Confuse callback coverage:48 focused core tests passed. Production preserves SrvDo61 while client emits cursecast, cursecenter and curseconfuse. No original run for Confuse yet; D2Gfx frame/direction/GPU parity remain pending."
+    },
+    {
+      "skill_id": 82,
+      "skill": "Life Tap",
+      "proposed_family": "state",
+      "required_cases": [
+        "self_or_ally",
+        "refresh",
+        "expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "not_compared_in_class_batch",
+      "batch_evidence": null,
+      "comparison_evidence": null,
+      "prior_individual_evidence": null,
+      "execution_readiness": "needs_fixture_and_family_collector",
+      "resource_paths": [
+        "data/global/missiles/CurseArea.dcc",
+        "data/global/missiles/CurseCast.dcc",
+        "data/global/overlays/CurseHit.dcc",
+        "data/global/overlays/CurseRevVampireHit.dcc",
+        "data/global/overlays/CurseReverseVampireEffect.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass"
+    },
+    {
+      "skill_id": 83,
+      "skill": "Poison Explosion",
+      "proposed_family": "missile",
+      "required_cases": [
+        "cast",
+        "direction",
+        "hit_or_expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "partial_original_cloud_motion_frame_replay_and_burst_residue_fixed_light_and_gpu_gaps_open",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-poison-explosion-original-draw-analysis-2026-11-25.md",
+      "prior_individual_evidence": "core/src/test/java/com/riiablo/presentation/NecromancerExplosionPresentationTest.java",
+      "execution_readiness": "original_poison_draw_captured_sampled_cloud_motion_and_animation_replayed",
+      "resource_paths": [
+        "data/global/missiles/CorpseExplodeGutsPoison.dcc",
+        "data/global/missiles/PoisonSmokePuff.dcc",
+        "data/global/missiles/PoisonSparks.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "partial_cast_and_effect_observed_session_exit_warning",
+      "individual_runtime_evidence": "tools/original-observer/necromancer-poison-explosion-original-draw-2026-11-25.json",
+      "individual_progress": "37 focused tests passed; 34 original cloud samples replayed. Minimized original trace retained after debugger-handle repair; outer exit warning remains. Residue budget is reconstruction policy, not observed native cleanup.",
+      "validation_evidence": "tools/original-observer/necromancer-poison-explosion-draw-validation-2026-11-25/validation.json"
+    },
+    {
+      "skill_id": 84,
+      "skill": "Bone Spear",
+      "proposed_family": "missile",
+      "required_cases": [
+        "cast",
+        "direction",
+        "hit_or_expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "not_compared_in_class_batch",
+      "batch_evidence": null,
+      "comparison_evidence": null,
+      "prior_individual_evidence": "core/src/test/resources/original/bone-spear-1.10f.json",
+      "execution_readiness": "needs_fixture_and_family_collector",
+      "resource_paths": [
+        "data/global/missiles/BoneCast.dcc",
+        "data/global/missiles/BoneSpear.dcc",
+        "data/global/missiles/BoneSpearTrail.dcc",
+        "data/global/missiles/teethexplode.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass"
+    },
+    {
+      "skill_id": 85,
+      "skill": "BloodGolem",
+      "proposed_family": "summon",
+      "required_cases": [
+        "create",
+        "activity",
+        "despawn"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "partial_original_birth_idle_walk_draws_and_headless_birth_replay_validated",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-blood-golem-original-draw-analysis-2026-11-26.md",
+      "prior_individual_evidence": "docs/necromancer-golem-birth-presentation-analysis-2026-11-25.md",
+      "execution_readiness": "original_birth_tail_idle_walk_sampled_attack_death_gpu_and_motion_timing_pending",
+      "resource_paths": [],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "observed_minimized_d2gfx_partial",
+      "individual_runtime_evidence": "tools/original-observer/necromancer-blood-golem-original-draw-2026-11-26.json",
+      "individual_progress": "131 minimized G2/class-290 draws: S1 frames 5..15, NU 0, WL 0..7, NU 0..3. Native collector passed; outer failed on original exit with post-exit read WinError 299. Existing birth sequence validated with explicit 1.10F resources: Blood 26 ticks, Clay 32. Fixed observer SC=10 classification previously hardcoded SQ=18. Attack, hit/leech visual, death/removal and GPU parity remain open.",
+      "validation_evidence": "tools/original-observer/necromancer-blood-golem-validation-2026-11-26/validation.json"
+    },
+    {
+      "skill_id": 86,
+      "skill": "Attract",
+      "proposed_family": "state",
+      "required_cases": [
+        "self_or_ally",
+        "refresh",
+        "expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "not_compared_in_class_batch",
+      "batch_evidence": null,
+      "comparison_evidence": null,
+      "prior_individual_evidence": null,
+      "execution_readiness": "needs_fixture_and_family_collector",
+      "resource_paths": [
+        "data/global/missiles/CurseArea.dcc",
+        "data/global/missiles/CurseCast.dcc",
+        "data/global/overlays/CurseAttractHarmEffect.dcc",
+        "data/global/overlays/CurseHit.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass"
+    },
+    {
+      "skill_id": 87,
+      "skill": "Decrepify",
+      "proposed_family": "state",
+      "required_cases": [
+        "self_or_ally",
+        "refresh",
+        "expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "not_compared_in_class_batch",
+      "batch_evidence": null,
+      "comparison_evidence": null,
+      "prior_individual_evidence": null,
+      "execution_readiness": "needs_fixture_and_family_collector",
+      "resource_paths": [
+        "data/global/missiles/CurseArea.dcc",
+        "data/global/missiles/CurseCast.dcc",
+        "data/global/overlays/CurseDecrepifyEffect.dcc",
+        "data/global/overlays/CurseHit.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass"
+    },
+    {
+      "skill_id": 88,
+      "skill": "Bone Prison",
+      "proposed_family": "summon",
+      "required_cases": [
+        "create",
+        "activity",
+        "despawn"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "not_compared_in_class_batch",
+      "batch_evidence": null,
+      "comparison_evidence": null,
+      "prior_individual_evidence": "core/src/test/resources/original/bone-prison-states-1.10f.json",
+      "execution_readiness": "needs_fixture_and_family_collector",
+      "resource_paths": [],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass"
+    },
+    {
+      "skill_id": 89,
+      "skill": "Summon Resist",
+      "proposed_family": "passive",
+      "required_cases": [
+        "state_and_equipment"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "not_compared_in_class_batch",
+      "batch_evidence": null,
+      "comparison_evidence": null,
+      "prior_individual_evidence": null,
+      "execution_readiness": "needs_fixture_and_family_collector",
+      "resource_paths": [],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass"
+    },
+    {
+      "skill_id": 90,
+      "skill": "IronGolem",
+      "proposed_family": "summon",
+      "required_cases": [
+        "create",
+        "activity",
+        "despawn"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "golem_birth_sequence_and_effects_regression_passed",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-golem-birth-presentation-analysis-2026-11-25.md",
+      "prior_individual_evidence": "core/src/test/java/com/riiablo/engine/server/NecromancerGolemReviveIntegrationTest.java",
+      "execution_readiness": "riiablo_birth_and_effects_validated_original_runtime_pending",
+      "resource_paths": [
+        "data/global/overlays/AuraThornsBack.dcc",
+        "data/global/overlays/AuraThornsFront.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_capture_gap": "Original Iron Golem capture needs a reviewed identified metal ground-item deployment/target fixture; ordinary ground-target capture cannot prove SrvDo057. See docs/necromancer-fire-golem-original-draw-analysis-2026-11-26.md."
+    },
+    {
+      "skill_id": 91,
+      "skill": "Lower Resist",
+      "proposed_family": "state",
+      "required_cases": [
+        "self_or_ally",
+        "refresh",
+        "expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "not_compared_in_class_batch",
+      "batch_evidence": null,
+      "comparison_evidence": null,
+      "prior_individual_evidence": null,
+      "execution_readiness": "needs_fixture_and_family_collector",
+      "resource_paths": [
+        "data/global/missiles/CurseArea.dcc",
+        "data/global/missiles/CurseCast.dcc",
+        "data/global/overlays/CurseHit.dcc",
+        "data/global/overlays/CurseLowerResistEffect.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass"
+    },
+    {
+      "skill_id": 92,
+      "skill": "Poison Nova",
+      "proposed_family": "missile",
+      "required_cases": [
+        "cast",
+        "direction",
+        "hit_or_expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "partial_original_d2gfx_ring_and_motion_replay_validated_cast_hit_cleanup_and_gpu_gaps_open",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-poison-nova-original-draw-analysis-2026-11-26.md",
+      "prior_individual_evidence": "core/src/test/java/com/riiablo/engine/server/NecromancerPoisonNovaIntegrationTest.java",
+      "execution_readiness": "original_minimized_d2gfx_ring_and_native_motion_replayed_partial",
+      "resource_paths": [
+        "data/global/missiles/poisonNova.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "partial_minimized_d2gfx_draw_observed_outer_batch_exit_warning",
+      "individual_runtime_evidence": "tools/original-observer/necromancer-poison-nova-original-draw-2026-11-26.json",
+      "individual_progress": "719 minimized class-118 draws normalized; all distinct native ring directions covered; Poison Nova now uses native 75% fp16 motion and integer cell origin. Cast-body COF, hit timing, final cleanup and GPU blend remain unobserved.",
+      "validation_evidence": "tools/original-observer/necromancer-poison-nova-draw-validation-2026-11-26/validation.json"
+    },
+    {
+      "skill_id": 93,
+      "skill": "Bone Spirit",
+      "proposed_family": "missile",
+      "required_cases": [
+        "cast",
+        "direction",
+        "hit_or_expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "partial_original_d2gfx_motion_and_frame_replay_validated_hit_cleanup_and_gpu_gaps_open",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-bone-spirit-original-draw-analysis-2026-11-26.md",
+      "prior_individual_evidence": "core/src/test/java/com/riiablo/engine/server/NativeBoneSpiritMotionTest.java",
+      "execution_readiness": "original_minimized_d2gfx_motion_and_frame_replayed_partial",
+      "resource_paths": [
+        "data/global/missiles/BoneSpirit.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "minimized_d2gfx_draw_observed_clean_collector_no_impact_sample",
+      "individual_runtime_evidence": "tools/original-observer/necromancer-bone-spirit-original-draw-2026-11-26.json",
+      "individual_progress": "80 class-193 draws observed in a minimized run; direction 56 and all 8 BoneSpirit frames replayed. Native 75% fp16 motion and integer cell origin are now implemented. Impact class 327, cast-body COF, final cleanup and GPU blend remain unobserved.",
+      "validation_evidence": "tools/original-observer/necromancer-bone-spirit-draw-validation-2026-11-26/validation.json"
+    },
+    {
+      "skill_id": 94,
+      "skill": "FireGolem",
+      "proposed_family": "summon",
+      "required_cases": [
+        "create",
+        "activity",
+        "despawn"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "partial_original_birth_walk_idle_and_two_holyfire_layers_validated",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-fire-golem-original-draw-analysis-2026-11-26.md",
+      "prior_individual_evidence": "docs/necromancer-golem-birth-presentation-analysis-2026-11-25.md",
+      "execution_readiness": "body_birth_and_aura_frames_sampled_attack_death_gpu_and_exact_motion_pending",
+      "resource_paths": [],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "observed_minimized_d2gfx_partial",
+      "individual_runtime_evidence": "tools/original-observer/necromancer-fire-golem-original-draw-2026-11-26.json",
+      "individual_progress": "106 minimized G3/class-292 body draws; birth includes frame 15, then NU/WL. Holy Fire overlays 15/16 sampled 53 draws each across all 19 actual DCC frames (table says 12). Explicit 1.10F headless birth, granted Holy Fire and persistent dual-layer lifetime verified. Native collector cleaned up; outer task failed on original exit. Exact motion, attack/hit/death and GPU parity remain open.",
+      "validation_evidence": "tools/original-observer/necromancer-fire-golem-validation-2026-11-26/validation.json"
+    },
+    {
+      "skill_id": 95,
+      "skill": "Revive",
+      "proposed_family": "missile",
+      "required_cases": [
+        "cast",
+        "direction",
+        "hit_or_expiry"
+      ],
+      "runtime_status": "not_run_in_class_batch",
+      "observation_mode": null,
+      "comparison_status": "partial_original_burst_and_local_revive_movement_palette_mastery_fixes",
+      "batch_evidence": null,
+      "comparison_evidence": "docs/necromancer-revive-original-draw-analysis-2026-11-26.md",
+      "prior_individual_evidence": "core/src/test/java/com/riiablo/engine/server/NecromancerGolemReviveIntegrationTest.java",
+      "execution_readiness": "headless_regression_original_monster_activity_palette_and_cleanup_pending",
+      "resource_paths": [
+        "data/global/missiles/Revive.dcc"
+      ],
+      "required_observations": [
+        "caster_mode_sequence",
+        "client_callback_or_state_transition",
+        "created_units_or_attached_overlays",
+        "resource_direction_frame_clock",
+        "expiry_or_interrupt"
+      ],
+      "completion_rule": "Each applicable case needs runtime evidence and a matched Riiablo replay; static headers are not a pass",
+      "individual_runtime_status": "observed_minimized_d2gfx_partial",
+      "individual_runtime_evidence": "tools/original-observer/necromancer-revive-original-draw-2026-11-26.json",
+      "individual_progress": "Original minimized capture contains 16 revivemedium draws at the corpse; native collector passed but outer task failed with Original exited. Local body reattachment, owner-follow classification, PL2 gray shift 73 and effective Skeleton Mastery damage/life formulas fixed. Original monster motion/attack, GPU tint, effect variants and despawn remain open.",
+      "validation_evidence": "tools/original-observer/necromancer-revive-validation-2026-11-26/validation.json"
+    }
+  ]
+}

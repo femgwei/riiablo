@@ -218,6 +218,9 @@ public class SkillCastHandler extends PassiveSystem {
         break;
       case 11: // Arrow/Bolt client start; cltdofunc owns the presentation.
         break;
+      case 18: // Native Necromancer curse start: separate from the target overlays.
+        cltStartCurse(event, skill);
+        break;
       case 15: // InfernoPresentationSystem owns Arctic Blast's CltSt15 overlay/audio and CltDo24 stream.
         break;
       case 2: // Channeled skills (inferno, arctic blast)
@@ -969,6 +972,52 @@ public class SkillCastHandler extends PassiveSystem {
       Missiles.Entry flame = clientContext.files().Missiles.get(skill.cltmissileb);
       if (flame != null) createPresentationMissile(flame, Vector2.Zero, target);
     }
+    // Retail CltDo32 also creates cltmissilec at the corpse. For this skill
+    // it is redlightmissile: a light-only null.dcc carrier, not another burst
+    // sprite. RenderSystem consumes its Missiles.txt light and RGB fields.
+    if (corpseExplosion && hasText(skill.cltmissilec)) {
+      Missiles.Entry light = clientContext.files().Missiles.get(skill.cltmissilec);
+      if (light != null) {
+        int id = createPresentationMissile(light, Vector2.Zero, target);
+        if (id >= 0 && mMissile.has(id)) {
+          int level = mPlayer.has(event.entityId) && mPlayer.get(event.entityId).data != null
+              ? mPlayer.get(event.entityId).data.getSkill(skill.Id) : 1;
+          // This carrier's Range is level-scaled in Missiles.txt; preserve
+          // that native lifetime instead of the generic presentation clamp.
+          mMissile.get(id).nativeLifetimeFrames = com.riiablo.engine.server.component.Missile
+              .nativeRangeFrames(light, Math.max(1, level));
+        }
+      }
+    }
+  }
+
+  private void cltStartCurse(SkillStartEvent event, Skills.Entry skill) {
+    if (!hasText(skill.cltmissilec) || !mPosition.has(event.entityId) || factory == null) return;
+    Missiles.Entry row = clientContext.files().Missiles.get(skill.cltmissilec);
+    if (row == null) return;
+    Vector2 origin = new Vector2(mPosition.get(event.entityId).position);
+    Vector2 target = event.targetId >= 0 && mPosition.has(event.targetId)
+        ? mPosition.get(event.targetId).position : event.targetVec;
+    Vector2 facing = target == null ? new Vector2(1, 0) : new Vector2(target).sub(origin);
+    if (facing.isZero()) facing.set(1, 0);
+    int id = createPresentationMissile(row, facing.nor(), origin);
+    if (id < 0 || !mMissile.has(id) || !mVelocity.has(id) || !mPosition.has(id)) return;
+    Missile effect = mMissile.get(id);
+    effect.skillId = skill.Id;
+    effect.nativeLifetimeFrames = Math.max(1, row.Range);
+    effect.nativeFrame = Math.max(0, row.InitSteps);
+    int speed = (Math.max(0, row.Vel) << 8) * 75 / 100;
+    com.riiablo.engine.server.missile.NativePoisonMissileMotion.velocity(
+        Vector2.Zero, facing, speed, mVelocity.get(id).velocity);
+    Position position = mPosition.get(id);
+    if (origin.x >= 0 && origin.x < 65536 && origin.y >= 0 && origin.y < 65536)
+      position.initializeNativeCell((int) origin.x, (int) origin.y);
+    com.riiablo.engine.server.missile.NativePoisonMissileMotion.advance(
+        position, mVelocity.get(id).velocity, effect.nativeFrame);
+    com.riiablo.presentation.component.AnimationWrapper loaded = world.getMapper(
+        com.riiablo.presentation.component.AnimationWrapper.class).get(id);
+    if (loaded != null && loaded.animation.getNumFramesPerDir() > 0)
+      loaded.animation.setFrame(Math.min(effect.nativeFrame, loaded.animation.getNumFramesPerDir() - 1));
   }
 
   private void cltDoCurseArea(SkillDoEvent event, Skills.Entry skill) {

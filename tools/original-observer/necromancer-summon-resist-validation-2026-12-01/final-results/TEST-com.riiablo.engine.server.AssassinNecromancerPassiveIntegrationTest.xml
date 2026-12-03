@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.riiablo.engine.server.AssassinNecromancerPassiveIntegrationTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-01T07:27:38" hostname="DESKTOP-7GGAVHU" time="0.33">
+  <properties/>
+  <testcase name="summonCreationCopiesNativeOwnerResistanceAndShadowLevelLifeAndStats()" classname="com.riiablo.engine.server.AssassinNecromancerPassiveIntegrationTest" time="0.268"/>
+  <testcase name="nativeWeaponBlockStateActuallyBlocksProductionCombatAndSkipsMovement()" classname="com.riiablo.engine.server.AssassinNecromancerPassiveIntegrationTest" time="0.011"/>
+  <testcase name="summonResistIsNativeDiminishingOwnerStatAndRemovesWithTheLearnedSkill()" classname="com.riiablo.engine.server.AssassinNecromancerPassiveIntegrationTest" time="0.004"/>
+  <testcase name="mindBlastConversionSkipsDamageAndRestoresItsLifeAndLevelOnRemoval()" classname="com.riiablo.engine.server.AssassinNecromancerPassiveIntegrationTest" time="0.015"/>
+  <testcase name="psychicHammerDamagesOnlyItsUnitTargetAndMindBlastUsesGroundArea()" classname="com.riiablo.engine.server.AssassinNecromancerPassiveIntegrationTest" time="0.018"/>
+  <testcase name="masteryUsesRetailFormulasAndOnlyMatchesClawAttacks()" classname="com.riiablo.engine.server.AssassinNecromancerPassiveIntegrationTest" time="0.002"/>
+  <testcase name="passiveRefreshTracksLearningEquipmentAndBattleCommandWithoutCompounding()" classname="com.riiablo.engine.server.AssassinNecromancerPassiveIntegrationTest" time="0.007"/>
+  <testcase name="cloakHasSeparateSelfAndTargetStatsAndCannotRefreshWhileActive()" classname="com.riiablo.engine.server.AssassinNecromancerPassiveIntegrationTest" time="0.001"/>
+  <system-out><![CDATA[[MPQ] Loading patch_d2.mpq...
+[MPQ] Loading d2exp.mpq...
+[MPQ] Loading d2xmusic.mpq...
+[MPQ] Loading d2xtalk.mpq...
+[MPQ] Loading d2xvideo.mpq...
+[MPQ] Loading d2data.mpq...
+[MPQ] Loading d2char.mpq...
+[MPQ] Loading d2sfx.mpq...
+[MPQ] Loading d2music.mpq...
+[MPQ] Loading d2speech.mpq...
+[MPQ] Loading d2video.mpq...
+[ServerSkillSystem] [SKILL_DO] phase=receive entity=0 skill=75 target=-1 srvDoFunc=56 cltDoFunc=0
+[ServerSkillSystem] [SKILL_DO] phase=receive entity=0 skill=268 target=-1 srvDoFunc=49 cltDoFunc=0
+[ServerSkillSystem] [SKILL_DO] phase=receive entity=0 skill=273 target=-1 srvDoFunc=51 cltDoFunc=8
+[ServerSkillSystem] [SKILL_DO] phase=receive entity=0 skill=253 target=1 srvDoFunc=33 cltDoFunc=3
+[ServerSkillSystem] [SKILL_DO] phase=receive entity=0 skill=253 target=-1 srvDoFunc=33 cltDoFunc=3
+[ServerSkillSystem] [SKILL_DO] phase=receive entity=0 skill=273 target=-1 srvDoFunc=51 cltDoFunc=8
+WARN  [Attributes] #reset() called on attributes with an empty base
+WARN  [Attributes] #reset() called on attributes with an empty base
+WARN  [Attributes] #reset() called on attributes with an empty base
+]]></system-out>
+  <system-err><![CDATA[[Excel] class com.riiablo.codec.excel.AutoMap$Entry does not have a interface com.riiablo.codec.excel.Excel$Entry$Key set! Using LevelName
+[Excel] class com.riiablo.codec.excel.LvlSub$Entry does not have a interface com.riiablo.codec.excel.Excel$Entry$Key set! Using Name
+]]></system-err>
+</testsuite>

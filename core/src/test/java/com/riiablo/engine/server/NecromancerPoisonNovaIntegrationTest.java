@@ -154,6 +154,31 @@ class NecromancerPoisonNovaIntegrationTest extends RiiabloTest {
     }
   }
 
+  @Test
+  void novaHitsTargetAndRemovesEveryFlightByNativeRangeTerminalFrame() {
+    RecordingFactory factory = new RecordingFactory();
+    World world = world(factory);
+    try {
+      int caster = player(world, 1, 0, 0);
+      int target = monster(world, 5, 0, 0);
+      cast(world, caster);
+      assertEquals(64, factory.created.size());
+      int lifetime = Riiablo.files.Missiles.get("poisonnova").Range;
+      assertEquals(30, lifetime);
+      world.setDelta(1f / 25f);
+      for (int tick = 0; tick < lifetime; tick++) world.process();
+      assertNotNull(poison(world, target),
+          "the radial missile must hit before reaching its native terminal frame");
+      assertEquals(lifetime, Riiablo.files.Missiles.get("poisonnova").AnimLen);
+      for (int id : factory.createdIds) {
+        org.junit.jupiter.api.Assertions.assertFalse(world.getEntityManager().isActive(id),
+            "Poison Nova must remove every terminal flight entity at frame " + lifetime);
+      }
+    } finally {
+      world.dispose();
+    }
+  }
+
   private static Skills.Entry skill() {
     Skills.Entry skill = Riiablo.files.skills.get(SkillId.POISON_NOVA);
     assertNotNull(skill);
@@ -224,6 +249,7 @@ class NecromancerPoisonNovaIntegrationTest extends RiiabloTest {
 
   private static final class RecordingFactory extends EntityFactory {
     final ArrayList<Missile> created = new ArrayList<>();
+    final ArrayList<Integer> createdIds = new ArrayList<>();
 
     @Override public int createMissile(
         int id, Vector2 direction, Vector2 position, int ownerId) {
@@ -235,8 +261,10 @@ class NecromancerPoisonNovaIntegrationTest extends RiiabloTest {
       world.getMapper(Position.class).create(entityId).position.set(position);
       world.getMapper(Velocity.class).create(entityId).velocity.set(direction).setLength(row.Vel);
       created.add(missile);
+      createdIds.add(entityId);
       return entityId;
     }
+
 
     @Override public int createMissile(int id, Vector2 direction, Vector2 position) {
       return createMissile(id, direction, position, Engine.INVALID_ENTITY);

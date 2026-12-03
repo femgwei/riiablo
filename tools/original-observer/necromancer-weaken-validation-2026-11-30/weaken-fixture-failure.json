@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "skill_requested": 72,
+  "run_id": "20261130-131859-014faf9e",
+  "runtime_status": "fixture_failed_requested_weaken_but_observed_amplify_rows",
+  "source_trace": "tools/original-observer/broker/20261121-165133-4490d598/runs/20261130-131859-014faf9e/orchestrator/worker/capture-run/process-session/001-amplify-d2gfx-minimized/d2gfx-call-trace.jsonl",
+  "source_sha256": "ad1d611772c9c8bc8310f2b2d48ee49bc46172946e40a88a1544c9e8ef5afcaa",
+  "native_collector": {
+    "status": "passed",
+    "events": 5328,
+    "candidate_count": 82,
+    "detached": true,
+    "cleanup_confirmed": true,
+    "scope": "one-shot D2Gfx entries; temporary software breakpoint code/context writes; no synthetic game calls; not final backend output"
+  },
+  "outer_status": "failed",
+  "skill_input": {
+    "kind": "ground",
+    "button": "right",
+    "delivery": "PostMessageW",
+    "hwnd": 99353142,
+    "player": [
+      4523,
+      5642
+    ],
+    "target": [
+      4525,
+      5644
+    ],
+    "target_monster": {
+      "unit_id": 17,
+      "class_id": 19,
+      "mode": 1,
+      "pointer": 90203392
+    },
+    "camera": [
+      -18224,
+      81104
+    ],
+    "client": [
+      640,
+      480
+    ],
+    "click": [
+      320,
+      256
+    ]
+  },
+  "observed_classes": {
+    "cursecast_147": 6,
+    "cursecenter_191": 10,
+    "curseamplifydamage_181": 518,
+    "curseweaken_183": 0,
+    "overlay69": 32,
+    "overlay128": 68
+  },
+  "limitations": [
+    "Requested skill72 but D2Gfx output remained class181 Amplify Damage; no Weaken claim",
+    "Likely automatic fixture skill selection/state mismatch; do not use this trace for skill72 production changes",
+    "Outer failed after original exit; collector and cleanup separate"
+  ],
+  "root_cause_confirmed_2026_11_30": "The weaken private-desktop entry used background_probe=amplify-d2gfx. Its worker loaded necromancer-amplify-d2gfx.json (skill66), so actual class181 output was correct for the effective capture job; not a game selection failure.",
+  "requested_skill_label": 72,
+  "effective_worker_skill": 66
+}

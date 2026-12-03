@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "Poison Nova headless target hit and terminal cleanup follow-up",
+  "production_changed": false,
+  "core": {
+    "status": "passed",
+    "tests": 6,
+    "suites": [
+      {
+        "name": "com.riiablo.engine.server.NecromancerPoisonNovaIntegrationTest",
+        "tests": 4,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "xml": "final-results/TEST-com.riiablo.engine.server.NecromancerPoisonNovaIntegrationTest.xml"
+      },
+      {
+        "name": "com.riiablo.engine.server.NativePoisonNovaMotionTest",
+        "tests": 1,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "xml": "final-results/TEST-com.riiablo.engine.server.NativePoisonNovaMotionTest.xml"
+      },
+      {
+        "name": "com.riiablo.engine.server.NativeNecromancerPoisonNovaDataTest",
+        "tests": 1,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "xml": "final-results/TEST-com.riiablo.engine.server.NativeNecromancerPoisonNovaDataTest.xml"
+      }
+    ],
+    "task": ":core:test",
+    "log": "core-final.log",
+    "java_major": 17,
+    "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "gradle_d2Home": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "flags": [
+      "--no-daemon",
+      "--max-workers=1"
+    ]
+  },
+  "headless_fixture": {
+    "skill_id": 92,
+    "missile_id": 118,
+    "target_cell": [
+      5,
+      0
+    ],
+    "missiles_created": 64,
+    "missile_range_frames": 30,
+    "target_received_poison_before_expiry": true,
+    "all_missiles_removed_at_terminal_frame": true,
+    "basis": "real Poison Nova data row and production ServerSkillSystem/MissileCollisionSystem; target position reused from an existing validated poison-hit case"
+  },
+  "original": {
+    "status": "reused_prior_minimized_draw_capture_no_new_original_run",
+    "run": "20261125-132906-dbd6b713",
+    "draw_trace": "tools/original-observer/necromancer-poison-nova-original-draw-2026-11-26.json",
+    "prior_validation": "tools/original-observer/necromancer-poison-nova-draw-validation-2026-11-26/validation.json",
+    "draw_count": 719,
+    "window_state": "minimized",
+    "retail_hit_timing_verified": false,
+    "retail_final_removal_verified": false,
+    "gpu_pixels_verified": false
+  },
+  "batch_runtime_status": "not_run_in_class_batch",
+  "d2gs": "not_run_no_d2gs_source_changes",
+  "first_fixture_attempt": {
+    "status": "failed_fixture_choice",
+    "target_cell": [
+      0,
+      16
+    ],
+    "reason": "The target did not intersect a sampled nova path; retained as a failed setup attempt, not counted as a product failure.",
+    "log": "first-failed.log",
+    "xml": "first-failed.xml"
+  },
+  "source_sha256": {
+    "core/src/main/java/com/riiablo/engine/server/ServerSkillSystem.java": "ccd92638cc86fb3f66e6c03128c23d44bfd748aa8a9487a25d33b21d771017f1",
+    "core/src/main/java/com/riiablo/engine/server/MissileCollisionSystem.java": "aa5502a7e2fcce483cc36cf5695772fd99b640a78b7c8fca5c2ba4e6752dca89",
+    "core/src/main/java/com/riiablo/engine/server/missile/NativePoisonNovaMotion.java": "04aa261198b64d50ffff9faa985ee1e87ecc39a4d054ba7f2e355b112a07037a",
+    "core/src/test/java/com/riiablo/engine/server/NecromancerPoisonNovaIntegrationTest.java": "a392e5cbcd70a85ac2801bcbfc3feea245d929a5bf3217f0a1cbd4cd0c9ae19b",
+    "core/src/test/java/com/riiablo/engine/server/NativePoisonNovaMotionTest.java": "beac60c6f7b4c01d8d58481664b503df639e2406443644a5393eabf8d622f984",
+    "core/src/test/java/com/riiablo/engine/server/NativeNecromancerPoisonNovaDataTest.java": "cf09c79eb622527ef5065a87d8d1650ceb54b41461e7d55d169619d989aa13d3"
+  },
+  "limitations": [
+    "The follow-up validates Riiablo's hit and terminal lifetime behavior only; it does not establish retail hit timing or retail missile-removal timing.",
+    "The original cast-body COF sequence and GPU blend/palette pixels remain unverified.",
+    "D2GS tests were not run because this follow-up changed no D2GS source."
+  ]
+}

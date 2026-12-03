@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "core": {
+    "status": "passed",
+    "tests": 13,
+    "suites": [
+      {
+        "name": "com.riiablo.engine.server.NecromancerTeethImpactTest",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T02:01:49",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.817"
+      },
+      {
+        "name": "com.riiablo.engine.server.NativeTeethMotionTest",
+        "tests": "3",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T02:01:42",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.322"
+      },
+      {
+        "name": "com.riiablo.presentation.AuthoritativeAreaSkillPresentationTest",
+        "tests": "8",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T02:01:58",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.025"
+      }
+    ],
+    "command": "gradlew.bat -Dorg.gradle.java.home=C:/Program Files/Java/jdk-17 :core:test -Pd2Home=G:/BaiduNetdiskDownload/Diablo II 1.10F --tests '*NecromancerTeethImpactTest' --tests '*NativeTeethMotionTest' --tests '*AuthoritativeAreaSkillPresentationTest' --no-daemon",
+    "log": "core.log",
+    "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F"
+  },
+  "python": {
+    "status": "passed",
+    "tests": 35,
+    "command": "python -m unittest test_monster_target test_animation_compare test_bone_armor_draw_normalizer test_bone_armor_feedback test_broker_heartbeat",
+    "cwd": "tools/original-observer",
+    "log": "python.log"
+  },
+  "native_build": {
+    "status": "passed",
+    "compiler": "MSVC2019 x86 /utf-8 /std:c++17 /EHsc /W4 /DUNICODE /D_UNICODE",
+    "source": "tools/original-observer/native-harness/d2game_teeth_target.cpp",
+    "exe_sha256": "61d8be03f079f678e255c3c827285e6ecca4c6be9844a0fb82f5320b888b5788",
+    "source_sha256": "08d50ad49b0e47762a632df04ceaa04d7479d500f1cd83c3743b33fd831a4a4e"
+  },
+  "runtime": {
+    "run_id": "20261130-095642-fe9261ec",
+    "native_preparation": "passed",
+    "native_collector": "passed",
+    "outer": "failed after original exit",
+    "flight_draws": 488,
+    "impact_draws": 18,
+    "impact_frames": [
+      2,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "spawn_returned_target": 15,
+    "selected_target": 16,
+    "attribution_to_spawn_returned_target": false,
+    "cleanup": {
+      "desktop": "riiablo_teeth_970ed62a9806",
+      "cleanup_attention_required": false,
+      "owned_game_closed": true,
+      "switched_desktop": false,
+      "global_input": false
+    }
+  },
+  "identity_lock_retry": {
+    "run_id": "20261130-100028-1f873e1f",
+    "status": "failed_before_test_world",
+    "error": "automatic entry did not reach the test world",
+    "identity_lock_runtime_verified": false,
+    "cleanup": {
+      "owned_game_closed": true,
+      "cleanup_attention_required": false,
+      "switched_desktop": false,
+      "global_input": false
+    }
+  },
+  "limitations": [
+    "No runtime verification of new required_id lock",
+    "No precise hit/lifetime/GPU parity",
+    "Impact birth0/tail12 not observed",
+    "Test enters internal production impact-spawn boundary with mock allocation, not full combat replay"
+  ],
+  "total_tests": 48,
+  "sha256": {
+    "core/src/test/java/com/riiablo/engine/server/NecromancerTeethImpactTest.java": "196b3ed8d8bae0bd05dd1950c4f88ed55c7335fce0eff29bf025d622bd781151",
+    "core/src/test/resources/original/necromancer-teeth-impact-draw-1.10f.json": "43fbf5757f88b325e34b93c81172fc65632875689b7822a9851a3f13c814f04a",
+    "tools/original-observer/collector_specs.py": "d0d504854249b101edeed4b99e3870e3acb380cca3c14f3fb2bf928c8b25ddf5",
+    "tools/original-observer/process-session.py": "9e19e7336a6a1c45a7c841226f5bcd9a1b5fcd05db37183f95307cabe3f442dc",
+    "tools/original-observer/monster_target.py": "284df9c225a10e44c10a2af1dff13930be60364321247d9eb5364da655717919",
+    "tools/original-observer/test_monster_target.py": "8131f4be90c5541acb57f0ac90b16624b18310a68f52a6d60088278a855b14fc",
+    "tools/original-observer/native-harness/d2game_teeth_target.cpp": "08d50ad49b0e47762a632df04ceaa04d7479d500f1cd83c3743b33fd831a4a4e",
+    "tools/original-observer/native-harness/build-x86.ps1": "777add637cc9a00599b576b7e9a7827d8ef4baa1960394a332475f0c5e30b8ee"
+  },
+  "broker_cleanup": {
+    "status": "ready",
+    "active": null,
+    "child_pid": null,
+    "cleanup_blocked": false
+  }
+}

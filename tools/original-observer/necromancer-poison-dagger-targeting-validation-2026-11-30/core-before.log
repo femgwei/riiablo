@@ -1,0 +1,136 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. See https://docs.gradle.org/7.3/userguide/gradle_daemon.html#sec:disabling_the_daemon.
+Daemon will be stopped at the end of the build 
+> Task :core:createFlatBuffers UP-TO-DATE
+> Task :core:createVersionSource
+> Task :core:generateSources
+
+> Task :verifyModuleBoundaries
+Module boundaries verified: strict project DAG and zero host/presentation/global RNG access in extracted modules.
+
+> Task :D2MOO_JAVA:compileJava UP-TO-DATE
+> Task :shared:compileJava UP-TO-DATE
+> Task :game-data:compileJava UP-TO-DATE
+> Task :server-domain:compileJava UP-TO-DATE
+> Task :quests:compileJava UP-TO-DATE
+> Task :server-systems:compileJava UP-TO-DATE
+> Task :table:core:compileJava UP-TO-DATE
+> Task :table:annotations:compileJava UP-TO-DATE
+> Task :core:compileJava
+> Task :core:processResources UP-TO-DATE
+> Task :core:classes
+> Task :core:compileTestJava
+ע: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+ע: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+ע: ĳЩ�����ļ�ʹ����δ�����򲻰�ȫ�Ĳ�����
+ע: �й���ϸ��Ϣ, ��ʹ�� -Xlint:unchecked ���±��롣
+
+> Task :core:processTestResources UP-TO-DATE
+> Task :core:testClasses
+> Task :D2MOO_JAVA:processResources NO-SOURCE
+> Task :D2MOO_JAVA:classes UP-TO-DATE
+> Task :D2MOO_JAVA:jar UP-TO-DATE
+> Task :game-data:processResources NO-SOURCE
+> Task :game-data:classes UP-TO-DATE
+> Task :game-data:jar UP-TO-DATE
+> Task :quests:processResources NO-SOURCE
+> Task :quests:classes UP-TO-DATE
+> Task :quests:jar UP-TO-DATE
+> Task :server-domain:processResources NO-SOURCE
+> Task :server-domain:classes UP-TO-DATE
+> Task :server-domain:jar UP-TO-DATE
+> Task :server-systems:processResources NO-SOURCE
+> Task :server-systems:classes UP-TO-DATE
+> Task :server-systems:jar UP-TO-DATE
+> Task :shared:processResources NO-SOURCE
+> Task :shared:classes UP-TO-DATE
+> Task :shared:jar UP-TO-DATE
+> Task :table:annotations:processResources NO-SOURCE
+> Task :table:annotations:classes UP-TO-DATE
+> Task :table:annotations:jar UP-TO-DATE
+> Task :table:core:processResources NO-SOURCE
+> Task :table:core:classes UP-TO-DATE
+> Task :table:core:jar UP-TO-DATE
+
+> Task :core:test
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+PoisonDaggerCursorInputTest > heldRightClickUsesSelectedUnitPositionInsteadOfPointerGroundPoint() FAILED
+    Argument(s) are different! Wanted:
+    actioneer.cast(0, 73, 1, (20.0,10.0));
+    -> at com.riiablo.engine.server.Actioneer.cast(Actioneer.java:333)
+    Actual invocations have different arguments at position [3]:
+    actioneer.hasArcticBlastSequence(0);
+    -> at com.riiablo.engine.client.CursorMovementSystem.processSystem(CursorMovementSystem.java:131)
+    actioneer.canInterrupt(0);
+    -> at com.riiablo.engine.client.CursorMovementSystem.canStartCast(CursorMovementSystem.java:703)
+    actioneer.hasCasting(0);
+    -> at com.riiablo.engine.client.CursorMovementSystem.canStartCast(CursorMovementSystem.java:704)
+    actioneer.hasSequence(0);
+    -> at com.riiablo.engine.client.CursorMovementSystem.canStartCast(CursorMovementSystem.java:705)
+    actioneer.isInMeleeRange(0, 1, 0);
+    -> at com.riiablo.engine.client.CursorMovementSystem.processSystem(CursorMovementSystem.java:187)
+    actioneer.cast(0, 73, 1, (300.0,200.0));
+    -> at com.riiablo.engine.client.CursorMovementSystem.lambda$requestCast$6(CursorMovementSystem.java:651)
+        at app//com.riiablo.engine.server.Actioneer.cast(Actioneer.java:333)
+        at app//com.riiablo.engine.client.PoisonDaggerCursorInputTest.heldRightClickUsesSelectedUnitPositionInsteadOfPointerGroundPoint(PoisonDaggerCursorInputTest.java:65)
+
+PoisonDaggerCursorInputTest > freshLeftClickCanChooseLiveUnitAfterPreviousTargetDied() FAILED
+    Wanted but not invoked:
+    actioneer.cast(0, 73, 1, (20.0,10.0));
+    -> at com.riiablo.engine.server.Actioneer.cast(Actioneer.java:333)
+
+    However, there were exactly 11 interactions with this mock:
+    actioneer.hasArcticBlastSequence(0);
+    -> at com.riiablo.engine.client.CursorMovementSystem.processSystem(CursorMovementSystem.java:131)
+
+    actioneer.hasCasting(0);
+    -> at com.riiablo.engine.client.CursorMovementSystem.touchDown(CursorMovementSystem.java:732)
+
+    actioneer.hasSequence(0);
+    -> at com.riiablo.engine.client.CursorMovementSystem.touchDown(CursorMovementSystem.java:732)
+
+    actioneer.didLastAttackTargetDie(0);
+    -> at com.riiablo.engine.client.CursorMovementSystem.touchDown(CursorMovementSystem.java:733)
+
+    actioneer.hasCasting(0);
+    -> at com.riiablo.engine.client.CursorMovementSystem.touchDown(CursorMovementSystem.java:732)
+
+    actioneer.hasSequence(0);
+    -> at com.riiablo.engine.client.CursorMovementSystem.touchDown(CursorMovementSystem.java:732)
+
+    actioneer.didLastAttackTargetDie(0);
+    -> at com.riiablo.engine.client.CursorMovementSystem.touchDown(CursorMovementSystem.java:733)
+
+    actioneer.canInterrupt(0);
+    -> at com.riiablo.engine.client.CursorMovementSystem.updateLeft(CursorMovementSystem.java:432)
+
+    actioneer.hasCasting(0);
+    -> at com.riiablo.engine.client.CursorMovementSystem.updateLeft(CursorMovementSystem.java:434)
+
+    actioneer.hasSequence(0);
+    -> at com.riiablo.engine.client.CursorMovementSystem.updateLeft(CursorMovementSystem.java:435)
+
+    actioneer.moveTo(0, (300.0,200.0));
+    -> at com.riiablo.engine.client.CursorMovementSystem.executeMoveToGround(CursorMovementSystem.java:555)
+        at app//com.riiablo.engine.server.Actioneer.cast(Actioneer.java:333)
+        at app//com.riiablo.engine.client.PoisonDaggerCursorInputTest.freshLeftClickCanChooseLiveUnitAfterPreviousTargetDied(PoisonDaggerCursorInputTest.java:77)
+
+4 tests completed, 2 failed
+
+> Task :core:test FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core:test'.
+> There were failing tests. See the report at: file:///F:/3rd_src/riiablo/core/build/reports/tests/test/index.html
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+
+* Get more help at https://help.gradle.org
+
+BUILD FAILED in 2m 8s
+24 actionable tasks: 5 executed, 19 up-to-date

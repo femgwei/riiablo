@@ -106,9 +106,11 @@ public class StateOverlaySystem extends IteratingSystem {
           activation |= enchantRevisions.get(entity, -1) != state.presentationRevision;
           enchantRevisions.put(entity, state.presentationRevision);
         }
-        // Native Raven blindness starts with cursecast (69), then changes to
-        // cursedimvision (129). Do not display both stages at the same time.
-        deferPersistent = id == StateId.DIMVISION && definition.castOverlay != null
+        // Captured blindness, Amplify and Weaken show the initial hit effect
+        // before the persistent curse marker. Keep these stages sequential.
+        deferPersistent = (id == StateId.DIMVISION || id == StateId.AMPLIFYDAMAGE
+              || id == StateId.WEAKEN)
+              && definition.castOverlay != null
             && !definition.castOverlay.isEmpty()
             && (activation || overlays.isOneShotActive(entity, definition.castOverlay));
         for (String overlay : definition.overlays) {

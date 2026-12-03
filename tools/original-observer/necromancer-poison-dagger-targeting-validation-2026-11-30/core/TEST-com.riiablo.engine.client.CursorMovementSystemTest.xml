@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.riiablo.engine.client.CursorMovementSystemTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:00:28" hostname="DESKTOP-7GGAVHU" time="0.028">
+  <properties/>
+  <testcase name="meleeApproachKeepsSkillCapturedByOriginalUnitClick()" classname="com.riiablo.engine.client.CursorMovementSystemTest" time="0.008"/>
+  <testcase name="normalMeleeInputDoesNotUseServerHitGraceRange()" classname="com.riiablo.engine.client.CursorMovementSystemTest" time="0.003"/>
+  <testcase name="heldPointerDoesNotRebuildAPathWhileDirectionRemainsStable()" classname="com.riiablo.engine.client.CursorMovementSystemTest" time="0.001"/>
+  <testcase name="untargetedRightAttackMovesUnlessShiftIsHeld()" classname="com.riiablo.engine.client.CursorMovementSystemTest" time="0.002"/>
+  <testcase name="heldPointerRefreshesNearPathEndOrAfterDirectionChange()" classname="com.riiablo.engine.client.CursorMovementSystemTest" time="0.001"/>
+  <testcase name="amazonWeaponSkillsApproachUnitTargetsBeforeCasting()" classname="com.riiablo.engine.client.CursorMovementSystemTest" time="0.002"/>
+  <testcase name="sameEntityClickRestartsAPathThatAlreadyEnded()" classname="com.riiablo.engine.client.CursorMovementSystemTest" time="0.001"/>
+  <testcase name="inputTickDelayHandlesStartupAndNeverReportsNegativeLag()" classname="com.riiablo.engine.client.CursorMovementSystemTest" time="0.0"/>
+  <testcase name="heldItemDropWinsOnlyForWorldClicks()" classname="com.riiablo.engine.client.CursorMovementSystemTest" time="0.0"/>
+  <testcase name="bowNormalAttackCanStartOutsideMeleeRange()" classname="com.riiablo.engine.client.CursorMovementSystemTest" time="0.001"/>
+  <testcase name="explicitThrowIsNotLimitedByMeleeRangeAdder()" classname="com.riiablo.engine.client.CursorMovementSystemTest" time="0.001"/>
+  <testcase name="heldPointerRetriesAStalledPathWithoutChangingDirection()" classname="com.riiablo.engine.client.CursorMovementSystemTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

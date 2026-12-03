@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "skill": "Revive",
+  "skill_id": 95,
+  "run_id": "20261202-071331-d06b7e49",
+  "job": "necromancer-revive-d2gfx",
+  "runtime_status": "observed_minimized_d2gfx_activity_partial",
+  "class_batch_runtime_status": "not_run_in_class_batch",
+  "original": {
+    "requested_render_state": "minimized",
+    "input_delivery": "PostMessageW to the validated Diablo II HWND; no global input or system cursor movement",
+    "foreground_observation": {
+      "initial_hwnd": 45092942,
+      "at_render_setup_hwnd": 45092942,
+      "interpretation": "same target HWND was reported before and at capture setup; no foreground switch is evidenced by the run, but this is not recorded as never-foreground"
+    },
+    "prepared_corpse": {
+      "class_id": 0,
+      "unit_id": 20,
+      "position": [4528, 5641],
+      "preparation_status": "passed",
+      "detached": true,
+      "cleanup_confirmed": true
+    },
+    "skill_cast": {
+      "player_mode_ids": [1, 10],
+      "skill_mode_id": 10,
+      "skill_mode_observed": true
+    },
+    "body_activity": {
+      "draws": 2324,
+      "candidate_render_unit_index": 19,
+      "identity_status": "candidate_correlation_not_pointer_verified",
+      "token": "FA",
+      "components": {
+        "SH": 581,
+        "TR": 581,
+        "S1": 581,
+        "RH": 581
+      },
+      "modes": {
+        "WL": 296,
+        "NU": 2028
+      },
+      "mode_windows_ms": {
+        "WL": [47, 3032],
+        "NU": [79, 14969]
+      },
+      "directions": {
+        "8": 1740,
+        "40": 24,
+        "56": 560
+      },
+      "sampled_frames": [1, 3, 5, 6, 7, 8, 9, 11, 13, 15, 17, 19],
+      "screen_position_count": 82,
+      "screen_x_range": [254, 544],
+      "screen_y_range": [239, 504]
+    },
+    "revive_effect": {
+      "missile_class_id": 269,
+      "draws": 12,
+      "frame_samples": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24],
+      "direction": 20,
+      "screen_position": [416, 264],
+      "elapsed_ms": [1235, 3375]
+    },
+    "native_collector": {
+      "status": "passed",
+      "events": 8525,
+      "detached": true,
+      "cleanup_confirmed": true,
+      "scope": "one-shot D2Gfx software-breakpoint export samples, not final backend output"
+    },
+    "outer_run": {
+      "status": "failed",
+      "error": "Original exited",
+      "after_capture_snapshot_status": "partial_copy_race_after_confirmed_capture",
+      "after_capture_snapshot_error": "WinError 299",
+      "target_alive_after": false,
+      "broker_after": {
+        "status": "ready",
+        "active": null,
+        "child_pid": null,
+        "cleanup_blocked": false
+      }
+    }
+  },
+  "artifacts": {
+    "trace": "tools/original-observer/broker/20261121-165133-4490d598/runs/20261202-071331-d06b7e49/orchestrator/process-session/001-revive-d2gfx-minimized/d2gfx-call-trace.jsonl",
+    "trace_sha256": "8475A07BAEC2DC5A2A3424AAC1862EB4F2280C4CD55643D48FDC8AFF1148A4A7",
+    "trace_summary": "tools/original-observer/broker/20261121-165133-4490d598/runs/20261202-071331-d06b7e49/orchestrator/process-session/001-revive-d2gfx-minimized/summary.json",
+    "corpse_identity": "tools/original-observer/broker/20261121-165133-4490d598/runs/20261202-071331-d06b7e49/orchestrator/process-session/001-revive-d2gfx-minimized-artifacts/corpse-preparation/identity.json",
+    "normalized_evidence": "tools/original-observer/necromancer-revive-activity-draw-2026-12-02.json",
+    "native_source_sha256": "56F26F06983AAAD4C3F3FFC06F9A712C1A7BB9B341EE684A8FCBEC354DC1A13D",
+    "native_executable_sha256": "09EF53A496FAB8BFCF4FB5D03CD84F6B0808B62A219797C4F0D6DAB52FFC17EA",
+    "d2gfx_sha256": "B4247EFE73169B66FE95C8CC3D085B9646E8FBF171688FEE6B69799F791E56B8",
+    "d2client_sha256": "94466B84C0593AB682F1D3D8DC65EF4F8170F33E430865D802BC752458B2B282",
+    "d2common_sha256": "B9D1A27C6A35992932C7C47438D02E5269F878E899F6E614D507902CECD1BEAB",
+    "d2game_sha256": "2BD92FB25E3E4B8269930712620BA9DB00CDC1AA44569D87DC4ABA76553272B6"
+  },
+  "validation": {
+    "java": "JDK 17",
+    "core": {
+      "status": "passed",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": {
+        "com.riiablo.presentation.ReviveLocalMovementTest": 1,
+        "com.riiablo.presentation.StateOverlaySystemTest": 17,
+        "com.riiablo.engine.server.NecromancerGolemReviveIntegrationTest": 6
+      },
+      "command": ".\\gradlew.bat '-Dorg.gradle.java.home=C:/Program Files/Java/jdk-17' :core:test '-Pd2Home=G:/BaiduNetdiskDownload/Diablo II 1.10F' --tests '*ReviveLocalMovementTest' --tests '*StateOverlaySystemTest' --tests '*NecromancerGolemReviveIntegrationTest' --no-daemon",
+      "log": "tools/original-observer/necromancer-revive-activity-validation-2026-12-02.log"
+    },
+    "observer_python": {
+      "status": "passed",
+      "tests": 7,
+      "failures": 0,
+      "suites": [
+        "test_normalize_necromancer_revive_activity_trace",
+        "test_necromancer_golem_batch"
+      ]
+    },
+    "revive_ai_core": {
+      "status": "passed",
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": {
+        "com.riiablo.engine.server.ai.BaalCrabSummonTargetLifecycleIntegrationTest": 11,
+        "com.riiablo.engine.server.ai.NpcAndPetCheckpointIntegrationTest": 11,
+        "com.riiablo.engine.server.ai.SummonOwnerWarpTest": 3,
+        "com.riiablo.engine.server.NecromancerGolemReviveIntegrationTest": 6
+      },
+      "command": ".\\gradlew.bat '-Dorg.gradle.java.home=C:/Program Files/Java/jdk-17' :core:test '-Pd2Home=G:/BaiduNetdiskDownload/Diablo II 1.10F' --tests '*BaalCrabSummonTargetLifecycleIntegrationTest' --tests '*NpcAndPetCheckpointIntegrationTest' --tests '*SummonOwnerWarpTest' --tests '*NecromancerGolemReviveIntegrationTest' --no-daemon",
+      "log": "tools/original-observer/necromancer-revive-ai-validation-2026-12-02.log",
+      "covered": [
+        "revived corpse is inserted as the newest owned child",
+        "revived unit receives NecroPet AI and owner identity",
+        "real Revive flow on fallen1 acquires an adjacent hostile and queues MODE_A1 plus SkillCodes.attack",
+        "ordinary NecroPet branch reaches ATTACK with SkillCodes.attack",
+        "owner warp clears the cached target and movement state"
+      ]
+    }
+  },
+  "limitations": [
+    "unit_index=19 is a candidate association with prepared corpse unit id 20; D2Gfx output does not expose the corpse pointer or explicit unit id",
+    "D2Gfx samples are sparse per export and non-atomic across components",
+    "body attack, hit, final death/expiry, exact cleanup timing and path speed remain uncaptured",
+    "PL2 shift 73 is verified headlessly, but final grayscale GPU/backend output remains runtime-unverified",
+    "the outer process failed after native collector success; this run is not an overall pass"
+  ]
+}

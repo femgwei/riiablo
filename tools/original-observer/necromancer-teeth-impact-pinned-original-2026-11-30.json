@@ -1,0 +1,671 @@
+{
+  "schema": 1,
+  "skill_id": 67,
+  "missile_id": 204,
+  "run_id": "20261130-100538-215e134f",
+  "runtime_status": "observed_private_desktop_minimized_prepared_target_selected_and_impact_partial",
+  "source_trace": "tools/original-observer/broker/20261121-165133-4490d598/runs/20261130-100538-215e134f/orchestrator/worker/capture-run/process-session/001-teeth-unit-target-d2gfx-minimized/d2gfx-call-trace.jsonl",
+  "source_sha256": "816bc8dd6d304e86141b313ac2a238283eff12c693da49aa1f3a352ce58cc2f5",
+  "native_collector": {
+    "status": "passed",
+    "events": 5103,
+    "candidate_count": 82,
+    "detached": true,
+    "cleanup_confirmed": true,
+    "scope": "one-shot D2Gfx entries; temporary software breakpoint code/context writes; no synthetic game calls; not final backend output"
+  },
+  "outer_status": "passed",
+  "preparation": {
+    "exit_code": 0,
+    "output": "F:\\3rd_src\\riiablo\\tools\\original-observer\\broker\\20261121-165133-4490d598\\runs\\20261130-100538-215e134f\\orchestrator\\worker\\capture-run\\process-session\\001-teeth-unit-target-d2gfx-minimized-artifacts\\teeth-target",
+    "result": {
+      "status": "passed",
+      "detached": true,
+      "cleanup_confirmed": true,
+      "target_preserved_for_capture": true,
+      "target_stats_changed": false,
+      "synthetic_damage_call": false
+    },
+    "source_sha256": "08d50ad49b0e47762a632df04ceaa04d7479d500f1cd83c3743b33fd831a4a4e",
+    "executable_sha256": "61d8be03f079f678e255c3c827285e6ecca4c6be9844a0fb82f5320b888b5788",
+    "stderr": ""
+  },
+  "spawn_identity": {
+    "player_id": 1,
+    "target_id": 26,
+    "target_class": 19,
+    "server_frame": 537,
+    "player_position": [
+      4521,
+      5642
+    ],
+    "target_position": [
+      4523,
+      5644
+    ],
+    "target_stats_changed": false,
+    "synthetic_damage_call": false,
+    "native_ai_after_detach": true,
+    "lifetime": "owned private game closes after capture"
+  },
+  "skill_input": {
+    "kind": "ground",
+    "button": "right",
+    "delivery": "PostMessageW",
+    "hwnd": 64557472,
+    "player": [
+      4521,
+      5642
+    ],
+    "target": [
+      4523,
+      5644
+    ],
+    "target_monster": {
+      "unit_id": 26,
+      "class_id": 19,
+      "mode": 5,
+      "pointer": 90013440
+    },
+    "camera": [
+      -18256,
+      81088
+    ],
+    "client": [
+      640,
+      480
+    ],
+    "click": [
+      320,
+      256
+    ]
+  },
+  "prepared_identity_selected": true,
+  "draw_count": 24,
+  "frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "raw_path_directions": [
+    0,
+    7,
+    9,
+    56
+  ],
+  "cleanup": {
+    "desktop": "riiablo_teeth_081825fcc2f7",
+    "cleanup_attention_required": false,
+    "owned_game_closed": true,
+    "switched_desktop": false,
+    "global_input": false
+  },
+  "draws": [
+    {
+      "tick": 518,
+      "elapsed_ms": 2437,
+      "screen_x": 352,
+      "screen_y": 248,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 2,
+        "direction": 56,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 554,
+      "elapsed_ms": 2593,
+      "screen_x": 320,
+      "screen_y": 264,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 1,
+        "direction": 0,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 620,
+      "elapsed_ms": 2984,
+      "screen_x": 352,
+      "screen_y": 248,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 4,
+        "direction": 56,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 638,
+      "elapsed_ms": 3140,
+      "screen_x": 320,
+      "screen_y": 264,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 3,
+        "direction": 0,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 715,
+      "elapsed_ms": 3875,
+      "screen_x": 352,
+      "screen_y": 248,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 6,
+        "direction": 56,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 732,
+      "elapsed_ms": 3953,
+      "screen_x": 320,
+      "screen_y": 264,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 5,
+        "direction": 0,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 811,
+      "elapsed_ms": 4328,
+      "screen_x": 352,
+      "screen_y": 248,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 8,
+        "direction": 56,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 828,
+      "elapsed_ms": 4500,
+      "screen_x": 320,
+      "screen_y": 264,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 7,
+        "direction": 0,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 907,
+      "elapsed_ms": 4906,
+      "screen_x": 352,
+      "screen_y": 248,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 10,
+        "direction": 56,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 924,
+      "elapsed_ms": 5000,
+      "screen_x": 320,
+      "screen_y": 264,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 9,
+        "direction": 0,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 929,
+      "elapsed_ms": 5031,
+      "screen_x": 192,
+      "screen_y": 280,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 1,
+        "direction": 9,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 930,
+      "elapsed_ms": 5031,
+      "screen_x": 208,
+      "screen_y": 288,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 2,
+        "direction": 7,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 1000,
+      "elapsed_ms": 5328,
+      "screen_x": 352,
+      "screen_y": 248,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 12,
+        "direction": 56,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 1016,
+      "elapsed_ms": 5375,
+      "screen_x": 320,
+      "screen_y": 264,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 11,
+        "direction": 0,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 1021,
+      "elapsed_ms": 5390,
+      "screen_x": 192,
+      "screen_y": 280,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 3,
+        "direction": 9,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 1022,
+      "elapsed_ms": 5390,
+      "screen_x": 208,
+      "screen_y": 288,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 4,
+        "direction": 7,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 1113,
+      "elapsed_ms": 5625,
+      "screen_x": 192,
+      "screen_y": 280,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 5,
+        "direction": 9,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 1114,
+      "elapsed_ms": 5625,
+      "screen_x": 208,
+      "screen_y": 288,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 6,
+        "direction": 7,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 1205,
+      "elapsed_ms": 5922,
+      "screen_x": 192,
+      "screen_y": 280,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 7,
+        "direction": 9,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 1206,
+      "elapsed_ms": 5937,
+      "screen_x": 208,
+      "screen_y": 288,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 8,
+        "direction": 7,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 1300,
+      "elapsed_ms": 6250,
+      "screen_x": 192,
+      "screen_y": 280,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 9,
+        "direction": 9,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 1301,
+      "elapsed_ms": 6250,
+      "screen_x": 208,
+      "screen_y": 288,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 10,
+        "direction": 7,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 1390,
+      "elapsed_ms": 6515,
+      "screen_x": 192,
+      "screen_y": 280,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 11,
+        "direction": 9,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    },
+    {
+      "tick": 1391,
+      "elapsed_ms": 6515,
+      "screen_x": 208,
+      "screen_y": 288,
+      "window_state": "minimized",
+      "cell": {
+        "frame": 12,
+        "direction": 7,
+        "max_directions": 0,
+        "max_frames": 13,
+        "component": 1,
+        "unit_type": 3,
+        "unit_index": 204,
+        "mode": 0,
+        "overlay": 0,
+        "token": "",
+        "component_token": "",
+        "armor": "",
+        "mode_token": "",
+        "hit_class": ""
+      }
+    }
+  ],
+  "limits": [
+    "Target selection identity confirmed, but each drawn impact has no hit-target GUID attribution",
+    "Frame0 not captured; no exact impact lifetime or GPU parity claim",
+    "Native spawn may populate other class19 units; not a single-monster-only assertion"
+  ]
+}

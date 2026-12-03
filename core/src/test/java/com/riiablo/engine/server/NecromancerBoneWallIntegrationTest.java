@@ -34,6 +34,71 @@ import org.junit.jupiter.api.Test;
 /** Authoritative SrvDo060/SrvDo062 unit creation coverage. */
 class NecromancerBoneWallIntegrationTest extends RiiabloTest {
   @Test
+  void originalBirthFramesFinishIntoIdleAndUseCapturedDirection() {
+    com.riiablo.codec.D2 previousAnim = Riiablo.anim;
+    com.riiablo.Colors previousColors = Riiablo.colors;
+    World previousWorld = Riiablo.engine;
+    Riiablo.anim = com.riiablo.codec.D2.loadFromFile(Riiablo.mpqs.resolve("data/global/eanimdata.d2"));
+    Riiablo.colors = new com.riiablo.Colors();
+    RecordingFactory factory = new RecordingFactory();
+    World world = new World(new WorldConfigurationBuilder().with(new EventSystem(),
+        new CofManager(), new AnimDataResolver(), new SequenceHandler(), new AnimStepper(),
+        new com.riiablo.presentation.AnimationStepper(), new com.riiablo.presentation.DirectionResolver(),
+        new ServerSkillSystem(true), factory).build().register("factory", factory)
+        .register("map", new com.riiablo.map.Map(0, 0)));
+    Riiablo.engine = world;
+    try {
+      JsonValue original = new JsonReader().parse(getClass().getResourceAsStream(
+          "/original/necromancer-bone-wall-draw-1.10f.json"));
+      assertEquals(482, original.getInt("draw_count"));
+      int owner = player(world, SkillId.BONE_WALL);
+      Skills.Entry skill = Riiablo.files.skills.get(SkillId.BONE_WALL);
+      world.getSystem(EventSystem.class).dispatch(SkillDoEvent.obtain(
+          owner, skill.Id, -1, new Vector2(4, 0), skill.srvdofunc, skill.cltdofunc));
+      java.util.Set<Integer> frames = new java.util.HashSet<>();
+      com.riiablo.codec.COF cof = com.riiablo.codec.COF.loadFromFile(Riiablo.mpqs.resolve(
+          "data/global/monsters/BW/cof/BWS1hth.cof"));
+      assertEquals(24, cof.getNumFramesPerDir());
+      IntBag ids = pets(world);
+      for (int i = 0; i < ids.size(); i++) {
+        int id = ids.get(i);
+        com.riiablo.engine.server.component.Sequence sequence = world.getMapper(
+            com.riiablo.engine.server.component.Sequence.class).get(id);
+        org.junit.jupiter.api.Assertions.assertNotNull(sequence);
+        assertEquals(Engine.Monster.MODE_S1, sequence.mode1);
+        assertEquals(Engine.Monster.MODE_NU, sequence.mode2);
+        world.getMapper(com.riiablo.presentation.component.AnimationWrapper.class).create(id).animation.setCOF(cof);
+        world.getMapper(Angle.class).get(id).set(new Vector2(-1, 1).nor());
+      }
+      int id = ids.get(0);
+      com.riiablo.codec.Animation animation = world.getMapper(
+          com.riiablo.presentation.component.AnimationWrapper.class).get(id).animation;
+      frames.add(0);
+      world.setDelta(1f / 25f);
+      int ticks = 0;
+      while (world.getMapper(com.riiablo.engine.server.component.Sequence.class).has(id) && ticks++ < 100) {
+        world.process();
+        if (world.getMapper(com.riiablo.engine.server.component.Sequence.class).has(id)) {
+          frames.add(animation.getFrame());
+          assertEquals(0, animation.getDirection());
+        }
+      }
+      assertTrue(ticks < 100);
+      assertEquals(Engine.Monster.MODE_NU, world.getMapper(
+          com.riiablo.engine.server.component.CofReference.class).get(id).mode);
+      for (int frame : original.get("phases").get(0).get("frames").asIntArray())
+        assertTrue(frames.contains(frame), "original S1 frame " + frame);
+      animation.setCOF(com.riiablo.codec.COF.loadFromFile(Riiablo.mpqs.resolve(
+          "data/global/monsters/BW/cof/BWNUhth.cof")));
+      world.process();
+      assertEquals(0, animation.getDirection());
+      assertEquals(0, animation.getFrame());
+    } finally {
+      world.dispose(); Riiablo.anim = previousAnim; Riiablo.colors = previousColors; Riiablo.engine = previousWorld;
+    }
+  }
+
+  @Test
   void boneWallCreatesCentralAndEightPerpendicularSegments() {
     RecordingFactory factory = new RecordingFactory();
     World world = world(factory);
@@ -213,6 +278,10 @@ class NecromancerBoneWallIntegrationTest extends RiiabloTest {
       Monster monster = world.getMapper(Monster.class).create(id);
       monster.monstats = summon;
       monster.monstats2 = Riiablo.files.monstats2.get(summon.MonStatsEx);
+      world.getMapper(com.riiablo.engine.server.component.Class.class).create(id).type =
+          com.riiablo.engine.server.component.Class.Type.MON;
+      world.getMapper(com.riiablo.engine.server.component.CofReference.class).create(id)
+          .set(summon.Code, Engine.Monster.MODE_NU);
       world.getMapper(Position.class).create(id).position.set(x, y);
       world.getMapper(Angle.class).create(id);
       world.getMapper(AttributesWrapper.class).create(id).attrs = attributes(100);

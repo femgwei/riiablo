@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.riiablo.presentation.NecromancerClientLifecycleTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-01T02:28:33" hostname="DESKTOP-7GGAVHU" time="2.463">
+  <properties/>
+  <testcase name="terrorUsesNativeCastCarrierAndItsOwnTargetAreaMissile()" classname="com.riiablo.presentation.NecromancerClientLifecycleTest" time="1.897"/>
+  <testcase name="attractKeepsSingleTargetServerCallbackAndNativeAreaVisualAtSelectedUnit()" classname="com.riiablo.presentation.NecromancerClientLifecycleTest" time="0.013"/>
+  <testcase name="curseCreatesInvisibleControllerAndLateAreaChildren()" classname="com.riiablo.presentation.NecromancerClientLifecycleTest" time="0.014"/>
+  <testcase name="ironMaidenUsesNativeCastCarrierAndItsOwnTargetAreaMissile()" classname="com.riiablo.presentation.NecromancerClientLifecycleTest" time="0.031"/>
+  <testcase name="[1] Amplify Damage, amplify, 7" classname="com.riiablo.presentation.NecromancerClientLifecycleTest" time="0.074"/>
+  <testcase name="[2] Weaken, weaken, 6" classname="com.riiablo.presentation.NecromancerClientLifecycleTest" time="0.047"/>
+  <testcase name="spearEmitsFiniteStationaryTrailWithoutDccGate()" classname="com.riiablo.presentation.NecromancerClientLifecycleTest" time="0.003"/>
+  <testcase name="weakenUsesTheSameAuthoritativeCurseControllerAndCleansChildren()" classname="com.riiablo.presentation.NecromancerClientLifecycleTest" time="0.007"/>
+  <testcase name="confuseUsesNativeCastCarrierAndItsOwnTargetAreaMissile()" classname="com.riiablo.presentation.NecromancerClientLifecycleTest" time="0.009"/>
+  <testcase name="lifeTapUsesSelectedUnitPositionAndItsOwnAreaResourceWithStalePointer()" classname="com.riiablo.presentation.NecromancerClientLifecycleTest" time="0.013"/>
+  <testcase name="attractStateMarkerUsesItsNativeOverlayAndRealDcc()" classname="com.riiablo.presentation.NecromancerClientLifecycleTest" time="0.181"/>
+  <testcase name="lifeTapNativeOverlayAndActualMpqResourcesResolve()" classname="com.riiablo.presentation.NecromancerClientLifecycleTest" time="0.103"/>
+  <system-out><![CDATA[[MPQ] Loading patch_d2.mpq...
+[MPQ] Loading d2exp.mpq...
+[MPQ] Loading d2xmusic.mpq...
+[MPQ] Loading d2xtalk.mpq...
+[MPQ] Loading d2xvideo.mpq...
+[MPQ] Loading d2data.mpq...
+[MPQ] Loading d2char.mpq...
+[MPQ] Loading d2sfx.mpq...
+[MPQ] Loading d2music.mpq...
+[MPQ] Loading d2speech.mpq...
+[MPQ] Loading d2video.mpq...
+ATTRACT_RESOURCE path=data/global/overlays/CurseAttractHarmEffect.dcc directions=1 frames=24
+LIFE_TAP_RESOURCE path=data/global/missiles/CurseArea.dcc directions=16 frames=20
+LIFE_TAP_RESOURCE path=data/global/missiles/CurseCast.dcc directions=1 frames=25
+LIFE_TAP_RESOURCE path=data/global/overlays/CurseHit.dcc directions=1 frames=10
+LIFE_TAP_RESOURCE path=data/global/overlays/CurseRevVampireHit.dcc directions=1 frames=13
+LIFE_TAP_RESOURCE path=data/global/overlays/CurseReverseVampireEffect.dcc directions=1 frames=29
+]]></system-out>
+  <system-err><![CDATA[[Excel] class com.riiablo.codec.excel.AutoMap$Entry does not have a interface com.riiablo.codec.excel.Excel$Entry$Key set! Using LevelName
+[Excel] class com.riiablo.codec.excel.LvlSub$Entry does not have a interface com.riiablo.codec.excel.Excel$Entry$Key set! Using Name
+]]></system-err>
+</testsuite>

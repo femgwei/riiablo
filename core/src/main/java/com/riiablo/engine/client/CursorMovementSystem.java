@@ -170,6 +170,9 @@ public class CursorMovementSystem extends BaseSystem {
         stopTargeting(playerId);
       } else {
         iso.agg(tmpVec2.set(Gdx.input.getX(), Gdx.input.getY())).unproject().toWorld();
+        if (targetId != Engine.INVALID_ENTITY && mPosition.has(targetId)) {
+          tmpVec2.set(mPosition.get(targetId).position);
+        }
         if (!isSkillAllowedForInput(playerId, skillId)) {
           stopTargeting(playerId);
           return;
@@ -328,6 +331,11 @@ public class CursorMovementSystem extends BaseSystem {
       // active is not actionable yet. Do not swallow it: fall through to the
       // legacy edge/release path so a short throw click can be retried once
       // the sequence becomes interruptible.
+      // A fresh unit click starts a new selection. The previous kill latch
+      // still stops a held attack, but must not turn this new click into a move.
+      if (!actioneer.hasCasting(src) && !actioneer.hasSequence(src)) {
+        actioneer.clearLastAttackTargetDied(src);
+      }
       if (touchDown(src, pendingLeftX, pendingLeftY)) return true;
       pendingLeftClicks.restore(click);
       return false;

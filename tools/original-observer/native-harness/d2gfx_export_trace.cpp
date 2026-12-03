@@ -9,6 +9,7 @@
 #pragma comment(lib, "user32.lib")
 
 struct Candidate { const char* name; U rva; };
+static constexpr U MAX_TEXTURE_CALLS = 12000;
 struct WindowSearch { DWORD pid; HWND window = nullptr; };
 static BOOL CALLBACK findWindow(HWND hwnd, LPARAM argument) {
   auto& search = *reinterpret_cast<WindowSearch*>(argument);
@@ -64,6 +65,7 @@ int wmain(int argc, wchar_t** argv) {
   Controller d;
   bool success = false;
   std::size_t calls = 0;
+  U textureCalls = 0;
   auto output = std::filesystem::absolute(argv[3]);
   try {
     d.pid = std::stoul(argv[1]);
@@ -173,7 +175,7 @@ int wmain(int argc, wchar_t** argv) {
     // single stepping is used. This proves repeated frame attempts without
     // trapping thousands of sprite calls per second.
     U frameReturn = 0; DWORD frameThread = 0; U frameStarts = 0;
-    U textureReturn = 0; DWORD textureThread = 0; U textureEntry = 0; U textureCalls = 0;
+    U textureReturn = 0; DWORD textureThread = 0; U textureEntry = 0;
     for (const auto& candidate : candidates) {
       U address = gfx.base + candidate.rva;
       require(address >= gfx.base && address < gfx.base + gfx.size,
@@ -248,7 +250,7 @@ int wmain(int argc, wchar_t** argv) {
         trace << "{\"type\":\"event\",\"kind\":\"ORIGINAL_D2GFX_TEXTURE_RETURN\",\"elapsed_ms\":"
               << (GetTickCount64() - started) << ',' << windowState(d.pid, window.window) << "}\n" << std::flush;
         textureReturn = 0;
-        if (textureEntry && textureCalls < 5000) d.arm(textureEntry);
+        if (textureEntry && textureCalls < MAX_TEXTURE_CALLS) d.arm(textureEntry);
         d.resume(); continue;
       }
       std::array<U, 16> stack{};
@@ -300,6 +302,8 @@ int wmain(int argc, wchar_t** argv) {
   std::ofstream summary(output / "summary.json");
   summary << "{\"status\":\"" << (success && cleaned ? "passed" : "incomplete")
           << "\",\"events\":" << calls
+          << ",\"texture_calls\":" << textureCalls
+          << ",\"texture_call_limit\":" << MAX_TEXTURE_CALLS
           << ",\"candidate_count\":82"
           << ",\"detached\":" << (d.detached ? "true" : "false")
           << ",\"cleanup_confirmed\":" << (cleaned ? "true" : "false")

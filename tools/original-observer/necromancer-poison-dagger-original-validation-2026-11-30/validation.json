@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "java_home": "C:/Program Files/Java/jdk-17",
+  "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+  "execution": "core completed before separate D2GS task; --no-daemon --max-workers=1; no foreground or global input",
+  "core": {
+    "status": "passed",
+    "tests": 33,
+    "suites": [
+      {
+        "name": "com.riiablo.engine.client.PoisonDaggerCursorInputTest",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T10:24:14",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "2.426"
+      },
+      {
+        "name": "com.riiablo.engine.server.NativeNecromancerPoisonDaggerDataTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T10:24:22",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.0"
+      },
+      {
+        "name": "com.riiablo.engine.server.NecromancerBoneWallIntegrationTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T10:24:26",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.223"
+      },
+      {
+        "name": "com.riiablo.engine.server.NecromancerPoisonDaggerIntegrationTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T10:24:29",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.064"
+      },
+      {
+        "name": "com.riiablo.engine.server.PoisonDaggerOriginalDrawTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T10:24:10",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.525"
+      },
+      {
+        "name": "com.riiablo.item.NecromancerPoisonDaggerEquipmentTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T10:24:33",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.018"
+      },
+      {
+        "name": "com.riiablo.presentation.AnimationStepperTest",
+        "tests": "14",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T10:24:36",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.079"
+      }
+    ],
+    "task": ":core:test",
+    "log": "core-final.log",
+    "test_filters": [
+      "PoisonDaggerOriginalDrawTest",
+      "NecromancerPoisonDaggerEquipmentTest",
+      "PoisonDaggerCursorInputTest",
+      "NecromancerPoisonDaggerIntegrationTest",
+      "NativeNecromancerPoisonDaggerDataTest",
+      "AnimationStepperTest",
+      "NecromancerBoneWallIntegrationTest"
+    ]
+  },
+  "d2gs": {
+    "status": "passed",
+    "tests": 7,
+    "suites": [
+      {
+        "name": "com.riiablo.server.d2gs.D2GSSimulationAssemblyTest",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T10:25:40",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.349"
+      },
+      {
+        "name": "com.riiablo.server.d2gs.ServerEntityLifecycleTest",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T10:25:45",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.271"
+      }
+    ],
+    "task": ":server:d2gs:test",
+    "log": "d2gs.log",
+    "test_filters": [
+      "D2GSSimulationAssemblyTest",
+      "ServerEntityLifecycleTest"
+    ]
+  },
+  "python": {
+    "status": "passed",
+    "tests": 43,
+    "log": "python-final.log",
+    "cwd": "tools/original-observer",
+    "command": "python -m unittest test_poison_dagger_fixture test_necromancer_capture_route test_monster_target test_animation_compare test_bone_armor_draw_normalizer test_bone_armor_feedback test_broker_heartbeat"
+  },
+  "total_tests": 83,
+  "original": {
+    "run_id": "20261130-180501-99632155",
+    "runtime_status": "observed_private_desktop_minimized_equipped_dagger_A1_partial",
+    "native_collector_status": "passed",
+    "events": 5341,
+    "outer_status": "failed",
+    "player_sampler_modes": [
+      1,
+      7
+    ],
+    "attack_draw_count": 220,
+    "attack_frames": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      9,
+      10,
+      11,
+      13,
+      15,
+      16
+    ],
+    "spawn_identity": {
+      "player_id": 1,
+      "target_id": 22,
+      "target_class": 19,
+      "server_frame": 541,
+      "player_position": [
+        4522,
+        5642
+      ],
+      "target_position": [
+        4524,
+        5644
+      ],
+      "target_stats_changed": false,
+      "synthetic_damage_call": false,
+      "native_ai_after_detach": true,
+      "lifetime": "owned private game closes after capture"
+    },
+    "selected_target_id": 22,
+    "equipment": {
+      "code": "dgr",
+      "location": "equipped",
+      "body_slot": "RARM",
+      "durability": 16,
+      "quality": "normal",
+      "item_count": 1,
+      "item_sha256": "05c18ae6c9fa4bf432e80e73f5272965122fd1ce6dc077f114fd40e5e67f7b64",
+      "generator": "NecromancerPoisonDaggerEquipmentTest"
+    },
+    "trace_sha256": "4bbb2a18cdda13d71c1ffb7bfdd2370f50cf972cd596eebebf5ce0d96c988b35",
+    "raw_trace_archive": "capture/d2gfx-call-trace.jsonl.gz",
+    "cleanup": {
+      "desktop": "riiablo_poisondagger_e24e79351086",
+      "cleanup_attention_required": false,
+      "owned_game_closed": true,
+      "switched_desktop": false,
+      "global_input": false
+    }
+  },
+  "resource_check": {
+    "status": "partial",
+    "metadata_components": 10,
+    "resolved_candidates": 8,
+    "frames_per_direction": 19,
+    "unresolved_candidates": [
+      "data/global/chars/NE/SH/NESHlitA11hs.dcc",
+      "data/global/chars/NE/S3/NES3litA11ht.dcc"
+    ],
+    "scope": "COF weapon classes and candidate resource frame availability; not observed loaded filenames or final pixels"
+  },
+  "local_attack_clock": {
+    "status": "passed",
+    "cases": [
+      {
+        "weapon": "dgr",
+        "rate": 307,
+        "finish_tick": 16
+      },
+      {
+        "weapon": "dir",
+        "rate": 256,
+        "finish_tick": 19
+      }
+    ],
+    "scope": "Actual Player/equipment attack-rate calculation and per-tick presentation versus authoritative cursor; not native wall-clock timing"
+  },
+  "before": {
+    "status": "failed_as_expected",
+    "log": "clock-casting-before.log",
+    "xml": "clock-casting-before.xml",
+    "tests": 3,
+    "failures": 3,
+    "findings": [
+      "Base256 Casting73/A1 float presentation omitted frame15",
+      "Controlled direct authoritative rewind was not followed by independent presentation clock",
+      "Resource assertion initially assumed9 candidates; completed check found8, with SH and S3 unresolved"
+    ],
+    "scope": "Minimal base-rate clock fixture; final tests add actual Player/equipment attack-rate calculation; controlled rewind is not a reproduced live input bug"
+  },
+  "earlier_fixture_failures": [
+    "equipment-first-failed.xml",
+    "resource-first-failed.xml",
+    "resource-and-clock-second-failed.xml"
+  ],
+  "broker_cleanup": {
+    "status": "ready",
+    "active": null,
+    "child_pid": null,
+    "cleanup_blocked": false
+  },
+  "integrity": {
+    "raw_archive_sha256_matches": true,
+    "generated_item_matches_fixed_fixture": true,
+    "normalized_fixture_matches_full_record": true
+  },
+  "limitations": [
+    "D2Gfx export parameters are not final pixels or independent DCC selection-hook evidence",
+    "Class19 is not a GUID: death draws cannot be attributed to prepared target solely from these fields",
+    "Does not distinguish physical hit damage from poison damage or prove poison-state palette",
+    "Raw path directions are not DCC direction indices",
+    "No native attack timing inferred from software-breakpoint elapsed_ms",
+    "Resource candidates are derived from cell metadata, not observed loaded DCC filenames",
+    "SH lit/A1/1hs and S3 lit/A1/1ht candidates are absent from local MPQ; their sprite selection remains unresolved"
+  ],
+  "sha256": {
+    "core/src/main/java/com/riiablo/presentation/AnimationStepper.java": "4cd678e242a467a45121ac97cdd57fd4a8472edd09c421f03672166112cc9af2",
+    "core/src/main/java/com/riiablo/engine/server/AnimStepper.java": "41fd2d8a43c3ec4131a678254b66940e996a3d04c55b65472f22da4612745266",
+    "core/src/main/java/com/riiablo/engine/server/SequenceHandler.java": "fce16a57ef702744b0a890d89b85f668c406d4d1db253d31e7549ca1562e0b3a",
+    "core/src/main/java/com/riiablo/engine/server/AnimDataResolver.java": "f91cc418cbf9c8eae7942ca13e90e039d67e5f57b4a713d5f3d164cc8970a026",
+    "core/src/main/java/com/riiablo/engine/client/CursorMovementSystem.java": "fcfcb379ad83f877545174de64271b4145b68654cb8d4daadc161ceb15eb9790",
+    "core/src/test/java/com/riiablo/engine/server/PoisonDaggerOriginalDrawTest.java": "2aa85187994250907f775a737c07839f14c99a30de10fe2dbfc4f12770e0983d",
+    "core/src/test/java/com/riiablo/item/NecromancerPoisonDaggerEquipmentTest.java": "6bc25af266fd3eb7e188cf46f4f635c9315f0e470db2321d08a1f114e479d295",
+    "core/src/test/java/com/riiablo/engine/client/PoisonDaggerCursorInputTest.java": "7875e2eff84a6f8bd97fea006211ebe2176d3e2d8fdd5e7ad40f369831904f24",
+    "core/src/test/resources/original/necromancer-poison-dagger-draw-1.10f.json": "d7ff9e350b6916b569e4ddb20bfb2fda360d5ac3fffa5f834cc1a22110ce779a",
+    "tools/original-observer/normalize_poison_dagger_draw.py": "2c8f6f61fd1cd4f2d843923d300e084012f85560d2d42ec7091aa9fda8cbaef3",
+    "tools/original-observer/poison_dagger_fixture.py": "906deca97a95161e15c25c4150a8daf5198ea04ae83758c2946193e0ec9e0272",
+    "tools/original-observer/test_poison_dagger_fixture.py": "b21c07f224abc6deae7dd72b374af26b5a4e5d802f293ceac8f4c76a75c66d97",
+    "tools/original-observer/animation_compare.py": "11e3d43078610c7bd59d087a1cf47bf00ebbac8c99e186ed0d0ad54f0df71da9",
+    "tools/original-observer/bone_armor_background.py": "32a00a10f12e639cd848759c8ca36a7e870d64e17639e23ade298007ea1c13fe",
+    "tools/original-observer/collector_specs.py": "504a8672a4629cffa47ff26bed84ba381f2bba283022aabce33d278b79c7e68b",
+    "tools/original-observer/orchestrator.py": "f93b9400eaf551e4710c12409d785388eeb1928c9b93d7159262344a7fa65c84",
+    "tools/original-observer/jobs/necromancer-poison-dagger-d2gfx.json": "3d8d8f2cdb22eb09018da8daa9d46820cf003ac4a1aa5c649d80b97db7676173",
+    "tools/original-observer/jobs/necromancer-poison-dagger-private-desktop.json": "2a672ad507a95d4d5ef86aa736f0bf4bfa614ec55f5efa5fde8de775fe2ca315",
+    "tools/original-observer/class-skill-batch-2026-11-21/nec-manifest.json": "7dfea624c7b301ddd1d3dd287682bddaed0c7efae666d8b5f6bca9da1020d70a",
+    "docs/necromancer-poison-dagger-original-analysis-2026-11-30.md": "5383aef1c0de37498c36e5529d8d7f4776a1cc694b3da29b69d92dca2f2a03c4",
+    "tools/original-observer/fixtures/equipped-dgr-1.10f.d2i": "05c18ae6c9fa4bf432e80e73f5272965122fd1ce6dc077f114fd40e5e67f7b64"
+  }
+}

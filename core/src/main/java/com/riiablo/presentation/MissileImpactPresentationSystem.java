@@ -145,7 +145,7 @@ public class MissileImpactPresentationSystem extends IteratingSystem {
             || visual.missile.pCltDoFunc == 4 || MissileLoader.isPoisonSmokePuff(visual.missile)
              || MissileLoader.isBoneSpearTrail(visual.missile)
              || NativeFirestormPresentation.handles(visual));
-    callbackClock |= NativeInfernoPresentation.handles(visual);
+    callbackClock |= NativeInfernoPresentation.handles(visual) || isCurseCast(visual);
     if (!mAnimationWrapper.has(entityId) && !callbackClock) return;
     float delta = Math.max(0f, world.delta);
     Vector2 velocity = mVelocity.get(entityId).velocity;
@@ -171,7 +171,7 @@ public class MissileImpactPresentationSystem extends IteratingSystem {
     }
     if (distance > 0f) {
       if (MissileLoader.isPoisonSmokePuff(visual.missile)
-          || NativeInfernoPresentation.handles(visual)) {
+          || NativeInfernoPresentation.handles(visual) || isCurseCast(visual)) {
         NativePoisonMissileMotion.advance(mPosition.get(entityId), velocity,
             Math.max(1, Math.round(delta * 25f)));
       } else {
@@ -1127,6 +1127,15 @@ public class MissileImpactPresentationSystem extends IteratingSystem {
         && clientContext.files().Missiles.get(source.ExplosionMissile) != null) {
       children = new String[] {source.ExplosionMissile};
     }
+    // Bone Spirit has no CltHitSubMissile entries. Unit hits create its
+    // ExplosionMissile through the authoritative server collision path, but
+    // AlwaysExplode range expiry only emits this client impact event.
+    if (event.targetEntityId < 0 && "bonespirit".equalsIgnoreCase(source.Missile)
+        && source.AlwaysExplode && source.ExplosionMissile != null
+        && !source.ExplosionMissile.isEmpty()
+        && clientContext.files().Missiles.get(source.ExplosionMissile) != null) {
+      children = new String[] {source.ExplosionMissile};
+    }
     if ((children == null || children.length == 0) && event.impactDcc != null) {
       for (Missiles.Entry candidate : clientContext.files().Missiles) {
         if (candidate != null && event.impactDcc.equalsIgnoreCase(candidate.CelFile)) {
@@ -1263,6 +1272,11 @@ public class MissileImpactPresentationSystem extends IteratingSystem {
       return;
     }
     SpatialAudio.play(world, clientContext, event.targetEntityId, sound, true);
+  }
+
+  private static boolean isCurseCast(Missile visual) {
+    return visual != null && visual.missile != null
+        && "cursecast".equalsIgnoreCase(visual.missile.Missile);
   }
 
   static boolean isImpactVisualSuppressed(Missiles.Entry source, int targetEntityId) {

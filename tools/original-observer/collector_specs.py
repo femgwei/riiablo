@@ -1,6 +1,21 @@
 """Finite collector contracts. Never silently ignore requested scenarios."""
 from pathlib import Path
 
+from necromancer_curse_batch import CURSE_SKILL_ORDER
+GOLEM_SKILL_ORDER = (75, 85, 94)
+
+
+def is_golem_skill_sequence(skills):
+    if not isinstance(skills, (list, tuple)) or not skills:
+        return False
+    if any(isinstance(skill, bool) or not isinstance(skill, int)
+           or skill not in GOLEM_SKILL_ORDER for skill in skills):
+        return False
+    if len(set(skills)) != len(skills):
+        return False
+    selected = set(skills)
+    return list(skills) == [skill for skill in GOLEM_SKILL_ORDER if skill in selected]
+
 ROOT = Path(__file__).resolve().parent
 COLLECTORS = {
     "native_ai_batch": ("d2game_ai_batch", {"class_id": 5}),
@@ -56,6 +71,18 @@ COLLECTORS = {
 }
 
 
+def is_curse_skill_sequence(skills):
+    if not isinstance(skills, (list, tuple)) or not skills:
+        return False
+    if any(isinstance(skill, bool) or not isinstance(skill, int)
+           or skill not in CURSE_SKILL_ORDER for skill in skills):
+        return False
+    if len(set(skills)) != len(skills):
+        return False
+    selected = set(skills)
+    return list(skills) == [skill for skill in CURSE_SKILL_ORDER if skill in selected]
+
+
 def validate_collector(name, scenario):
     if name not in COLLECTORS:
         raise ValueError("collector is not allow-listed: " + str(name))
@@ -99,7 +126,8 @@ def validate_collector(name, scenario):
                     raise ValueError("unsupported Bash scenario field: " + key)
             return ROOT / "native-harness" / "build" / "d2game_barbarian_target.exe"
     if name == "native_runtime_trace" and isinstance(scenario, dict):
-        allowed = {"scope", "seconds", "input", "skill", "level", "class", "render_state", "prepare_corpse", "target_corpse", "prepare_bone_armor_attacker"}
+        allowed = {"scope", "seconds", "input", "skill", "level", "class", "render_state", "prepare_corpse", "target_corpse", "prepare_bone_armor_attacker", "target_nearby_monster", "prepare_teeth_target", "prepare_necromancer_target", "reuse_prepared_target", "select_skill", "curse_sequence", "curse_sequence_spacing_ms"}
+        allowed |= {"golem_sequence", "golem_sequence_spacing_ms"}
         if not set(scenario).issubset(allowed):
             raise ValueError("unsupported runtime trace scenario field")
         if scenario.get("scope", expected["scope"]) != expected["scope"]:
@@ -114,6 +142,75 @@ def validate_collector(name, scenario):
                 or scenario.get("class") != 2 or scenario.get("skill") != 68
                 or scenario.get("level") != 20 or scenario.get("prepare_corpse") or scenario.get("target_corpse")):
             raise ValueError("Bone Armor attacker requires the fixed class2/skill68/level20 D2Gfx fixture")
+        necromancer_target_skills = {66, 67, 72, 73, *CURSE_SKILL_ORDER}
+        if "target_nearby_monster" in scenario and (
+                scenario.get("input") != "d2gfx_callchain" or scenario["target_nearby_monster"] is not True
+                or scenario.get("class") != 2 or scenario.get("skill") not in necromancer_target_skills
+                or scenario.get("level") != 20 or scenario.get("prepare_corpse")
+                or scenario.get("target_corpse") or scenario.get("prepare_bone_armor_attacker")):
+            raise ValueError("Monster targeting requires the reviewed class2/skill66-or67/level20 D2Gfx fixture")
+        if "select_skill" in scenario and (
+                scenario.get("select_skill") is not True
+                or scenario.get("input") != "d2gfx_callchain"
+                or scenario.get("class") != 2
+                or (scenario.get("skill") not in CURSE_SKILL_ORDER
+                    and scenario.get("skill") not in GOLEM_SKILL_ORDER)
+                or scenario.get("level") != 20):
+            raise ValueError("skill selection is fixed to level20 Necromancer curse/golem D2Gfx batches")
+        if "curse_sequence" in scenario and (
+                scenario.get("input") != "d2gfx_callchain"
+                or scenario.get("class") != 2
+                or scenario.get("level") != 20
+                or scenario.get("skill") not in CURSE_SKILL_ORDER
+                or scenario.get("select_skill") is not True
+                or scenario.get("target_nearby_monster") is not True
+                or not is_curse_skill_sequence(scenario.get("curse_sequence"))
+                or scenario["curse_sequence"][0] != scenario.get("skill")):
+            raise ValueError("curse sequence requires an ordered level20 Necromancer D2Gfx target capture")
+        if "curse_sequence_spacing_ms" in scenario and (
+                "curse_sequence" not in scenario
+                or isinstance(scenario["curse_sequence_spacing_ms"], bool)
+                or not isinstance(scenario["curse_sequence_spacing_ms"], int)
+                or not 500 <= scenario["curse_sequence_spacing_ms"] <= 2000):
+            raise ValueError("curse sequence spacing must be 500..2000ms and requires a sequence")
+        if "golem_sequence" in scenario and (
+                scenario.get("input") != "d2gfx_callchain"
+                or scenario.get("class") != 2
+                or scenario.get("level") != 20
+                or scenario.get("skill") not in GOLEM_SKILL_ORDER
+                or scenario.get("select_skill") is not True
+                or not is_golem_skill_sequence(scenario.get("golem_sequence"))
+                or scenario["golem_sequence"][0] != scenario.get("skill")):
+            raise ValueError("golem sequence requires an ordered level20 Necromancer D2Gfx capture")
+        if "golem_sequence_spacing_ms" in scenario and (
+                "golem_sequence" not in scenario
+                or isinstance(scenario["golem_sequence_spacing_ms"], bool)
+                or not isinstance(scenario["golem_sequence_spacing_ms"], int)
+                or not 500 <= scenario["golem_sequence_spacing_ms"] <= 3000):
+            raise ValueError("golem sequence spacing must be 500..3000ms and requires a sequence")
+        if "prepare_necromancer_target" in scenario and (
+                scenario.get("prepare_necromancer_target") is not True
+                or scenario.get("input") != "d2gfx_callchain"
+                or scenario.get("class") != 2
+                or scenario.get("skill") not in CURSE_SKILL_ORDER
+                or scenario.get("level") != 20
+                or scenario.get("target_nearby_monster") is not True
+                or scenario.get("prepare_teeth_target")):
+            raise ValueError("Necromancer target preparation requires a fixed curse target scenario")
+        if "reuse_prepared_target" in scenario and (
+                scenario.get("reuse_prepared_target") is not True
+                or scenario.get("input") != "d2gfx_callchain"
+                or scenario.get("class") != 2
+                or scenario.get("skill") not in CURSE_SKILL_ORDER
+                or scenario.get("level") != 20
+                or scenario.get("target_nearby_monster") is not True
+                or scenario.get("prepare_teeth_target")
+                or scenario.get("prepare_necromancer_target")):
+            raise ValueError("target reuse is fixed to later Necromancer curse batch entries")
+        if "prepare_teeth_target" in scenario and (
+                scenario.get("prepare_teeth_target") is not True
+                or scenario.get("target_nearby_monster") is not True):
+            raise ValueError("Target preparation requires the reviewed Necromancer monster-target scenario")
         if scenario.get("input") == "client_callchain":
             return ROOT / "native-harness" / "build" / "d2client_animation_trace.exe"
         if scenario.get("input") == "d2gfx_callchain":

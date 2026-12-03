@@ -58,4 +58,23 @@ class MonsterSpeedCompositionTest extends RiiabloTest {
     assertEquals(0f, velocity.nativeMonsterVelocityBonus);
     assertEquals(7.5f, velocity.speed(false) * velocity.movementMultiplier(), 0.0001f);
   }
+
+  @Test void decrepifyMovementModifierReachesActualMonsterVelocityAndClears() {
+    try (DiabPrisonIntegrationTest.Fixture f = new DiabPrisonIntegrationTest.Fixture("diablo")) {
+      int id = f.factory.createMonster(Riiablo.files.monstats.get("fallen1").hcIdx, 150, 150);
+      Velocity velocity = f.world.getMapper(Velocity.class).get(id);
+      float normal = velocity.speed(false) * velocity.movementMultiplier();
+      StateList states = f.world.getMapper(UnitStates.class).get(id).stateList;
+      assertNotNull(com.riiablo.engine.server.skill.NecromancerSkills.applyCurse(
+          states, Riiablo.files.States, Riiablo.files.skills.get(87), 1, id,
+          Riiablo.files.DifficultyLevels.get(0), f.attrs(id), false));
+      f.world.getSystem(StateUpdater.class).refreshAfterSkillMove(id);
+      float slowed = velocity.speed(false) * velocity.movementMultiplier();
+      assertTrue(slowed > 0f && slowed < normal,
+          "Decrepify must slow the real monster velocity");
+      states.removeState(StateId.DECREPIFY);
+      f.world.getSystem(StateUpdater.class).refreshAfterSkillMove(id);
+      assertEquals(normal, velocity.speed(false) * velocity.movementMultiplier(), .0001f);
+    }
+  }
 }

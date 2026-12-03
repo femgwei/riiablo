@@ -44,3 +44,8 @@ The focused core validation passed:
 This trace does not establish the caster COF sequence, target-hit timing, final
 native removal, or GPU blend output. Those remain open and are recorded as
 limitations rather than inferred from the draw sample.
+
+
+## Hit and terminal cleanup follow-up (2026-12-01)
+
+The earlier minimized draw sample had no controlled target, so it could not establish hit timing or native removal. A new headless integration case uses the real 30-frame Poison Nova row and MissileCollisionSystem, places a target at the already-proven hit coordinate (5,0), verifies the poison state is applied, and checks all 64 radial missiles are removed by the native terminal frame. This reuses the retained original run; no original game was launched. Six focused core tests passed (Nova integration4, native motion1, native data1). This proves the reconstruction's hit and bounded lifetime behavior, not retail removal timing or GPU output.

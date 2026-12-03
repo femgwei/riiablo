@@ -1,0 +1,13 @@
+{
+  "id": "20261201-174558-3e8fc6d2",
+  "status": "failed",
+  "started": 1796118358.716445,
+  "broker_pid": 25512,
+  "command": {
+    "op": "run_job",
+    "job": "necromancer-curse-batch-private-desktop"
+  },
+  "error": "cannot import name 'is_curse_skill_sequence' from 'necromancer_curse_batch' (F:\\3rd_src\\riiablo\\tools\\original-observer\\necromancer_curse_batch.py)",
+  "traceback": "Traceback (most recent call last):\n  File \"F:\\3rd_src\\riiablo\\tools\\original-observer\\resident_broker.py\", line 376, in serve_once\n    result[\"result\"] = self.execute(command, directory)\n  File \"F:\\3rd_src\\riiablo\\tools\\original-observer\\resident_broker.py\", line 325, in execute\n    _orchestrator = importlib.reload(_orchestrator)\n  File \"F:\\3rd_src\\emsdk\\python\\3.9.2-nuget_64bit\\lib\\importlib\\__init__.py\", line 169, in reload\n    _bootstrap._exec(spec, module)\n  File \"<frozen importlib._bootstrap>\", line 613, in _exec\n  File \"<frozen importlib._bootstrap_external>\", line 790, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 228, in _call_with_frames_removed\n  File \"F:\\3rd_src\\riiablo\\tools\\original-observer\\orchestrator.py\", line 19, in <module>\n    from necromancer_curse_batch import (\nImportError: cannot import name 'is_curse_skill_sequence' from 'necromancer_curse_batch' (F:\\3rd_src\\riiablo\\tools\\original-observer\\necromancer_curse_batch.py)\n",
+  "finished": 1796118358.7804415
+}

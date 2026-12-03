@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "Lower Resist headless client/curse data path plus Decrepify cursor regression",
+  "production_changed": true,
+  "core": {
+    "status": "passed",
+    "tests": 59,
+    "suites": [
+      {
+        "name": "com.riiablo.presentation.NecromancerClientLifecycleTest",
+        "tests": "13",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T03:23:02",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "2.546"
+      },
+      {
+        "name": "com.riiablo.engine.server.NecromancerCurseIntegrationTest",
+        "tests": "19",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T03:23:00",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.069"
+      },
+      {
+        "name": "com.riiablo.engine.server.NativeNecromancerCurseDataTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T03:22:57",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.003"
+      },
+      {
+        "name": "com.riiablo.presentation.StateOverlaySystemTest",
+        "tests": "17",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T03:23:09",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.397"
+      },
+      {
+        "name": "com.riiablo.engine.server.DecrepifyPresentationClockTest",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T03:22:50",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.235"
+      },
+      {
+        "name": "com.riiablo.engine.server.MonsterSpeedCompositionTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T03:22:54",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.272"
+      }
+    ],
+    "task": ":core:test",
+    "log": "core-final.log",
+    "java_home": "C:/Program Files/Java/jdk-17",
+    "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "gradle_d2Home": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "flags": [
+      "--no-daemon",
+      "--max-workers=1"
+    ]
+  },
+  "original": {
+    "status": "not_run_for_lower_resist_original_capture",
+    "skill_draws": 0
+  },
+  "batch_runtime_status": "not_run_in_class_batch",
+  "d2gs": "not_run_no_server_changes",
+  "source_sha256": {
+    "core/src/test/java/com/riiablo/presentation/NecromancerClientLifecycleTest.java": "f2086702def12fcfec8e3dda82b2c475fa0534d01eb0b2980f09363c8a43d57e",
+    "core/src/test/java/com/riiablo/engine/server/NecromancerCurseIntegrationTest.java": "946e165961941b4e6ce629386b28dc34d9ad412a126893f0608f3e5539876da7",
+    "core/src/test/java/com/riiablo/engine/server/NativeNecromancerCurseDataTest.java": "db0575e4e0c503b0ef252c9aba87a5a95318428951ba746511ab20cef4e799af",
+    "core/src/main/java/com/riiablo/presentation/AnimationStepper.java": "170b484c0a16a9375ec7552fbe85d7338d8b5befbb3a0fa55ab6a379b06ac4ce",
+    "core/src/test/java/com/riiablo/engine/server/DecrepifyPresentationClockTest.java": "bfa68d6275b7ea8c6db7ccc84541b5cf73dbe2b966010483eb0a9b0e701a52e8",
+    "core/src/test/java/com/riiablo/engine/server/MonsterSpeedCompositionTest.java": "3fa102d3236b35b6ceaace2bd2c0addf4a3e4e6f3280f8f2428efc793ac79abe",
+    "tools/original-observer/class-skill-batch-2026-11-21/class-skill-inventory.json": "11b24a3fc8d01529146304b770a44fbf3c2b38f016a39fe0163bf4573bef7b2f",
+    "tools/original-observer/class-skill-batch-2026-11-21/nec-manifest.json": "da45bbde0841a72240afe46bd0764d0e66654e5a4ca55266f740bc7467c01477",
+    "docs/necromancer-lower-resist-client-analysis-2026-12-01.md": "36c235fb63967546d482a19820764e7f4500b228154fd7681c00a5cdd6df4972"
+  },
+  "limitations": [
+    "No original/GPU comparison",
+    "Elemental resistance state data does not prove client pixels",
+    "No claim on original overlay timing or cleanup"
+  ]
+}

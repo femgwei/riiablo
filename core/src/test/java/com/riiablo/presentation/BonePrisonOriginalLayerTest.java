@@ -88,14 +88,14 @@ class BonePrisonOriginalLayerTest extends RiiabloTest {
     }
   }
 
-  @Test void boneWallAndOtherSummonsKeepTheirOrdinaryDirectionResolution() {
+  @Test void unobservedBoneWallCorpseKeepsOrdinaryDirectionResolution() {
     Riiablo.colors = new com.riiablo.Colors();
-    COF cof = COF.loadFromFile(Riiablo.mpqs.resolve("data/global/monsters/BW/cof/BWNUhth.cof"));
+    COF cof = COF.loadFromFile(Riiablo.mpqs.resolve("data/global/monsters/BW/cof/BWDDhth.cof"));
     World world = new World(new WorldConfigurationBuilder().with(new DirectionResolver()).build());
     try {
       int id = world.create();
       world.getMapper(SummonedPet.class).create(id).skillId = SkillId.BONE_WALL;
-      world.getMapper(CofReference.class).create(id).set("BW", Engine.Monster.MODE_NU);
+      world.getMapper(CofReference.class).create(id).set("BW", Engine.Monster.MODE_DD);
       Animation animation = world.getMapper(AnimationWrapper.class).create(id).animation;
       animation.setCOF(cof);
       Angle angle = world.getMapper(Angle.class).create(id);

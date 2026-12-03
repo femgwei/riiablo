@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "java": "JDK17",
+  "d2_home": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+  "scope": "Headless targeted tests and original relative flight draw comparison; impact and GPU parity pending",
+  "core": {
+    "status": "passed",
+    "tests": 19,
+    "suites": [
+      {
+        "name": "com.riiablo.engine.server.DruidShockWaveTest",
+        "tests": "6",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T01:15:19",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.301"
+      },
+      {
+        "name": "com.riiablo.engine.server.MultipleShotGoldenDamageTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T01:15:23",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.002"
+      },
+      {
+        "name": "com.riiablo.engine.server.NativeTeethMotionTest",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T01:15:27",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.049"
+      },
+      {
+        "name": "com.riiablo.engine.server.ServerSkillSystemTest",
+        "tests": "7",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T01:15:27",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.005"
+      },
+      {
+        "name": "com.riiablo.presentation.NecromancerClientLifecycleTest",
+        "tests": "3",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T01:15:30",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "1.849"
+      }
+    ],
+    "log": "tools\\original-observer\\necromancer-teeth-validation-2026-11-30\\core.log",
+    "task": ":core:test",
+    "filters": [
+      "NativeTeethMotionTest",
+      "NecromancerClientLifecycleTest",
+      "ServerSkillSystemTest",
+      "DruidShockWaveTest",
+      "MultipleShotGoldenDamageTest"
+    ],
+    "arguments": [
+      "-Dorg.gradle.java.home=C:/Program Files/Java/jdk-17",
+      "-Pd2Home=G:/BaiduNetdiskDownload/Diablo II 1.10F",
+      "--no-daemon"
+    ]
+  },
+  "d2gs": {
+    "status": "passed",
+    "tests": 7,
+    "suites": [
+      {
+        "name": "com.riiablo.server.d2gs.D2GSSimulationAssemblyTest",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T01:15:06",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.347"
+      },
+      {
+        "name": "com.riiablo.server.d2gs.ServerEntityLifecycleTest",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T01:15:10",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.305"
+      }
+    ],
+    "log": "tools\\original-observer\\necromancer-teeth-validation-2026-11-30\\d2gs.log",
+    "task": ":server:d2gs:test",
+    "filters": [
+      "D2GSSimulationAssemblyTest",
+      "ServerEntityLifecycleTest"
+    ],
+    "arguments": [
+      "-Dorg.gradle.java.home=C:/Program Files/Java/jdk-17",
+      "-Pd2Home=G:/BaiduNetdiskDownload/Diablo II 1.10F",
+      "--no-daemon"
+    ]
+  },
+  "python": {
+    "status": "passed",
+    "tests": 30,
+    "command": "python -m unittest test_animation_compare test_bone_armor_draw_normalizer test_bone_armor_feedback test_broker_heartbeat",
+    "cwd": "tools/original-observer",
+    "log": "tools\\original-observer\\necromancer-teeth-validation-2026-11-30\\python.log"
+  },
+  "cleanup": {
+    "status": "ready",
+    "active": null,
+    "child_pid": null,
+    "cleanup_blocked": false,
+    "last_task_status": "failed",
+    "original_processes_remaining": 0
+  },
+  "original": {
+    "run_id": "20261130-090743-aa080ca9",
+    "native_collector": "passed",
+    "outer": "failed",
+    "runtime_status": "observed_private_desktop_minimized_d2gfx_partial",
+    "draws": 756,
+    "closed_batches": 36,
+    "impact_draws": 0
+  },
+  "sha256": {
+    "core/src/main/java/com/riiablo/engine/server/ServerEntityFactory.java": "f7b0a11d7cbf9b52d497ae87ad6cdc909fa0d75fa8a8ff8b943d3d653c904e95",
+    "core/src/main/java/com/riiablo/engine/server/MissileCollisionSystem.java": "aa5502a7e2fcce483cc36cf5695772fd99b640a78b7c8fca5c2ba4e6752dca89",
+    "core/src/main/java/com/riiablo/engine/server/missile/NativeTeethMotion.java": "decc40f9537ace9eee8e93e1a9fdd6c12afae61494198cfb9b24c21e60ff3944",
+    "core/src/test/java/com/riiablo/engine/server/NativeTeethMotionTest.java": "2854cc5477dbfe138a3b64baa8741122a2e1440114603946da84860f35101e3f",
+    "core/src/test/resources/original/necromancer-teeth-draw-1.10f.json": "956aa4f99ecc737cb95bf3b0fe3ff21f720dea81a48b064e7c450b0d24f69a87"
+  },
+  "total_tests": 56
+}

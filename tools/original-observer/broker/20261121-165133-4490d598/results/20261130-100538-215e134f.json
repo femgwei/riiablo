@@ -1,0 +1,15 @@
+{
+  "id": "20261130-100538-215e134f",
+  "status": "completed",
+  "started": 1796004338.3693275,
+  "broker_pid": 25512,
+  "command": {
+    "op": "run_job",
+    "job": "necromancer-teeth-private-desktop"
+  },
+  "result": {
+    "status": "passed",
+    "report": "F:\\3rd_src\\riiablo\\tools\\original-observer\\broker\\20261121-165133-4490d598\\runs\\20261130-100538-215e134f\\orchestrator\\orchestrator.json"
+  },
+  "finished": 1796004424.4894648
+}

@@ -35,6 +35,16 @@ def card_has_name(control, name):
         for line in control.get("lines", []) for cell in line)
 
 
+def mouse_wheel_params(delta, screen_x, screen_y):
+    if not -32768 <= delta <= 32767:
+        raise ValueError("mouse wheel delta is outside signed 16-bit range")
+    if not -32768 <= screen_x <= 32767 or not -32768 <= screen_y <= 32767:
+        raise ValueError("mouse wheel coordinates are outside signed 16-bit range")
+    wparam = (delta & 0xFFFF) << 16
+    lparam = ((screen_y & 0xFFFF) << 16) | (screen_x & 0xFFFF)
+    return wparam, lparam
+
+
 def write_json(path, value):
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -137,6 +147,7 @@ def run(args):
                     files={p.name: dict(sha256=digest(p), size=p.stat().st_size, mtime=p.stat().st_mtime) for p in save_path.glob("*") if p.is_file()}))
         iconic = api(win.u, "IsIconic", W.BOOL, W.HWND)
         post = api(win.u, "PostMessageW", W.BOOL, W.HWND, W.UINT, C.c_size_t, C.c_ssize_t)
+        client_to_screen = api(win.u, "ClientToScreen", W.BOOL, W.HWND, C.POINTER(W.POINT))
         desktop = win.get_thread_desktop(api(win.k, "GetCurrentThreadId", W.DWORD)())
         initial_windows = [w for w in win.windows(desktop, args.pid) if w["class"] == "Diablo II"]
         if args.visible_run and len(initial_windows) == 1 and iconic(initial_windows[0]["hwnd"]):
@@ -156,6 +167,7 @@ def run(args):
         report["hidden_window_reused"] = hidden_prepared
         handled, automatic_stages = set(), set()
         sample_count, animation_values, seed_values, window_states = 0, set(), set(), set()
+        character_scroll_attempts, last_character_scroll = 0, 0.0
         walker = TownExitWalker(win, process, modules, args.output) if args.walk_to_level else None
         walk_finished_at = None
         with (args.output / "samples.jsonl").open("w", encoding="utf-8") as stream:
@@ -327,6 +339,27 @@ def run(args):
                         automatic_stages.add("select_character")
                     elif selected:
                         automatic_stages.add("select_character")
+                    elif select_screen and not cards and character_scroll_attempts < 12:
+                        now = time.monotonic()
+                        if now - last_character_scroll >= 0.8:
+                            cursor = W.POINT(400, 350)
+                            screen = W.POINT(cursor.x, cursor.y)
+                            win.checked(client_to_screen(hwnd, C.byref(screen)))
+                            wheel_wparam, wheel_lparam = mouse_wheel_params(-120, screen.x, screen.y)
+                            cursor_lparam = cursor.x | (cursor.y << 16)
+                            action = dict(command=dict(op="scroll_character_list", delta=-120,
+                                                       target=args.character),
+                                          elapsed_ms=snapshot["elapsed_ms"],
+                                          delivery="PostMessageW", hwnd=hwnd,
+                                          cursor_client=[cursor.x, cursor.y],
+                                          cursor_screen=[screen.x, screen.y])
+                            report["actions"].append(action)
+                            win.checked(post(hwnd, 0x200, 0, cursor_lparam))  # WM_MOUSEMOVE
+                            win.checked(post(hwnd, 0x20A, wheel_wparam, wheel_lparam))  # WM_MOUSEWHEEL
+                            action["posted"] = True
+                            character_scroll_attempts += 1
+                            last_character_scroll = now
+                            write_json(args.output / "progress.json", report)
 
                 if args.auto_single_player and args.character and "confirm_character" not in automatic_stages:
                     cs = snapshot["controls"]

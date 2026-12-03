@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "status": "passed",
+  "tests": 11,
+  "suites": [
+    {
+      "name": "com.riiablo.engine.server.NativeTeethMotionTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-30T01:26:59",
+      "hostname": "DESKTOP-7GGAVHU",
+      "time": "0.261"
+    },
+    {
+      "name": "com.riiablo.presentation.AuthoritativeAreaSkillPresentationTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-11-30T01:27:06",
+      "hostname": "DESKTOP-7GGAVHU",
+      "time": "0.038"
+    }
+  ],
+  "original_run": "20261130-090743-aa080ca9",
+  "original_new_capture": false,
+  "pre_clamp_draws_compared": 399,
+  "batches": 19,
+  "lanes_per_batch": 21,
+  "screen_axis_tolerance_pixels": 2.01,
+  "method": "production SrvDo008 direction and native motion, explicit first-batch lane mapping, nearest one-to-one direction/position matching in each later batch",
+  "limitations": [
+    "No stable missile GUID in draw records",
+    "Quantized projected relative positions, not pixel parity",
+    "Original impact204 remains unobserved"
+  ],
+  "log": "tools\\original-observer\\necromancer-teeth-validation-2026-11-30\\fan-quantized.log",
+  "command": "gradlew.bat -Dorg.gradle.java.home=C:/Program Files/Java/jdk-17 :core:test -Pd2Home=G:/BaiduNetdiskDownload/Diablo II 1.10F --tests '*NativeTeethMotionTest' --tests '*AuthoritativeAreaSkillPresentationTest' --no-daemon",
+  "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+  "test_sha256": "467bb04a91e9272e9b65bb6c326b4a2dab0025d35d277c62fa042da421b44142",
+  "initial_failures": [
+    "fan-initial-failed.xml: unstable draw ordering",
+    "fan-mapping-failed.xml: first-batch side lanes also reordered",
+    "fan-one-pixel-failed.xml: one-pixel relative-coordinate bound too tight"
+  ]
+}

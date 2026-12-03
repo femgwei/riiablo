@@ -1,0 +1,4395 @@
+{
+  "status": "passed",
+  "cleanup_attention_required": false,
+  "switched_desktop": false,
+  "global_input": false,
+  "desktop": "riiablo_teeth_081825fcc2f7",
+  "capture_exit_code": 0,
+  "capture": {
+    "status": "passed",
+    "job": "F:\\3rd_src\\riiablo\\tools\\original-observer\\broker\\20261121-165133-4490d598\\runs\\20261130-100538-215e134f\\orchestrator\\worker\\private-capture-job.json",
+    "home": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F",
+    "character": "CXNecro",
+    "batches": [
+      {
+        "name": "teeth-unit-target-d2gfx-minimized",
+        "command_file": "001-teeth-unit-target-d2gfx-minimized.json",
+        "status": "completed",
+        "native_result": {
+          "status": "passed",
+          "events": 5103,
+          "candidate_count": 82,
+          "detached": true,
+          "cleanup_confirmed": true,
+          "scope": "one-shot D2Gfx entries; temporary software breakpoint code/context writes; no synthetic game calls; not final backend output"
+        }
+      }
+    ],
+    "elevation": "administrator",
+    "scope": "allow-listed original loader/menu/process session; no arbitrary shell",
+    "prepared_fixture": {
+      "name": "CXNecro",
+      "life": 8000,
+      "mana": 8000,
+      "backup": "F:\\3rd_src\\riiablo\\tools\\original-observer\\broker\\20261121-165133-4490d598\\runs\\20261130-100538-215e134f\\orchestrator\\worker\\capture-run\\CXNecro-before.d2s",
+      "class_id": 2,
+      "summon_skill": 67,
+      "summon_skill_level": 20
+    },
+    "loader_reused": false,
+    "loader_pid": 33420,
+    "loader_ready": {
+      "modules": [
+        "aclayers.dll",
+        "advapi32.dll",
+        "apphelp.dll",
+        "audioses.dll",
+        "bcp47langs.dll",
+        "bcrypt.dll",
+        "bcryptprimitives.dll",
+        "bnclient.dll",
+        "cfgmgr32.dll",
+        "clbcatq.dll",
+        "combase.dll",
+        "comctl32.dll",
+        "comdlg32.dll",
+        "coremessaging.dll",
+        "coreuicomponents.dll",
+        "crtdll.dll",
+        "d2client.dll",
+        "d2cmp.dll",
+        "d2common.dll",
+        "d2game.dll",
+        "d2gdi.dll",
+        "d2gfx.dll",
+        "d2lang.dll",
+        "d2launch.dll",
+        "d2mcpclient.dll",
+        "d2multi.dll",
+        "d2net.dll",
+        "d2sound.dll",
+        "d2v110各版本免cd全功能启动.exe",
+        "d2win.dll",
+        "d3d10warp.dll",
+        "d3d11.dll",
+        "dcomp.dll",
+        "devobj.dll",
+        "dsound.dll",
+        "dui70.dll",
+        "duser.dll",
+        "dwmapi.dll",
+        "dwrite.dll",
+        "dxcore.dll",
+        "dxgi.dll",
+        "fog.dll",
+        "gdi32.dll",
+        "gdi32full.dll",
+        "ijl11.dll",
+        "imagehlp.dll",
+        "imm32.dll",
+        "inputswitch.dll",
+        "kernel.appcore.dll",
+        "kernel32.dll",
+        "kernelbase.dll",
+        "mmdevapi.dll",
+        "mpr.dll",
+        "msctf.dll",
+        "msctfmonitor.dll",
+        "msutb.dll",
+        "msvcp_win.dll",
+        "msvcrt.dll",
+        "ntdll.dll",
+        "ntmarta.dll",
+        "ole32.dll",
+        "oleaut32.dll",
+        "powrprof.dll",
+        "propsys.dll",
+        "rasadhlp.dll",
+        "resourcepolicyclient.dll",
+        "rpcrt4.dll",
+        "sechost.dll",
+        "setupapi.dll",
+        "sfc.dll",
+        "sfc_os.dll",
+        "shcore.dll",
+        "shell32.dll",
+        "shlwapi.dll",
+        "smackw32.dll",
+        "sortserver2003compat.dll",
+        "storm.dll",
+        "textinputframework.dll",
+        "textshaping.dll",
+        "ucrtbase.dll",
+        "uianimation.dll",
+        "umpdc.dll",
+        "user32.dll",
+        "uxtheme.dll",
+        "version.dll",
+        "win32u.dll",
+        "windows.storage.dll",
+        "windowscodecs.dll",
+        "wininet.dll",
+        "winmm.dll",
+        "winmmbase.dll",
+        "winspool.drv",
+        "winsta.dll",
+        "wintypes.dll",
+        "wldp.dll",
+        "wow64.dll",
+        "wow64cpu.dll",
+        "wow64win.dll",
+        "ws2_32.dll",
+        "wsock32.dll"
+      ],
+      "windows": [
+        {
+          "hwnd": 12655000,
+          "title": "Tooltip",
+          "class": "Touch Tooltip Window",
+          "visible": false,
+          "width": 0,
+          "height": 0,
+          "children": [
+            {
+              "hwnd": 528168,
+              "title": "",
+              "class": "DirectUIHWND",
+              "visible": false,
+              "width": 0,
+              "height": 0
+            }
+          ]
+        },
+        {
+          "hwnd": 23987566,
+          "title": "",
+          "class": "UAC_InputIndicatorOverlayWnd",
+          "visible": true,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "hwnd": 7214652,
+          "title": "",
+          "class": "UAC Input Indicator",
+          "visible": true,
+          "width": 50,
+          "height": 50,
+          "children": [
+            {
+              "hwnd": 2167968,
+              "title": "",
+              "class": "DirectUIHWND",
+              "visible": true,
+              "width": 50,
+              "height": 50
+            }
+          ]
+        },
+        {
+          "hwnd": 47057910,
+          "title": "CiceroUIWndFrame",
+          "class": "CiceroUIWndFrame",
+          "visible": false,
+          "width": 200,
+          "height": 200
+        },
+        {
+          "hwnd": 6100852,
+          "title": "TF_FloatingLangBar_WndTitle",
+          "class": "CiceroUIWndFrame",
+          "visible": false,
+          "width": 46,
+          "height": 22
+        },
+        {
+          "hwnd": 79496350,
+          "title": "CompatWindow",
+          "class": "CompatWindowDesktopReplacement",
+          "visible": false,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "hwnd": 64557472,
+          "title": "D2Loader v1.10b14 Build On Oct 29 2003",
+          "class": "Diablo II",
+          "visible": true,
+          "width": 800,
+          "height": 600
+        },
+        {
+          "hwnd": 39916952,
+          "title": "",
+          "class": "CicLoaderWndClass",
+          "visible": false,
+          "width": 130,
+          "height": 10
+        },
+        {
+          "hwnd": 15993244,
+          "title": "Default IME",
+          "class": "IME",
+          "visible": false,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "hwnd": 94438712,
+          "title": "MSCTFIME UI",
+          "class": "MSCTFIME UI",
+          "visible": false,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "hwnd": 37491198,
+          "title": "Default IME",
+          "class": "IME",
+          "visible": false,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "classes": [
+        "CicLoaderWndClass",
+        "CiceroUIWndFrame",
+        "CompatWindowDesktopReplacement",
+        "Diablo II",
+        "IME",
+        "MSCTFIME UI",
+        "Touch Tooltip Window",
+        "UAC Input Indicator",
+        "UAC_InputIndicatorOverlayWnd"
+      ]
+    },
+    "entry_exit_code": 0,
+    "entry": {
+      "pid": 33420,
+      "status": "scene_observed",
+      "memory_writes": false,
+      "remote_execution": false,
+      "global_input": false,
+      "actions": [
+        {
+          "command": {
+            "op": "click",
+            "address": 154710016,
+            "text": "單一玩者"
+          },
+          "control": {
+            "address": 154710016,
+            "type": 6,
+            "flags": 5,
+            "x": 264,
+            "y": 324,
+            "width": 272,
+            "height": 35,
+            "callback": 1872882704,
+            "text": "單一玩者",
+            "virtual_key": 0,
+            "pressed": 0,
+            "pending": 0
+          },
+          "x": 400,
+          "y": 307,
+          "elapsed_ms": 9359,
+          "delivery": "PostMessageW",
+          "posted": true
+        },
+        {
+          "command": {
+            "op": "click",
+            "address": 154714112,
+            "text": "好"
+          },
+          "control": {
+            "address": 154714112,
+            "type": 6,
+            "flags": 5,
+            "x": 627,
+            "y": 572,
+            "width": 128,
+            "height": 35,
+            "callback": 1872844480,
+            "text": "好",
+            "virtual_key": 13,
+            "pressed": 0,
+            "pending": 0
+          },
+          "x": 691,
+          "y": 555,
+          "elapsed_ms": 10719,
+          "delivery": "PostMessageW",
+          "posted": true
+        },
+        {
+          "command": {
+            "op": "walk",
+            "x": 512,
+            "y": 320,
+            "target": [
+              4405,
+              5628
+            ],
+            "player": [
+              4393,
+              5628
+            ],
+            "camera": [
+              -20080,
+              79952
+            ],
+            "path_index": 0,
+            "click": 1
+          },
+          "elapsed_ms": 12078,
+          "delivery": "PostMessageW",
+          "posted": true
+        },
+        {
+          "command": {
+            "op": "walk",
+            "x": 484,
+            "y": 306,
+            "target": [
+              4410,
+              5628
+            ],
+            "player": [
+              4399,
+              5628
+            ],
+            "camera": [
+              -19972,
+              80006
+            ],
+            "path_index": 6,
+            "click": 2
+          },
+          "elapsed_ms": 14109,
+          "delivery": "PostMessageW",
+          "posted": true
+        },
+        {
+          "command": {
+            "op": "walk",
+            "x": 480,
+            "y": 320,
+            "target": [
+              4419,
+              5628
+            ],
+            "player": [
+              4408,
+              5627
+            ],
+            "camera": [
+              -19824,
+              80064
+            ],
+            "path_index": 15,
+            "click": 3
+          },
+          "elapsed_ms": 15437,
+          "delivery": "PostMessageW",
+          "posted": true
+        },
+        {
+          "command": {
+            "op": "walk",
+            "x": 508,
+            "y": 318,
+            "target": [
+              4431,
+              5628
+            ],
+            "player": [
+              4419,
+              5628
+            ],
+            "camera": [
+              -19660,
+              80162
+            ],
+            "path_index": 26,
+            "click": 4
+          },
+          "elapsed_ms": 16781,
+          "delivery": "PostMessageW",
+          "posted": true
+        },
+        {
+          "command": {
+            "op": "walk",
+            "x": 492,
+            "y": 310,
+            "target": [
+              4442,
+              5628
+            ],
+            "player": [
+              4430,
+              5628
+            ],
+            "camera": [
+              -19468,
+              80258
+            ],
+            "path_index": 37,
+            "click": 5
+          },
+          "elapsed_ms": 18156,
+          "delivery": "PostMessageW",
+          "posted": true
+        },
+        {
+          "command": {
+            "op": "walk",
+            "x": 512,
+            "y": 320,
+            "target": [
+              4455,
+              5628
+            ],
+            "player": [
+              4443,
+              5628
+            ],
+            "camera": [
+              -19280,
+              80352
+            ],
+            "path_index": 50,
+            "click": 6
+          },
+          "elapsed_ms": 19500,
+          "delivery": "PostMessageW",
+          "posted": true
+        },
+        {
+          "command": {
+            "op": "walk",
+            "x": 448,
+            "y": 320,
+            "target": [
+              4465,
+              5631
+            ],
+            "player": [
+              4454,
+              5629
+            ],
+            "camera": [
+              -19104,
+              80456
+            ],
+            "path_index": 61,
+            "click": 7
+          },
+          "elapsed_ms": 20844,
+          "delivery": "PostMessageW",
+          "posted": true
+        },
+        {
+          "command": {
+            "op": "walk",
+            "x": 376,
+            "y": 348,
+            "target": [
+              4470,
+              5636
+            ],
+            "player": [
+              4460,
+              5630
+            ],
+            "camera": [
+              -19032,
+              80508
+            ],
+            "path_index": 67,
+            "click": 8
+          },
+          "elapsed_ms": 21625,
+          "delivery": "PostMessageW",
+          "posted": true
+        },
+        {
+          "command": {
+            "op": "walk",
+            "x": 404,
+            "y": 340,
+            "target": [
+              4480,
+              5641
+            ],
+            "player": [
+              4470,
+              5636
+            ],
+            "camera": [
+              -18980,
+              80636
+            ],
+            "path_index": 77,
+            "click": 9
+          },
+          "elapsed_ms": 23094,
+          "delivery": "PostMessageW",
+          "posted": true
+        },
+        {
+          "command": {
+            "op": "walk",
+            "x": 514,
+            "y": 305,
+            "target": [
+              4486,
+              5641
+            ],
+            "player": [
+              4475,
+              5642
+            ],
+            "camera": [
+              -18994,
+              80719
+            ],
+            "path_index": 82,
+            "click": 10
+          },
+          "elapsed_ms": 24500,
+          "delivery": "PostMessageW",
+          "posted": true
+        },
+        {
+          "command": {
+            "op": "walk",
+            "x": 465,
+            "y": 291,
+            "target": [
+              4491,
+              5641
+            ],
+            "player": [
+              4480,
+              5642
+            ],
+            "camera": [
+              -18865,
+              80773
+            ],
+            "path_index": 87,
+            "click": 11
+          },
+          "elapsed_ms": 25375,
+          "delivery": "PostMessageW",
+          "posted": true
+        },
+        {
+          "command": {
+            "op": "walk",
+            "x": 515,
+            "y": 319,
+            "target": [
+              4500,
+              5641
+            ],
+            "player": [
+              4488,
+              5641
+            ],
+            "camera": [
+              -18771,
+              80817
+            ],
+            "path_index": 95,
+            "click": 12
+          },
+          "elapsed_ms": 26203,
+          "delivery": "PostMessageW",
+          "posted": true
+        },
+        {
+          "command": {
+            "op": "walk",
+            "x": 510,
+            "y": 319,
+            "target": [
+              4508,
+              5641
+            ],
+            "player": [
+              4496,
+              5641
+            ],
+            "camera": [
+              -18638,
+              80881
+            ],
+            "path_index": 103,
+            "click": 13
+          },
+          "elapsed_ms": 27703,
+          "delivery": "PostMessageW",
+          "posted": true
+        },
+        {
+          "command": {
+            "op": "walk",
+            "x": 501,
+            "y": 315,
+            "target": [
+              4521,
+              5641
+            ],
+            "player": [
+              4509,
+              5641
+            ],
+            "camera": [
+              -18421,
+              80989
+            ],
+            "path_index": 116,
+            "click": 14
+          },
+          "elapsed_ms": 29109,
+          "delivery": "PostMessageW",
+          "posted": true
+        }
+      ],
+      "foreground_before": null,
+      "screen_before": [
+        1920,
+        1080
+      ],
+      "executable": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2v110各版本免CD全功能启动.exe",
+      "modules": {
+        "d2v110各版本免cd全功能启动.exe": {
+          "base": 4194304,
+          "size": 45056,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2v110各版本免CD全功能启动.exe"
+        },
+        "ntdll.dll": {
+          "base": 1995702272,
+          "size": 1720320,
+          "path": "C:\\WINDOWS\\SysWOW64\\ntdll.dll"
+        },
+        "wow64.dll": {
+          "base": 140705631502336,
+          "size": 364544,
+          "path": "C:\\WINDOWS\\System32\\wow64.dll"
+        },
+        "wow64win.dll": {
+          "base": 140705635434496,
+          "size": 536576,
+          "path": "C:\\WINDOWS\\System32\\wow64win.dll"
+        },
+        "wow64cpu.dll": {
+          "base": 1995636736,
+          "size": 40960,
+          "path": "C:\\WINDOWS\\System32\\wow64cpu.dll"
+        },
+        "kernel32.dll": {
+          "base": 1986396160,
+          "size": 983040,
+          "path": "C:\\WINDOWS\\SysWOW64\\KERNEL32.DLL"
+        },
+        "kernelbase.dll": {
+          "base": 1991966720,
+          "size": 2334720,
+          "path": "C:\\WINDOWS\\SysWOW64\\KERNELBASE.dll"
+        },
+        "apphelp.dll": {
+          "base": 1879638016,
+          "size": 651264,
+          "path": "C:\\WINDOWS\\SysWOW64\\apphelp.dll"
+        },
+        "aclayers.dll": {
+          "base": 1416560640,
+          "size": 2641920,
+          "path": "C:\\WINDOWS\\SysWOW64\\AcLayers.DLL"
+        },
+        "msvcrt.dll": {
+          "base": 1981415424,
+          "size": 782336,
+          "path": "C:\\WINDOWS\\SysWOW64\\msvcrt.dll"
+        },
+        "user32.dll": {
+          "base": 1961558016,
+          "size": 1687552,
+          "path": "C:\\WINDOWS\\SysWOW64\\USER32.dll"
+        },
+        "win32u.dll": {
+          "base": 1987772416,
+          "size": 98304,
+          "path": "C:\\WINDOWS\\SysWOW64\\win32u.dll"
+        },
+        "gdi32.dll": {
+          "base": 1995046912,
+          "size": 147456,
+          "path": "C:\\WINDOWS\\SysWOW64\\GDI32.dll"
+        },
+        "gdi32full.dll": {
+          "base": 1970470912,
+          "size": 950272,
+          "path": "C:\\WINDOWS\\SysWOW64\\gdi32full.dll"
+        },
+        "msvcp_win.dll": {
+          "base": 1980891136,
+          "size": 503808,
+          "path": "C:\\WINDOWS\\SysWOW64\\msvcp_win.dll"
+        },
+        "ucrtbase.dll": {
+          "base": 1963261952,
+          "size": 1179648,
+          "path": "C:\\WINDOWS\\SysWOW64\\ucrtbase.dll"
+        },
+        "shell32.dll": {
+          "base": 1964441600,
+          "size": 5992448,
+          "path": "C:\\WINDOWS\\SysWOW64\\SHELL32.dll"
+        },
+        "shlwapi.dll": {
+          "base": 1990983680,
+          "size": 282624,
+          "path": "C:\\WINDOWS\\SysWOW64\\SHLWAPI.dll"
+        },
+        "oleaut32.dll": {
+          "base": 1991311360,
+          "size": 614400,
+          "path": "C:\\WINDOWS\\SysWOW64\\OLEAUT32.dll"
+        },
+        "combase.dll": {
+          "base": 1987903488,
+          "size": 2621440,
+          "path": "C:\\WINDOWS\\SysWOW64\\combase.dll"
+        },
+        "rpcrt4.dll": {
+          "base": 1980104704,
+          "size": 782336,
+          "path": "C:\\WINDOWS\\SysWOW64\\RPCRT4.dll"
+        },
+        "setupapi.dll": {
+          "base": 1974599680,
+          "size": 4423680,
+          "path": "C:\\WINDOWS\\SysWOW64\\SETUPAPI.dll"
+        },
+        "cfgmgr32.dll": {
+          "base": 1982660608,
+          "size": 241664,
+          "path": "C:\\WINDOWS\\SysWOW64\\cfgmgr32.dll"
+        },
+        "bcrypt.dll": {
+          "base": 1979973632,
+          "size": 102400,
+          "path": "C:\\WINDOWS\\SysWOW64\\bcrypt.dll"
+        },
+        "mpr.dll": {
+          "base": 1936654336,
+          "size": 102400,
+          "path": "C:\\WINDOWS\\SysWOW64\\MPR.dll"
+        },
+        "sfc.dll": {
+          "base": 1718091776,
+          "size": 12288,
+          "path": "C:\\WINDOWS\\SysWOW64\\sfc.dll"
+        },
+        "winspool.drv": {
+          "base": 1518600192,
+          "size": 512000,
+          "path": "C:\\WINDOWS\\SysWOW64\\WINSPOOL.DRV"
+        },
+        "shcore.dll": {
+          "base": 1960902656,
+          "size": 552960,
+          "path": "C:\\WINDOWS\\SysWOW64\\shcore.dll"
+        },
+        "sfc_os.dll": {
+          "base": 1825898496,
+          "size": 65536,
+          "path": "C:\\WINDOWS\\SysWOW64\\sfc_os.DLL"
+        },
+        "sortserver2003compat.dll": {
+          "base": 2043805696,
+          "size": 57344,
+          "path": "C:\\WINDOWS\\SysWOW64\\SortServer2003Compat.dll"
+        },
+        "imm32.dll": {
+          "base": 1960706048,
+          "size": 151552,
+          "path": "C:\\WINDOWS\\SysWOW64\\IMM32.DLL"
+        },
+        "advapi32.dll": {
+          "base": 1972961280,
+          "size": 507904,
+          "path": "C:\\WINDOWS\\SysWOW64\\ADVAPI32.dll"
+        },
+        "sechost.dll": {
+          "base": 1985871872,
+          "size": 483328,
+          "path": "C:\\WINDOWS\\SysWOW64\\sechost.dll"
+        },
+        "storm.dll": {
+          "base": 1878720512,
+          "size": 282624,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\STORM.dll"
+        },
+        "comdlg32.dll": {
+          "base": 1994326016,
+          "size": 716800,
+          "path": "C:\\WINDOWS\\SysWOW64\\comdlg32.dll"
+        },
+        "version.dll": {
+          "base": 1960574976,
+          "size": 32768,
+          "path": "C:\\WINDOWS\\SysWOW64\\VERSION.dll"
+        },
+        "crtdll.dll": {
+          "base": 268500992,
+          "size": 159744,
+          "path": "C:\\WINDOWS\\SysWOW64\\CRTDLL.dll"
+        },
+        "comctl32.dll": {
+          "base": 1815216128,
+          "size": 2162688,
+          "path": "C:\\WINDOWS\\WinSxS\\x86_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.3636_none_a863d714867441db\\Comctl32.dll"
+        },
+        "bnclient.dll": {
+          "base": 1877999616,
+          "size": 143360,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\bnclient.dll"
+        },
+        "d2lang.dll": {
+          "base": 1874919424,
+          "size": 86016,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2Lang.dll"
+        },
+        "fog.dll": {
+          "base": 1878327296,
+          "size": 352256,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\Fog.dll"
+        },
+        "wsock32.dll": {
+          "base": 1939210240,
+          "size": 32768,
+          "path": "C:\\WINDOWS\\SysWOW64\\WSOCK32.dll"
+        },
+        "ws2_32.dll": {
+          "base": 1982922752,
+          "size": 405504,
+          "path": "C:\\WINDOWS\\SysWOW64\\WS2_32.dll"
+        },
+        "d2gfx.dll": {
+          "base": 1873215488,
+          "size": 135168,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\d2gfx.dll"
+        },
+        "d2net.dll": {
+          "base": 1874853888,
+          "size": 53248,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\d2net.dll"
+        },
+        "d2client.dll": {
+          "base": 1873412096,
+          "size": 1257472,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\d2client.dll"
+        },
+        "d2cmp.dll": {
+          "base": 1876885504,
+          "size": 1077248,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2CMP.dll"
+        },
+        "d2game.dll": {
+          "base": 1875050496,
+          "size": 1208320,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2Game.dll"
+        },
+        "winmm.dll": {
+          "base": 1955463168,
+          "size": 163840,
+          "path": "C:\\WINDOWS\\SysWOW64\\WINMM.dll"
+        },
+        "d2sound.dll": {
+          "base": 1872232448,
+          "size": 90112,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2Sound.dll"
+        },
+        "d2win.dll": {
+          "base": 1871314944,
+          "size": 851968,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2Win.dll"
+        },
+        "d2mcpclient.dll": {
+          "base": 1872691200,
+          "size": 86016,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2MCPClient.dll"
+        },
+        "ijl11.dll": {
+          "base": 1610612736,
+          "size": 188416,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\ijl11.dll"
+        },
+        "dsound.dll": {
+          "base": 2071068672,
+          "size": 520192,
+          "path": "C:\\WINDOWS\\SysWOW64\\DSOUND.dll"
+        },
+        "powrprof.dll": {
+          "base": 1839398912,
+          "size": 278528,
+          "path": "C:\\WINDOWS\\SysWOW64\\powrprof.dll"
+        },
+        "winmmbase.dll": {
+          "base": 1824063488,
+          "size": 118784,
+          "path": "C:\\WINDOWS\\SysWOW64\\winmmbase.dll"
+        },
+        "d2common.dll": {
+          "base": 40960000,
+          "size": 737280,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2Common.dll"
+        },
+        "umpdc.dll": {
+          "base": 1839333376,
+          "size": 53248,
+          "path": "C:\\WINDOWS\\SysWOW64\\UMPDC.dll"
+        },
+        "d2launch.dll": {
+          "base": 1872822272,
+          "size": 212992,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\d2launch.dll"
+        },
+        "rasadhlp.dll": {
+          "base": 1841823744,
+          "size": 32768,
+          "path": "C:\\Windows\\SysWOW64\\rasadhlp.dll"
+        },
+        "imagehlp.dll": {
+          "base": 1990852608,
+          "size": 102400,
+          "path": "C:\\WINDOWS\\SysWOW64\\imagehlp.dll"
+        },
+        "d2gdi.dll": {
+          "base": 1870856192,
+          "size": 61440,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2Gdi.dll"
+        },
+        "smackw32.dll": {
+          "base": 54657024,
+          "size": 106496,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\smackw32.dll"
+        },
+        "uxtheme.dll": {
+          "base": 1818099712,
+          "size": 475136,
+          "path": "C:\\WINDOWS\\SysWOW64\\uxtheme.dll"
+        },
+        "msctf.dll": {
+          "base": 1979056128,
+          "size": 868352,
+          "path": "C:\\WINDOWS\\SysWOW64\\MSCTF.dll"
+        },
+        "dwmapi.dll": {
+          "base": 1811546112,
+          "size": 155648,
+          "path": "C:\\WINDOWS\\SysWOW64\\dwmapi.dll"
+        },
+        "textshaping.dll": {
+          "base": 1817444352,
+          "size": 610304,
+          "path": "C:\\WINDOWS\\SysWOW64\\TextShaping.dll"
+        },
+        "kernel.appcore.dll": {
+          "base": 1940193280,
+          "size": 61440,
+          "path": "C:\\WINDOWS\\SysWOW64\\kernel.appcore.dll"
+        },
+        "bcryptprimitives.dll": {
+          "base": 1987379200,
+          "size": 389120,
+          "path": "C:\\WINDOWS\\SysWOW64\\bcryptPrimitives.dll"
+        },
+        "msctfmonitor.dll": {
+          "base": 2043871232,
+          "size": 90112,
+          "path": "C:\\WINDOWS\\SysWOW64\\msctfmonitor.dll"
+        },
+        "msutb.dll": {
+          "base": 2044002304,
+          "size": 208896,
+          "path": "C:\\WINDOWS\\SysWOW64\\MSUTB.dll"
+        },
+        "winsta.dll": {
+          "base": 1955135488,
+          "size": 290816,
+          "path": "C:\\WINDOWS\\SysWOW64\\WINSTA.dll"
+        },
+        "ole32.dll": {
+          "base": 1984888832,
+          "size": 929792,
+          "path": "C:\\WINDOWS\\SysWOW64\\ole32.dll"
+        },
+        "textinputframework.dll": {
+          "base": 1810759680,
+          "size": 757760,
+          "path": "C:\\WINDOWS\\SysWOW64\\textinputframework.dll"
+        },
+        "coreuicomponents.dll": {
+          "base": 1807482880,
+          "size": 2617344,
+          "path": "C:\\WINDOWS\\SysWOW64\\CoreUIComponents.dll"
+        },
+        "coremessaging.dll": {
+          "base": 1810104320,
+          "size": 634880,
+          "path": "C:\\WINDOWS\\SysWOW64\\CoreMessaging.dll"
+        },
+        "ntmarta.dll": {
+          "base": 1914241024,
+          "size": 167936,
+          "path": "C:\\WINDOWS\\SysWOW64\\ntmarta.dll"
+        },
+        "wintypes.dll": {
+          "base": 1827209216,
+          "size": 901120,
+          "path": "C:\\WINDOWS\\SysWOW64\\wintypes.dll"
+        },
+        "clbcatq.dll": {
+          "base": 1972436992,
+          "size": 516096,
+          "path": "C:\\WINDOWS\\SysWOW64\\clbcatq.dll"
+        },
+        "propsys.dll": {
+          "base": 1882456064,
+          "size": 794624,
+          "path": "C:\\Windows\\SysWOW64\\PROPSYS.dll"
+        },
+        "dwrite.dll": {
+          "base": 1784741888,
+          "size": 2146304,
+          "path": "C:\\WINDOWS\\SysWOW64\\dwrite.dll"
+        },
+        "windowscodecs.dll": {
+          "base": 1805910016,
+          "size": 1511424,
+          "path": "C:\\WINDOWS\\SysWOW64\\WindowsCodecs.dll"
+        },
+        "uianimation.dll": {
+          "base": 2033254400,
+          "size": 245760,
+          "path": "C:\\WINDOWS\\SysWOW64\\UIAnimation.dll"
+        },
+        "dxcore.dll": {
+          "base": 1362100224,
+          "size": 180224,
+          "path": "C:\\WINDOWS\\SysWOW64\\dxcore.dll"
+        },
+        "mmdevapi.dll": {
+          "base": 1823604736,
+          "size": 438272,
+          "path": "C:\\WINDOWS\\SysWOW64\\MMDevApi.dll"
+        },
+        "devobj.dll": {
+          "base": 1898643456,
+          "size": 167936,
+          "path": "C:\\WINDOWS\\SysWOW64\\DEVOBJ.dll"
+        },
+        "audioses.dll": {
+          "base": 1821900800,
+          "size": 1269760,
+          "path": "C:\\WINDOWS\\SysWOW64\\AUDIOSES.DLL"
+        },
+        "inputswitch.dll": {
+          "base": 2044329984,
+          "size": 446464,
+          "path": "C:\\Windows\\SysWOW64\\InputSwitch.dll"
+        },
+        "wininet.dll": {
+          "base": 1945763840,
+          "size": 4542464,
+          "path": "C:\\Windows\\SysWOW64\\WININET.dll"
+        },
+        "bcp47langs.dll": {
+          "base": 1826357248,
+          "size": 294912,
+          "path": "C:\\Windows\\SysWOW64\\Bcp47Langs.dll"
+        },
+        "resourcepolicyclient.dll": {
+          "base": 1821835264,
+          "size": 61440,
+          "path": "C:\\WINDOWS\\SysWOW64\\resourcepolicyclient.dll"
+        },
+        "dui70.dll": {
+          "base": 2030895104,
+          "size": 1437696,
+          "path": "C:\\Windows\\SysWOW64\\DUI70.dll"
+        },
+        "duser.dll": {
+          "base": 2032467968,
+          "size": 487424,
+          "path": "C:\\Windows\\SysWOW64\\DUser.dll"
+        },
+        "d3d11.dll": {
+          "base": 1773862912,
+          "size": 1966080,
+          "path": "C:\\Windows\\SysWOW64\\d3d11.dll"
+        },
+        "dxgi.dll": {
+          "base": 1771503616,
+          "size": 794624,
+          "path": "C:\\Windows\\SysWOW64\\dxgi.dll"
+        },
+        "d3d10warp.dll": {
+          "base": 146276352,
+          "size": 6037504,
+          "path": "C:\\WINDOWS\\SysWOW64\\D3D10Warp.dll"
+        },
+        "windows.storage.dll": {
+          "base": 1926758400,
+          "size": 6369280,
+          "path": "C:\\WINDOWS\\SysWOW64\\windows.storage.dll"
+        },
+        "wldp.dll": {
+          "base": 1936457728,
+          "size": 147456,
+          "path": "C:\\Windows\\SysWOW64\\Wldp.dll"
+        },
+        "dcomp.dll": {
+          "base": 1772355584,
+          "size": 1458176,
+          "path": "C:\\WINDOWS\\SysWOW64\\dcomp.dll"
+        },
+        "d2multi.dll": {
+          "base": 1872363520,
+          "size": 286720,
+          "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\d2multi.dll"
+        }
+      },
+      "hashes": {
+        "D2Client.dll": "94466b84c0593ab682f1d3d8dc65ef4f8170f33e430865d802bc752458b2b282",
+        "D2Common.dll": "b9d1a27c6a35992932c7c47438d02e5269f878e899f6e614d507902cecd1beab",
+        "D2Game.dll": "2bd92fb25e3e4b8269930712620ba9db00cdc1aa44569d87dc4aba76553272b6",
+        "D2Win.dll": "9d47815916fc7082ef86fc50705331e3f59d1ffe19e46217ac0551f7d9ee6066",
+        "D2Gfx.dll": "b4247efe73169b66fe95c8cc3d085b9646e8fbf171688fee6b69799f791e56b8"
+      },
+      "command_line": {
+        "status": "read",
+        "value": "\"G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2v110各版本免CD全功能启动.exe\" -w -res800"
+      },
+      "registered_save_path": "G:\\BaiduNetdiskDownload\\Diablo II\\Save",
+      "save_backups": [
+        {
+          "source": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\save",
+          "backup": "F:\\3rd_src\\riiablo\\tools\\original-observer\\broker\\20261121-165133-4490d598\\runs\\20261130-100538-215e134f\\orchestrator\\worker\\capture-run\\entry\\save-backup-0",
+          "files": {
+            "wp-a.d2s": {
+              "sha256": "92ce4e0b116132b5554382f608fe0caab42142760b6c8cbe0a8173ff857bf387",
+              "size": 1001,
+              "mtime": 1386499056.7071855
+            },
+            "wp-a.ma0": {
+              "sha256": "18872232d6e64988960fe7f5c460df2a2306795747c452720a7d1eb533bc96be",
+              "size": 5034,
+              "mtime": 1790711574.6928012
+            },
+            "wp-a.map": {
+              "sha256": "7a0cd8758a441b172d81284189036d51aca6b31b79910e98565c666ac5f5a347",
+              "size": 24,
+              "mtime": 1790711574.6887994
+            }
+          }
+        },
+        {
+          "source": "G:\\BaiduNetdiskDownload\\Diablo II\\Save",
+          "backup": "F:\\3rd_src\\riiablo\\tools\\original-observer\\broker\\20261121-165133-4490d598\\runs\\20261130-100538-215e134f\\orchestrator\\worker\\capture-run\\entry\\save-backup-1",
+          "files": {
+            "aaa.d2s": {
+              "sha256": "da228b3481343b5a1f221905103e434ee75722f44410593c6d5752f84bdbacdf",
+              "size": 1661,
+              "mtime": 1794991332.5221584
+            },
+            "aaa.key": {
+              "sha256": "5b857c7f7d4dab66bc332029788790bbc3b19e599c98c591ccd6f4d1802c2e53",
+              "size": 1142,
+              "mtime": 1790861221.9629333
+            },
+            "aaa.ma0": {
+              "sha256": "29202c15fc3ec7de620a6043a6da901dca870e7e3762dcee46167437343d0584",
+              "size": 10798,
+              "mtime": 1794754582.2663445
+            },
+            "aaa.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1790861222.032966
+            },
+            "Census.d2s": {
+              "sha256": "85fcbb27df5a21d02dfa101c3e165c2d4025808bf1376afe96308f6e4be25340",
+              "size": 1661,
+              "mtime": 1794755232.4830847
+            },
+            "Census.key": {
+              "sha256": "5b857c7f7d4dab66bc332029788790bbc3b19e599c98c591ccd6f4d1802c2e53",
+              "size": 1142,
+              "mtime": 1790861221.9629333
+            },
+            "Census.ma0": {
+              "sha256": "29202c15fc3ec7de620a6043a6da901dca870e7e3762dcee46167437343d0584",
+              "size": 10798,
+              "mtime": 1794754582.2663445
+            },
+            "Census.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1790861222.032966
+            },
+            "CensusB.d2s": {
+              "sha256": "0a96e4a34bab55854e2527aa135aa9200815c42a491325019986cec9f3357d46",
+              "size": 853,
+              "mtime": 1794755829.072262
+            },
+            "CensusB.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1794564094.218438
+            },
+            "CensusB.ma0": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "size": 0,
+              "mtime": 1794564094.3080342
+            },
+            "CensusB.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1794564094.307032
+            },
+            "CensusSorc.d2s": {
+              "sha256": "a3f0080d6ccb360847cf9f41805f671e2b934805a972681e590804370660cb1e",
+              "size": 963,
+              "mtime": 1794844044.2159958
+            },
+            "CensusSorc.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1794755740.7573392
+            },
+            "CensusSorc.ma0": {
+              "sha256": "8ceac7baec18185e697fc16e8f81edcfcced855299a18e63e494ad0dd253e5ea",
+              "size": 4914,
+              "mtime": 1794841547.460851
+            },
+            "CensusSorc.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1794755740.75834
+            },
+            "CXArctic.d2s": {
+              "sha256": "7e99f985280808b3a7f244fc1faae2480e21a4a9e2e67d0f6627bf683f94891e",
+              "size": 853,
+              "mtime": 1795275421.4193366
+            },
+            "CXArctic.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795256055.7678664
+            },
+            "CXArctic.ma0": {
+              "sha256": "5301eb0b4498f31a00bf666b17fbc7b995506a4cbffc9009a1ec9d56cdb26b18",
+              "size": 5066,
+              "mtime": 1795258670.2639647
+            },
+            "CXArctic.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795256055.8544023
+            },
+            "CXBarb.d2s": {
+              "sha256": "3c3a455c3f3dcb78f8f15ae95eea75b315312d29ac27716c599f71b940d44f5d",
+              "size": 957,
+              "mtime": 1794642633.6051605
+            },
+            "CXBarb.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1794564094.218438
+            },
+            "CXBarb.ma0": {
+              "sha256": "b0b157d66df23fcb3899085afff20e4db4d4ca795eff9a441c860265654e5c5a",
+              "size": 5010,
+              "mtime": 1794632066.2517567
+            },
+            "CXBarb.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1794564094.307032
+            },
+            "CXBarbWW.d2s": {
+              "sha256": "1e79c13d8f6177f28c8ac9b9f02dce2c609123dc7531b23008c3ba5f140fca4b",
+              "size": 957,
+              "mtime": 1795050759.5034354
+            },
+            "CXBarbWW.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1794564094.218438
+            },
+            "CXBarbWW.ma0": {
+              "sha256": "b0b157d66df23fcb3899085afff20e4db4d4ca795eff9a441c860265654e5c5a",
+              "size": 5010,
+              "mtime": 1794632066.2517567
+            },
+            "CXBarbWW.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1794564094.307032
+            },
+            "CXBlaze.d2s": {
+              "sha256": "94923b1212af429dc1814b9178ff2953213ad2c2bd6cf5a3fd986169d73d93f7",
+              "size": 853,
+              "mtime": 1795072376.8397994
+            },
+            "CXBlaze.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795071501.7930777
+            },
+            "CXBlaze.ma0": {
+              "sha256": "56220d0566a84f4079b3b4c7872a7433015e44a83b1d8129776a07b4e982104e",
+              "size": 5128,
+              "mtime": 1795072377.1702495
+            },
+            "CXBlaze.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795071501.9100754
+            },
+            "CXDruBatch.d2s": {
+              "sha256": "52b7b7304779dfe4ea29c9c0984e1286da895ecfb85d349807cbef07d6ada347",
+              "size": 853,
+              "mtime": 1795226829.9414856
+            },
+            "CXDruBatch.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795223257.0365717
+            },
+            "CXDruBatch.ma0": {
+              "sha256": "7a2090b9bd7c78341069f1c61d1b1a6fff277b09ecd015bffe7b641abe33ed83",
+              "size": 5010,
+              "mtime": 1795223302.2024758
+            },
+            "CXDruBatch.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795223257.2245762
+            },
+            "CXDruRaven.d2s": {
+              "sha256": "e9ec3a9b724e73fed6fddcc45b836e75fe1cf24d552cd0a1af3df868e6e190a7",
+              "size": 853,
+              "mtime": 1795401739.050588
+            },
+            "CXDruRaven.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795344858.4736018
+            },
+            "CXDruRaven.ma0": {
+              "sha256": "a4f05c2c0453f42dab49f5d00987d1c03752db813776c7a3e7b5b5de980c7de8",
+              "size": 5034,
+              "mtime": 1795344893.685355
+            },
+            "CXDruRaven.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795344858.5586054
+            },
+            "CXDruState.d2s": {
+              "sha256": "e7caa80e02e9b4025f66fa6c7e74473db5077fb8f49f326e1d3e38ff0f86b41d",
+              "size": 853,
+              "mtime": 1795282899.830947
+            },
+            "CXDruState.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795282711.3853688
+            },
+            "CXDruState.ma0": {
+              "sha256": "8967a4eecfee3a88ffa484ec0a3a42ce0162a62a38b33dc172f07cc0984f0c9f",
+              "size": 5084,
+              "mtime": 1795282900.152404
+            },
+            "CXDruState.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795282711.5043669
+            },
+            "CXDruSurface.d2s": {
+              "sha256": "9664117c88ff7f5bcb1af808adda4b88093826dde8f868664b7aaf108c915cc6",
+              "size": 853,
+              "mtime": 1795240894.6583824
+            },
+            "CXDruSurface.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795225828.8243337
+            },
+            "CXDruSurface.ma0": {
+              "sha256": "ef5073faf753a28e1b36d3e7ea6fb40c73976d541aa517e8cb6d3261e25a9a45",
+              "size": 5010,
+              "mtime": 1795225869.4681053
+            },
+            "CXDruSurface.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795225828.9043264
+            },
+            "CXDruWind.d2s": {
+              "sha256": "b4970962eb5ddec0aa3474addf8857b5ab0a424d85e405d8c81bcab6112c8dfa",
+              "size": 853,
+              "mtime": 1795251177.3173003
+            },
+            "CXDruWind.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795248228.1198437
+            },
+            "CXDruWind.ma0": {
+              "sha256": "6f741553496c090b33f62f07536da276ccfbdd442240c74ef133fef99f6594bc",
+              "size": 5010,
+              "mtime": 1795248282.6994393
+            },
+            "CXDruWind.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795248228.2376451
+            },
+            "CXDruWolf.d2s": {
+              "sha256": "afb9abc9cd1f588e14bc59bb1cfc8dd0454988134e2f74df5a817b0a134dc65b",
+              "size": 866,
+              "mtime": 1795405631.8545117
+            },
+            "CXDruWolf.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795405644.1427672
+            },
+            "CXDruWolf.ma0": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "size": 0,
+              "mtime": 1795405644.25977
+            },
+            "CXDruWolf.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795405644.25977
+            },
+            "CXEnchant.d2s": {
+              "sha256": "afd41b39ec86e46f667bed8a318dbad93568d6b55d3853c5eaaaeb460792d4b7",
+              "size": 878,
+              "mtime": 1795220081.923949
+            },
+            "CXEnchant.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795219406.6079586
+            },
+            "CXEnchant.ma0": {
+              "sha256": "e2dc391a5adb49465beb49ebda0b2d4d1896c16caf8a8400e95b8c2e68ca3089",
+              "size": 5066,
+              "mtime": 1795220084.946892
+            },
+            "CXEnchant.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795219406.703962
+            },
+            "CXFirestorm.d2s": {
+              "sha256": "850502ea06d5cd763c5d9548c68bb9e588073e8769a87f65b34e763530bafab3",
+              "size": 853,
+              "mtime": 1795146433.1069808
+            },
+            "CXFirestorm.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795146240.0993977
+            },
+            "CXFirestorm.ma0": {
+              "sha256": "dd4d826a17cfadbc3b8e3110d05ac14343f6a853ce1a157a200219206afccc1e",
+              "size": 5066,
+              "mtime": 1795146433.438985
+            },
+            "CXFirestorm.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795146240.2133949
+            },
+            "CXInferno.d2s": {
+              "sha256": "b18910d9fa468a252320ddb8cc47879883ae869cd3551434a065a85b4f0307fa",
+              "size": 853,
+              "mtime": 1795217915.7594585
+            },
+            "CXInferno.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795217885.9450665
+            },
+            "CXInferno.ma0": {
+              "sha256": "055e7864cb4e34866f2c4a2402d742da9d50fd7ea1bbb11d2a0e02d0d5323407",
+              "size": 5034,
+              "mtime": 1795217917.6727068
+            },
+            "CXInferno.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795217886.1620715
+            },
+            "CXMolten.d2s": {
+              "sha256": "2c908f750096355d42f21584cdfed2e2c84f40a00ae927a149cb267911df281a",
+              "size": 853,
+              "mtime": 1795158739.593694
+            },
+            "CXMolten.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795157721.1993618
+            },
+            "CXMolten.ma0": {
+              "sha256": "a32d8793818cefd0b7c0cfe92b29fc6dca4c419958d4628043cfd7d921ae8b2d",
+              "size": 5104,
+              "mtime": 1795158739.9416966
+            },
+            "CXMolten.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795157721.316368
+            },
+            "CXNecro.d2s": {
+              "sha256": "6d1effef616751ebb714c9e2702b7427f2206f5deb070ecbb51c1c698b9deaea",
+              "size": 866,
+              "mtime": 1796004339.1584222
+            },
+            "CXNecro.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795550841.3989036
+            },
+            "CXNecro.ma0": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "size": 0,
+              "mtime": 1795550841.5093338
+            },
+            "CXNecro.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795550841.5093338
+            },
+            "CXOrb.d2s": {
+              "sha256": "185ded7f0a888856d7492d7f6eb8ce9c6ca952085bdfca6256794716ca4d1cf4",
+              "size": 853,
+              "mtime": 1795068377.5880568
+            },
+            "CXOrb.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795056168.5272675
+            },
+            "CXOrb.ma0": {
+              "sha256": "1f5623f36c529f8c2e92357b5796dc9a1233ce3f27222f45fa887b54501086d3",
+              "size": 5066,
+              "mtime": 1795056808.2419312
+            },
+            "CXOrb.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795056168.6422694
+            },
+            "CXPlague.d2s": {
+              "sha256": "a5d9846f6e87b2716f1054d584a80dd19ce852c1db28015317fdc4cfee64df97",
+              "size": 878,
+              "mtime": 1795142765.604722
+            },
+            "CXPlague.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795142726.5547316
+            },
+            "CXPlague.ma0": {
+              "sha256": "403b3ce10681b620913d8856e6587993f19472229d3ee849363cfcc8ff0155ad",
+              "size": 5010,
+              "mtime": 1795142767.3157024
+            },
+            "CXPlague.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795142726.6917303
+            },
+            "CXPoison.d2s": {
+              "sha256": "d6d03a7eba557eb0f8d56607a5907b03810280eef758ea45ad99a5c57ebd098e",
+              "size": 878,
+              "mtime": 1795135746.223867
+            },
+            "CXPoison.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795130064.2313328
+            },
+            "CXPoison.ma0": {
+              "sha256": "9c90a69c6d53057651e95c57f8c5bbfa14651f601172d779cdcbb88ea4706654",
+              "size": 5040,
+              "mtime": 1795130096.801565
+            },
+            "CXPoison.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795130064.3443341
+            },
+            "CXPortal.d2s": {
+              "sha256": "b7a703e65dd9f692a91a751311a3029baeddb1496f805bf765380f7423836180",
+              "size": 965,
+              "mtime": 1794989177.7861006
+            },
+            "CXPortal.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1794984152.2311976
+            },
+            "CXPortal.ma0": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "size": 0,
+              "mtime": 1794984152.3381963
+            },
+            "CXPortal.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1794984152.3371959
+            },
+            "CXPrison.d2s": {
+              "sha256": "279492fe7c2391c7c7b2d8805e0bf439dd6e54e4f393b080f98fdef9d7ea36a4",
+              "size": 853,
+              "mtime": 1795079734.6234136
+            },
+            "CXPrison.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795078063.8194468
+            },
+            "CXPrison.ma0": {
+              "sha256": "1c5f2ac51bd50d455f7a0e76a3b7b2c6643d4fc8d6ca50645ecc1e48948033a0",
+              "size": 5010,
+              "mtime": 1795078113.9117503
+            },
+            "CXPrison.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795078063.9364464
+            },
+            "CXSorc.d2s": {
+              "sha256": "21349fff66d97e0d8270ed15c2d1148e5c4c38e46e28621757987f18f5415374",
+              "size": 853,
+              "mtime": 1795043235.7529252
+            },
+            "CXSorc.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1794564094.218438
+            },
+            "CXSorc.ma0": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "size": 0,
+              "mtime": 1794564094.3080342
+            },
+            "CXSorc.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1794564094.307032
+            },
+            "CXSpear.d2s": {
+              "sha256": "97c4356ae0a23267949101ec283e189d54d796d236aff7aa7acf326764524103",
+              "size": 853,
+              "mtime": 1795080759.2097785
+            },
+            "CXSpear.key": {
+              "sha256": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+              "size": 1142,
+              "mtime": 1795080735.845714
+            },
+            "CXSpear.ma0": {
+              "sha256": "5d35917cb1576d006571250dad3aa3d0fc5efa8f7418bedee2187e9501c2d03c",
+              "size": 5010,
+              "mtime": 1795080761.2274272
+            },
+            "CXSpear.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1795080735.965716
+            },
+            "MapWalk.d2s": {
+              "sha256": "0aa1d1a36f484e9ae07221b43947b7c4bff3d32f1a2a0def1b0d0c9c3687d0db",
+              "size": 1661,
+              "mtime": 1794753934.6087656
+            },
+            "MapWalk.key": {
+              "sha256": "5b857c7f7d4dab66bc332029788790bbc3b19e599c98c591ccd6f4d1802c2e53",
+              "size": 1142,
+              "mtime": 1790861221.9629333
+            },
+            "MapWalk.ma0": {
+              "sha256": "64aa75c16a05da36898b0de5d5c58a8f774ac676890ec697276e58671ea29302",
+              "size": 10842,
+              "mtime": 1794748528.4172218
+            },
+            "MapWalk.map": {
+              "sha256": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+              "size": 24,
+              "mtime": 1790861222.032966
+            }
+          }
+        }
+      ],
+      "hidden_window_reused": false,
+      "inventory": {
+        "status": "read",
+        "pointer": 143359040,
+        "count": 0,
+        "items": [],
+        "cursor_item": 0,
+        "scope": "owned item chain only; item codes and usable quantities not yet resolved"
+      },
+      "layout_files": [
+        "layout-17.json",
+        "layout-18.json",
+        "layout-19.json",
+        "layout-20.json",
+        "layout-21.json",
+        "layout-22.json",
+        "layout-23.json",
+        "layout-24.json",
+        "layout-25.json",
+        "layout-26.json",
+        "layout-27.json",
+        "layout-28.json",
+        "layout-29.json",
+        "layout-30.json",
+        "layout-31.json",
+        "layout-32.json",
+        "layout-33.json",
+        "layout-34.json",
+        "layout-35.json",
+        "layout-36.json",
+        "layout-37.json",
+        "layout-38.json",
+        "layout-39.json",
+        "layout-40.json",
+        "layout-41.json",
+        "layout-42.json",
+        "layout-43.json",
+        "layout-44.json",
+        "layout-45.json"
+      ],
+      "player": {
+        "status": "player",
+        "pointer": 143478016,
+        "type": 0,
+        "class_id": 2,
+        "unit_id": 1,
+        "mode": 1,
+        "act": 0,
+        "animation_frame_raw": 1792,
+        "seed": [
+          3294898339,
+          1047709695
+        ],
+        "name": "CXNecro",
+        "position": {
+          "x": 4521,
+          "y": 5642
+        }
+      },
+      "scene": {
+        "status": "scene",
+        "level_id": 2,
+        "room_pointer": 171535744,
+        "roomex_pointer": 90036736,
+        "level_pointer": 154555392,
+        "room_bounds": {
+          "x": 4520,
+          "y": 5640,
+          "width": 40,
+          "height": 40
+        },
+        "player_inside_room": true,
+        "path_back_reference": true,
+        "map_seed": 127897359,
+        "client_act": true,
+        "scope": "client loaded rooms and units; excludes unloaded monsters and items",
+        "atomic": false,
+        "full_level_census": {
+          "scope": "generated RoomEx joined to active Room1 unit lists; read-only",
+          "level_pointer": 154555392,
+          "rooms_seen": 79,
+          "rooms_with_room1": 15,
+          "room_unit_records": 16,
+          "unique_units": 16,
+          "monster_count": 12,
+          "unit_counts": {
+            "2": 3,
+            "1": 12,
+            "0": 1
+          },
+          "monsters": [
+            {
+              "pointer": 90010368,
+              "roomex_pointer": 90028032,
+              "room_pointer": 171530368,
+              "type": 1,
+              "class_id": 5,
+              "unit_id": 14,
+              "mode": 1,
+              "animation": 301
+            },
+            {
+              "pointer": 90009856,
+              "roomex_pointer": 90028032,
+              "room_pointer": 171530368,
+              "type": 1,
+              "class_id": 5,
+              "unit_id": 15,
+              "mode": 1,
+              "animation": 912
+            },
+            {
+              "pointer": 90009344,
+              "roomex_pointer": 90025984,
+              "room_pointer": 171530240,
+              "type": 1,
+              "class_id": 19,
+              "unit_id": 16,
+              "mode": 1,
+              "animation": 1962
+            },
+            {
+              "pointer": 90008320,
+              "roomex_pointer": 90025984,
+              "room_pointer": 171530240,
+              "type": 1,
+              "class_id": 19,
+              "unit_id": 18,
+              "mode": 1,
+              "animation": 4539
+            },
+            {
+              "pointer": 90008832,
+              "roomex_pointer": 90025984,
+              "room_pointer": 171530240,
+              "type": 1,
+              "class_id": 19,
+              "unit_id": 17,
+              "mode": 1,
+              "animation": 608
+            },
+            {
+              "pointer": 90007808,
+              "roomex_pointer": 90023680,
+              "room_pointer": 171530112,
+              "type": 1,
+              "class_id": 19,
+              "unit_id": 19,
+              "mode": 1,
+              "animation": 4043
+            },
+            {
+              "pointer": 90007296,
+              "roomex_pointer": 90023680,
+              "room_pointer": 171530112,
+              "type": 1,
+              "class_id": 19,
+              "unit_id": 20,
+              "mode": 1,
+              "animation": 1972
+            },
+            {
+              "pointer": 90006784,
+              "roomex_pointer": 90023680,
+              "room_pointer": 171530112,
+              "type": 1,
+              "class_id": 19,
+              "unit_id": 21,
+              "mode": 1,
+              "animation": 3744
+            },
+            {
+              "pointer": 90006272,
+              "roomex_pointer": 90023680,
+              "room_pointer": 171530112,
+              "type": 1,
+              "class_id": 19,
+              "unit_id": 22,
+              "mode": 1,
+              "animation": 1683
+            },
+            {
+              "pointer": 171319040,
+              "roomex_pointer": 90023680,
+              "room_pointer": 171530112,
+              "type": 1,
+              "class_id": 19,
+              "unit_id": 23,
+              "mode": 1,
+              "animation": 84
+            },
+            {
+              "pointer": 171318528,
+              "roomex_pointer": 90023680,
+              "room_pointer": 171530112,
+              "type": 1,
+              "class_id": 19,
+              "unit_id": 24,
+              "mode": 1,
+              "animation": 2446
+            },
+            {
+              "pointer": 171318016,
+              "roomex_pointer": 90023680,
+              "room_pointer": 171530112,
+              "type": 1,
+              "class_id": 19,
+              "unit_id": 25,
+              "mode": 1,
+              "animation": 2922
+            }
+          ],
+          "errors": [],
+          "rooms_without_room1": 64
+        },
+        "loaded_rooms": [
+          {
+            "pointer": 171516928,
+            "level_id": 2,
+            "bounds": [
+              4600,
+              5720,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 171516800,
+            "level_id": 2,
+            "bounds": [
+              4600,
+              5680,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 171516672,
+            "level_id": 2,
+            "bounds": [
+              4600,
+              5640,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 171516544,
+            "level_id": 2,
+            "bounds": [
+              4600,
+              5600,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 171516416,
+            "level_id": 2,
+            "bounds": [
+              4600,
+              5560,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 171530496,
+            "level_id": 2,
+            "bounds": [
+              4560,
+              5720,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 171530368,
+            "level_id": 2,
+            "bounds": [
+              4560,
+              5680,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 171530240,
+            "level_id": 2,
+            "bounds": [
+              4560,
+              5640,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 171530112,
+            "level_id": 2,
+            "bounds": [
+              4560,
+              5600,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 171529600,
+            "level_id": 2,
+            "bounds": [
+              4560,
+              5560,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 171535104,
+            "level_id": 2,
+            "bounds": [
+              4520,
+              5720,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 171528832,
+            "level_id": 2,
+            "bounds": [
+              4520,
+              5680,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 171535744,
+            "level_id": 2,
+            "bounds": [
+              4520,
+              5640,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 171535488,
+            "level_id": 2,
+            "bounds": [
+              4520,
+              5600,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 171535360,
+            "level_id": 2,
+            "bounds": [
+              4520,
+              5560,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 100595840,
+            "level_id": 1,
+            "bounds": [
+              4400,
+              5560,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 100595712,
+            "level_id": 1,
+            "bounds": [
+              4440,
+              5560,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 100595584,
+            "level_id": 1,
+            "bounds": [
+              4480,
+              5560,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 100594944,
+            "level_id": 1,
+            "bounds": [
+              4400,
+              5600,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 100594816,
+            "level_id": 1,
+            "bounds": [
+              4440,
+              5600,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 100594688,
+            "level_id": 1,
+            "bounds": [
+              4480,
+              5600,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 100594048,
+            "level_id": 1,
+            "bounds": [
+              4400,
+              5640,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 100593920,
+            "level_id": 1,
+            "bounds": [
+              4440,
+              5640,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 100593664,
+            "level_id": 1,
+            "bounds": [
+              4480,
+              5640,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 100535680,
+            "level_id": 1,
+            "bounds": [
+              4400,
+              5680,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 100535552,
+            "level_id": 1,
+            "bounds": [
+              4440,
+              5680,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 100535424,
+            "level_id": 1,
+            "bounds": [
+              4480,
+              5680,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 100534784,
+            "level_id": 1,
+            "bounds": [
+              4400,
+              5720,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 100534656,
+            "level_id": 1,
+            "bounds": [
+              4440,
+              5720,
+              40,
+              40
+            ]
+          },
+          {
+            "pointer": 100534528,
+            "level_id": 1,
+            "bounds": [
+              4480,
+              5720,
+              40,
+              40
+            ]
+          }
+        ],
+        "loaded_units": [
+          {
+            "pointer": 90010880,
+            "level_id": 2,
+            "type": 2,
+            "class_id": 175,
+            "unit_id": 27,
+            "mode": 0,
+            "animation": 0
+          },
+          {
+            "pointer": 90010368,
+            "level_id": 2,
+            "type": 1,
+            "class_id": 5,
+            "unit_id": 14,
+            "mode": 1,
+            "animation": 301,
+            "position": {
+              "x": 4565,
+              "y": 5683
+            }
+          },
+          {
+            "pointer": 90009856,
+            "level_id": 2,
+            "type": 1,
+            "class_id": 5,
+            "unit_id": 15,
+            "mode": 1,
+            "animation": 912,
+            "position": {
+              "x": 4568,
+              "y": 5685
+            }
+          },
+          {
+            "pointer": 90009344,
+            "level_id": 2,
+            "type": 1,
+            "class_id": 19,
+            "unit_id": 16,
+            "mode": 1,
+            "animation": 1962,
+            "position": {
+              "x": 4587,
+              "y": 5664
+            }
+          },
+          {
+            "pointer": 90008320,
+            "level_id": 2,
+            "type": 1,
+            "class_id": 19,
+            "unit_id": 18,
+            "mode": 1,
+            "animation": 4539,
+            "position": {
+              "x": 4587,
+              "y": 5667
+            }
+          },
+          {
+            "pointer": 90008832,
+            "level_id": 2,
+            "type": 1,
+            "class_id": 19,
+            "unit_id": 17,
+            "mode": 1,
+            "animation": 608,
+            "position": {
+              "x": 4589,
+              "y": 5667
+            }
+          },
+          {
+            "pointer": 90007808,
+            "level_id": 2,
+            "type": 1,
+            "class_id": 19,
+            "unit_id": 19,
+            "mode": 1,
+            "animation": 4043,
+            "position": {
+              "x": 4597,
+              "y": 5601
+            }
+          },
+          {
+            "pointer": 90007296,
+            "level_id": 2,
+            "type": 1,
+            "class_id": 19,
+            "unit_id": 20,
+            "mode": 1,
+            "animation": 1972,
+            "position": {
+              "x": 4598,
+              "y": 5604
+            }
+          },
+          {
+            "pointer": 90006784,
+            "level_id": 2,
+            "type": 1,
+            "class_id": 19,
+            "unit_id": 21,
+            "mode": 1,
+            "animation": 3744,
+            "position": {
+              "x": 4596,
+              "y": 5604
+            }
+          },
+          {
+            "pointer": 90006272,
+            "level_id": 2,
+            "type": 1,
+            "class_id": 19,
+            "unit_id": 22,
+            "mode": 1,
+            "animation": 1683,
+            "position": {
+              "x": 4575,
+              "y": 5634
+            }
+          },
+          {
+            "pointer": 171319040,
+            "level_id": 2,
+            "type": 1,
+            "class_id": 19,
+            "unit_id": 23,
+            "mode": 1,
+            "animation": 84,
+            "position": {
+              "x": 4572,
+              "y": 5637
+            }
+          },
+          {
+            "pointer": 171318528,
+            "level_id": 2,
+            "type": 1,
+            "class_id": 19,
+            "unit_id": 24,
+            "mode": 1,
+            "animation": 2446,
+            "position": {
+              "x": 4578,
+              "y": 5631
+            }
+          },
+          {
+            "pointer": 171318016,
+            "level_id": 2,
+            "type": 1,
+            "class_id": 19,
+            "unit_id": 25,
+            "mode": 1,
+            "animation": 2922,
+            "position": {
+              "x": 4578,
+              "y": 5637
+            }
+          },
+          {
+            "pointer": 143478016,
+            "level_id": 2,
+            "type": 0,
+            "class_id": 2,
+            "unit_id": 1,
+            "mode": 1,
+            "animation": 1792,
+            "position": {
+              "x": 4521,
+              "y": 5642
+            }
+          },
+          {
+            "pointer": 171319808,
+            "level_id": 2,
+            "type": 2,
+            "class_id": 37,
+            "unit_id": 25,
+            "mode": 2,
+            "animation": 1616
+          },
+          {
+            "pointer": 171335168,
+            "level_id": 2,
+            "type": 2,
+            "class_id": 37,
+            "unit_id": 26,
+            "mode": 2,
+            "animation": 2992
+          },
+          {
+            "pointer": 89992448,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 45,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89992192,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 44,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89991936,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 43,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89991680,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 42,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89991424,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 41,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89991168,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 40,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89990912,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 39,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89990656,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 38,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89990400,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 37,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89990144,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 36,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89989888,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 35,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89989632,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 34,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89989376,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 33,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89989120,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 32,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90005248,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 31,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90004992,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 30,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90004736,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 29,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90004480,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 28,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90004224,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 27,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90003968,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 26,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90003712,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 25,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90003456,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 24,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90003200,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 23,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90002944,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 22,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90002688,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 21,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90002432,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 20,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90002176,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 19,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90001920,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 18,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90001664,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 17,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90001408,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 16,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90001152,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 15,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90000896,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 14,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90000640,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 13,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90000384,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 12,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 90000128,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 11,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89999872,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 10,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89999616,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 9,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89999360,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 8,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89999104,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 7,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89998848,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 6,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89998592,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 65,
+            "unit_id": 5,
+            "mode": 0,
+            "animation": 0
+          },
+          {
+            "pointer": 89993472,
+            "level_id": 1,
+            "type": 1,
+            "class_id": 149,
+            "unit_id": 49,
+            "mode": 1,
+            "animation": 0,
+            "position": {
+              "x": 4417,
+              "y": 5600
+            }
+          },
+          {
+            "pointer": 89993984,
+            "level_id": 1,
+            "type": 1,
+            "class_id": 149,
+            "unit_id": 51,
+            "mode": 1,
+            "animation": 512,
+            "position": {
+              "x": 4425,
+              "y": 5621
+            }
+          },
+          {
+            "pointer": 89993728,
+            "level_id": 1,
+            "type": 1,
+            "class_id": 149,
+            "unit_id": 50,
+            "mode": 1,
+            "animation": 512,
+            "position": {
+              "x": 4424,
+              "y": 5624
+            }
+          },
+          {
+            "pointer": 89994496,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 53,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89995776,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 58,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89994752,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 54,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89997056,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 63,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89996032,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 59,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89995008,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 55,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89994240,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 65,
+            "unit_id": 52,
+            "mode": 0,
+            "animation": 0
+          },
+          {
+            "pointer": 89982208,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 68,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89981184,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 64,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89996288,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 60,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89995264,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 56,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89983488,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 73,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89982464,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 69,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89981440,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 65,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89996544,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 61,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89995520,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 57,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89984768,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 78,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89983744,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 74,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89982720,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 70,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89981696,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 66,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89996800,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 62,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89986048,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 83,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89985024,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 79,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89984000,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 75,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89982976,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 71,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89981952,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 67,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89987328,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 88,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89986304,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 84,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89985280,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 80,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89984256,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 76,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89983232,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 72,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89987584,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 89,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89986560,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 85,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89985536,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 81,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89984512,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 77,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89987840,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 90,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89986816,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 86,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89985792,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 82,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89988096,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 91,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89987072,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 87,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 89988352,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 92,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161997056,
+            "level_id": 1,
+            "type": 1,
+            "class_id": 149,
+            "unit_id": 97,
+            "mode": 1,
+            "animation": 1280,
+            "position": {
+              "x": 4432,
+              "y": 5644
+            }
+          },
+          {
+            "pointer": 161996800,
+            "level_id": 1,
+            "type": 1,
+            "class_id": 149,
+            "unit_id": 96,
+            "mode": 1,
+            "animation": 0,
+            "position": {
+              "x": 4428,
+              "y": 5650
+            }
+          },
+          {
+            "pointer": 161997312,
+            "level_id": 1,
+            "type": 1,
+            "class_id": 149,
+            "unit_id": 98,
+            "mode": 1,
+            "animation": 869,
+            "position": {
+              "x": 4430,
+              "y": 5662
+            }
+          },
+          {
+            "pointer": 161997568,
+            "level_id": 1,
+            "type": 1,
+            "class_id": 149,
+            "unit_id": 99,
+            "mode": 1,
+            "animation": 0,
+            "position": {
+              "x": 4459,
+              "y": 5643
+            }
+          },
+          {
+            "pointer": 161998080,
+            "level_id": 1,
+            "type": 1,
+            "class_id": 149,
+            "unit_id": 101,
+            "mode": 1,
+            "animation": 768,
+            "position": {
+              "x": 4472,
+              "y": 5648
+            }
+          },
+          {
+            "pointer": 161997824,
+            "level_id": 1,
+            "type": 1,
+            "class_id": 149,
+            "unit_id": 100,
+            "mode": 1,
+            "animation": 512,
+            "position": {
+              "x": 4478,
+              "y": 5673
+            }
+          },
+          {
+            "pointer": 161998336,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 65,
+            "unit_id": 102,
+            "mode": 0,
+            "animation": 0
+          },
+          {
+            "pointer": 161998592,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 103,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161999872,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 108,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161998848,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 104,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162001152,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 113,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162000128,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 109,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161999104,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 105,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162002432,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 118,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162001408,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 114,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162000384,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 110,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161999360,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 106,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162003712,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 123,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162002688,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 119,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162001664,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 115,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162000640,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 111,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161999616,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 107,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162003968,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 124,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162002944,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 120,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162001920,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 116,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162000896,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 112,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162004224,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 125,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162003200,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 121,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162002176,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 117,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162004480,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 126,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162003456,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 122,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 162004736,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 127,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161989120,
+            "level_id": 1,
+            "type": 1,
+            "class_id": 149,
+            "unit_id": 130,
+            "mode": 1,
+            "animation": 1172,
+            "position": {
+              "x": 4471,
+              "y": 5688
+            }
+          },
+          {
+            "pointer": 161988864,
+            "level_id": 1,
+            "type": 1,
+            "class_id": 149,
+            "unit_id": 129,
+            "mode": 1,
+            "animation": 349,
+            "position": {
+              "x": 4466,
+              "y": 5699
+            }
+          },
+          {
+            "pointer": 161988608,
+            "level_id": 1,
+            "type": 1,
+            "class_id": 149,
+            "unit_id": 128,
+            "mode": 1,
+            "animation": 1280,
+            "position": {
+              "x": 4447,
+              "y": 5701
+            }
+          },
+          {
+            "pointer": 161989632,
+            "level_id": 1,
+            "type": 1,
+            "class_id": 149,
+            "unit_id": 132,
+            "mode": 1,
+            "animation": 663,
+            "position": {
+              "x": 4481,
+              "y": 5682
+            }
+          },
+          {
+            "pointer": 161990144,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 134,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161991424,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 139,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161990400,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 135,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161992704,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 144,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161991680,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 140,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161990656,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 136,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161989888,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 65,
+            "unit_id": 133,
+            "mode": 0,
+            "animation": 0
+          },
+          {
+            "pointer": 161989376,
+            "level_id": 1,
+            "type": 1,
+            "class_id": 149,
+            "unit_id": 131,
+            "mode": 1,
+            "animation": 1228,
+            "position": {
+              "x": 4481,
+              "y": 5699
+            }
+          },
+          {
+            "pointer": 161993984,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 149,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161992960,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 145,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161991936,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 141,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161990912,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 137,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161995264,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 154,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161994240,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 150,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161993216,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 146,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161992192,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 142,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161991168,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 138,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161996544,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 159,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161995520,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 155,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161994496,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 151,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161993472,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 147,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161992448,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 143,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161981440,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 164,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161980416,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 160,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161995776,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 156,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161994752,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 152,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161993728,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 148,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161982720,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 169,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161981696,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 165,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161980672,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 161,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161996032,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 157,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161995008,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 153,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161982976,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 170,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161981952,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 166,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161980928,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 162,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161996288,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 158,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161983232,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 171,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161982208,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 167,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161981184,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 163,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161983488,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 172,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161982464,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 168,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161983744,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 173,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161977856,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 214,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161977600,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 213,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161977344,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 212,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161977088,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 211,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161976832,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 210,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161976576,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 209,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161976320,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 208,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161976064,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 207,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161975808,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 206,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161975552,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 205,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161975296,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 204,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161975040,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 203,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161974784,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 202,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161974528,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 201,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161974272,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 200,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161974016,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 199,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161973760,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 198,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161973504,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 197,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161973248,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 196,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161972992,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 195,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161972736,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 194,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161972480,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 193,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161972224,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 192,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161988352,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 191,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161988096,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 190,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161987840,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 189,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161987584,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 188,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161987328,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 187,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161987072,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 186,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161986816,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 185,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161986560,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 184,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161986304,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 183,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161986048,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 182,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161985792,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 181,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161985536,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 180,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161985280,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 42,
+            "unit_id": 179,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161985024,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 178,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161984768,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 177,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161984512,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 41,
+            "unit_id": 176,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161984256,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 40,
+            "unit_id": 175,
+            "mode": 0,
+            "animation": 1664
+          },
+          {
+            "pointer": 161984000,
+            "level_id": 1,
+            "type": 2,
+            "class_id": 65,
+            "unit_id": 174,
+            "mode": 0,
+            "animation": 0
+          }
+        ],
+        "loaded_unit_counts": {
+          "2": 193,
+          "1": 26,
+          "0": 1
+        },
+        "player_in_loaded_unit_list": true
+      },
+      "walk_status": "level_2_observed",
+      "target_alive_after": true,
+      "duration_ms": 33062,
+      "foreground_after": null,
+      "screen_after": [
+        1920,
+        1080
+      ],
+      "samples": 46,
+      "distinct_animation_values": 24,
+      "distinct_seed_values": 29,
+      "sampled_window_states": [
+        {
+          "minimized": false,
+          "visible": true
+        }
+      ],
+      "client_state_changes_observed": true,
+      "server_tick_progress": "not_observed"
+    },
+    "session_pid": 35440,
+    "session_ready": "ready",
+    "meaning": "requested original collectors completed; port and visual parity require separate comparisons",
+    "stop_command": "999-stop.json"
+  },
+  "pid": 33420,
+  "owned_game_force_closed": true,
+  "owned_game_closed": true,
+  "input_desktop_after": "Default"
+}

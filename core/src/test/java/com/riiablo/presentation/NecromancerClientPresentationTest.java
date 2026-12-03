@@ -43,4 +43,17 @@ class NecromancerClientPresentationTest extends RiiabloTest {
     assertEquals(0, trail.Vel);
     assertEquals(8, MissileImpactPresentationSystem.nativePresentationLifetimeFrames(trail));
   }
+
+  @Test void boneSpearHitChildrenMatchNativeMissileRows() {
+    Missiles.Entry spear = Riiablo.files.Missiles.get("bonespear");
+    Missiles.Entry teethExplode = Riiablo.files.Missiles.get("teethexplode");
+    Missiles.Entry spearExplode = Riiablo.files.Missiles.get("bonespearexplode");
+
+    assertEquals(24, spear.pCltHitFunc);
+    assertEquals("teethexplode", spear.CltHitSubMissile[0]);
+    assertEquals(204, teethExplode.Id);
+    assertEquals("teethexplode", teethExplode.Missile);
+    assertEquals("bonespearexplode", spear.ExplosionMissile);
+    assertEquals(216, spearExplode.Id);
+  }
 }

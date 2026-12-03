@@ -353,6 +353,101 @@ class BaalCrabSummonTargetLifecycleIntegrationTest extends RiiabloTest {
     }
   }
 
+  @Test
+  void revivedFallenRunsNecroPetMeleeDecisionAgainstNearbyHostile() {
+    try (Fixture f = new Fixture("baalcrab")) {
+      MonStats.Entry fallen = Riiablo.files.monstats.get("fallen1");
+      assertNotNull(fallen);
+      assertTrue(Riiablo.files.monstats2.get(fallen.MonStatsEx).revive);
+      int revivedId = f.factory.createMonster(fallen.hcIdx, 30, 10);
+      f.stats(revivedId, 1000);
+      f.world.process();
+      f.die(revivedId);
+
+      int hostileId = f.factory.createMonster(
+          Riiablo.files.monstats.get("zombie1").hcIdx, 31, 10);
+      f.stats(hostileId, 1000);
+      f.world.process();
+      Monster hostile = f.world.getMapper(Monster.class).get(hostileId);
+      assertEquals(0, hostile.monstats.Align, "hostile fixture alignment");
+      assertTrue(hostile.monstats.killable && !hostile.monstats.npc && !hostile.monstats.inTown);
+      assertTrue(f.world.getMapper(NativeUnitFlags.class).get(hostileId)
+          .has(NativeUnitFlags.MONSTER_TARGET), "hostile fixture native target flags");
+
+      // The Baal fixture uses a mocked zone whose room-adjacency query is
+      // intentionally undefined. Keep AI target validation on the same map
+      // but omit fake room identities from this controlled nearby-combat case.
+      f.world.getMapper(com.riiablo.engine.server.component.MapWrapper.class)
+          .get(revivedId).zone = null;
+      f.world.getMapper(com.riiablo.engine.server.component.MapWrapper.class)
+          .get(hostileId).zone = null;
+
+      f.events.dispatch(SkillDoEvent.obtain(f.player, SkillId.REVIVE, revivedId,
+          new Vector2(30, 10), 58, 0));
+
+      assertFalse(f.world.getMapper(Corpse.class).has(revivedId));
+      assertEquals(f.player, f.pet(revivedId).ownerId);
+      assertFalse(f.pet(revivedId).passive);
+      assertEquals(hostileId, com.riiablo.engine.server.party.CombatOwnership.target(f.world, hostileId));
+      assertEquals(f.world.getMapper(com.riiablo.engine.server.component.MapWrapper.class)
+              .get(revivedId).map,
+          f.world.getMapper(com.riiablo.engine.server.component.MapWrapper.class)
+              .get(hostileId).map);
+      assertSame(f.world.getMapper(com.riiablo.engine.server.component.MapWrapper.class)
+              .get(revivedId).zone,
+          f.world.getMapper(com.riiablo.engine.server.component.MapWrapper.class)
+              .get(hostileId).zone);
+      assertFalse(f.world.getMapper(Monster.class).get(revivedId).converted);
+      assertFalse(f.world.getMapper(com.riiablo.engine.server.component.NativeAiTargetOverride.class)
+          .has(revivedId), "freshly restored Fallen must not retain a scripted target override");
+      assertFalse(f.world.getMapper(Player.class).has(hostileId));
+      assertFalse(f.world.getMapper(SummonedPet.class).has(hostileId));
+      assertFalse(f.world.getMapper(com.riiablo.engine.server.component.Corpse.class).has(hostileId));
+      assertTrue(aiHostileDataAllows(f, hostileId));
+      assertTrue(f.world.getMapper(NativeUnitFlags.class).get(hostileId)
+          .has(NativeUnitFlags.TARGETABLE | NativeUnitFlags.CAN_BE_ATTACKED));
+      assertTrue(f.world.getMapper(AttributesWrapper.class).get(hostileId).attrs
+          .get(Stat.hitpoints).asFixed() > 0f);
+      assertFalse(f.world.getMapper(Monster.class).get(hostileId).converted);
+      assertFalse(f.world.getMapper(Player.class).has(hostileId));
+      assertFalse(f.world.getMapper(com.riiablo.engine.server.component.Mercenary.class).has(hostileId));
+      assertTrue(f.world.getMapper(AIWrapper.class).get(revivedId).ai instanceof NecroPet);
+      NecroPet ai = (NecroPet) f.world.getMapper(AIWrapper.class).get(revivedId).ai;
+      Monster revived = f.world.getMapper(Monster.class).get(revivedId);
+      // Force the first native percentage roll to 51 (< the ordinary 80%
+      // melee chance) without changing production decision code.
+      revived.nativeSeed = new com.d2moo.common.drlg.D2Seed(1, 666);
+      revived.rngState = 1;
+      Riiablo.engine = f.world;
+      assertTrue(AI.nativeAiDistance(f.world.getMapper(Position.class).get(revivedId).position,
+          f.world.getMapper(Position.class).get(hostileId).position) <= 35f);
+      assertTrue(ai.isValidEnemyTarget(hostileId), "revived NecroPet must regard the hostile as valid");
+      float[] targetDistance = {Float.MAX_VALUE};
+      assertEquals(hostileId, ai.findNearestOrdinaryEnemy(targetDistance, 24f),
+          "revived NecroPet must see the hostile in ordinary scan range");
+      ai.update(NecroPet.THINK_DELAY);
+
+      assertEquals(hostileId, ai.targetId, "revived NecroPet must acquire the hostile zombie");
+      assertEquals("ATTACK", ai.getState());
+      assertEquals(hostileId, ai.targetId);
+      assertEquals(com.riiablo.skill.SkillCodes.attack,
+          f.world.getMapper(com.riiablo.engine.server.component.Casting.class)
+              .get(revivedId).skillId);
+      assertEquals(hostileId,
+          f.world.getMapper(com.riiablo.engine.server.component.Casting.class)
+              .get(revivedId).targetId);
+      assertEquals(Engine.Monster.MODE_A1,
+          f.world.getMapper(Sequence.class).get(revivedId).mode1);
+    }
+  }
+
+  private static boolean aiHostileDataAllows(Fixture f, int id) {
+    Monster hostile = f.world.getMapper(Monster.class).get(id);
+    return hostile != null && hostile.monstats != null && hostile.monstats.Align == 0
+        && hostile.monstats.killable && !hostile.monstats.npc && !hostile.monstats.inTown
+        && hostile.monstats.aidist != null;
+  }
+
   private static MonStats.Entry reviveableRow() {
     for (MonStats.Entry row : Riiablo.files.monstats) {
       if (row.killable && !row.npc && !row.boss && row.threat > 1

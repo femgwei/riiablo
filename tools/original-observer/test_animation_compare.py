@@ -10,7 +10,7 @@ from animation_compare import (client_trace, compare, expected_capture_skill_mod
 
 class CaptureSkillModeTest(unittest.TestCase):
     def test_reviewed_necromancer_fixtures_expect_sc(self):
-        for skill in (68, 70, 74, 75, 80, 83, 85, 92, 93, 94, 95):
+        for skill in (66, 67, 68, 70, 72, 74, 75, 76, 78, 80, 83, 85, 92, 93, 94, 95):
             with self.subTest(skill=skill):
                 self.assertEqual(10, expected_capture_skill_mode({"class": 2, "skill": skill}))
 

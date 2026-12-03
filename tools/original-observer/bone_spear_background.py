@@ -180,7 +180,7 @@ def worker(home, output):
         entry = output / "entry"
         with (output / "entry-stdout.log").open("w", encoding="utf8") as out, (output / "entry-stderr.log").open("w", encoding="utf8") as err:
             entry_result = subprocess.run([sys.executable, str(ROOT / "menu-driver.py"), "--pid", str(game.pid),
-                "--home", str(home), "--output", str(entry), "--seconds", "240", "--visible-run",
+                "--home", str(home), "--output", str(entry), "--seconds", "75", "--visible-run",
                 "--auto-single-player", "--character", "CXSpear", "--walk-to-level", "2", "--capture-controls"],
                 cwd=str(ROOT), creationflags=subprocess.CREATE_NO_WINDOW, stdout=out, stderr=err)
         report["entry_exit_code"] = entry_result.returncode
@@ -195,6 +195,7 @@ def worker(home, output):
         provenance = output / "provenance"
         provenance.mkdir()
         for source in (native, ROOT / "native-harness" / "d2game_bone_spear.cpp",
+                       ROOT / "native-harness" / "d2game_fallen_death.cpp",
                        ROOT / "native-harness" / "d2game_controller.cpp", Path(__file__).resolve()):
             shutil.copy2(source, provenance / source.name)
         report["controller_source_sha256"] = digest(provenance / "d2game_controller.cpp")

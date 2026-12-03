@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "core": {
+    "status": "passed",
+    "tests": 41,
+    "suites": [
+      {
+        "name": "com.riiablo.presentation.NecromancerClientLifecycleTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T02:57:41",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "2.819"
+      },
+      {
+        "name": "com.riiablo.presentation.StateOverlaySystemTest",
+        "tests": "16",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T02:57:50",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.472"
+      },
+      {
+        "name": "com.riiablo.engine.server.NecromancerCurseIntegrationTest",
+        "tests": "19",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T02:57:55",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.14"
+      },
+      {
+        "name": "com.riiablo.engine.server.NecromancerTeethImpactTest",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T02:57:59",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.186"
+      }
+    ],
+    "log": "core-final.log",
+    "command": "gradlew.bat -Dorg.gradle.java.home=C:/Program Files/Java/jdk-17 :core:test -Pd2Home=G:/BaiduNetdiskDownload/Diablo II 1.10F --tests '*NecromancerClientLifecycleTest' --tests '*StateOverlaySystemTest' --tests '*NecromancerTeethImpactTest' --tests '*NecromancerCurseIntegrationTest' --no-daemon"
+  },
+  "python": {
+    "status": "passed",
+    "tests": 36,
+    "log": "python.log"
+  },
+  "original": {
+    "run_id": "20261130-100731-13919af7",
+    "outer_status": "failed after original exit",
+    "native_collector": "passed",
+    "prepared_target": 18,
+    "selected_target": 18,
+    "verified_target_identity": true,
+    "draws": {
+      "cursecast": 7,
+      "cursecenter": 10,
+      "curseamplifydamage": 539,
+      "overlay69": 32,
+      "overlay128": 84
+    },
+    "frames": {
+      "cursecast": [
+        8,
+        10,
+        12,
+        13,
+        15,
+        17,
+        19
+      ],
+      "cursecenter": [
+        1
+      ],
+      "curseamplifydamage": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "overlay69": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "overlay128": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    }
+  },
+  "limitations": [
+    "D2Gfx export args are not final backend pixels",
+    "No precise timing from debugger elapsed_ms",
+    "Target identity is selected input identity but individual overlay draw GUIDs are absent",
+    "Expiry and GPU parity remain unverified"
+  ],
+  "total_tests": 77,
+  "sha256": {
+    "core/src/main/java/com/riiablo/presentation/SkillCastHandler.java": "cb96ee9d432790db5768f2f9588cf98efff3285fdd3b7500a289ed9f113d88d2",
+    "core/src/main/java/com/riiablo/presentation/StateOverlaySystem.java": "64ad6ccde9d6445214c9c79720d1b0f2b9a23723460ce5045447617acd4bd924",
+    "core/src/main/java/com/riiablo/presentation/MissileImpactPresentationSystem.java": "f4494b2ef74f231e43ad148bad2dfb0ab7d26ab50ad1d930b5c3da54f869bfd7",
+    "core/src/test/java/com/riiablo/presentation/NecromancerClientLifecycleTest.java": "81fcc8fd23998171944ad16aaf2c61bdec3960018ff67015cc538a9a0ee2c870",
+    "core/src/test/java/com/riiablo/presentation/StateOverlaySystemTest.java": "73e7e542e9d594f2ba0c43a169ce692211ad6bed98d2f4f7e910047642c7e080",
+    "core/src/test/resources/original/necromancer-amplify-draw-1.10f.json": "7ad47f92f15186a3dfcf24120a76dfca265c16ca5ea5e895d3b9a6a64a8bfab4"
+  },
+  "broker_cleanup": {
+    "status": "ready",
+    "active": null,
+    "child_pid": null,
+    "cleanup_blocked": false
+  }
+}

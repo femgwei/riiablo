@@ -13,6 +13,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from necromancer_curse_batch import CURSE_SKILL_ORDER
+
 SCHEMA = 1
 # Player animation mode ids used by the 1.10f client.  Keeping the complete
 # table avoids silently losing the post-sequence TN/TW and action modes.
@@ -34,8 +36,11 @@ FRAME_FLAG_KEYFRAMES = {1: "ATK", 2: "MIS", 3: "SND", 4: "SKL"}
 
 def expected_capture_skill_mode(scenario):
     """Player mode expected by the reviewed runtime-capture fixtures."""
-    if scenario.get("class") == 2 and scenario.get("skill") in (
-            68, 70, 74, 75, 80, 83, 85, 92, 93, 94, 95):
+    if scenario.get("class") == 2 and scenario.get("skill") == 73:
+        return 7  # Poison Dagger uses the player's A1 melee mode.
+    if scenario.get("class") == 2 and (scenario.get("skill") in (
+            66, 67, 68, 70, 72, 74, 75, 76, 78, 80, 83, 85, 92, 93, 94, 95)
+            or scenario.get("skill") in CURSE_SKILL_ORDER):
         return 10  # Necromancer SC, not Whirlwind's SQ.
     return 18  # Preserve the pre-existing sequence-capture contract.
 

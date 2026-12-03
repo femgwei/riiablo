@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "java_home": "C:/Program Files/Java/jdk-17",
+  "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+  "scope": "Headless actual cursor input dispatch with mocked hover/action ports, plus separate existing Poison Dagger gameplay and D2GS regressions",
+  "before": {
+    "status": "failed_as_expected",
+    "tests": 4,
+    "failures": 2,
+    "log": "core-before.log",
+    "xml": "cursor-before.xml",
+    "failures_observed": [
+      "Held right-click passes pointer ground coordinates with correct unit id",
+      "Fresh left click is rejected by stale target-death flag and falls through to ground movement"
+    ]
+  },
+  "original_runtime": {
+    "status": "not_run_for_poison_dagger",
+    "reason": "User-reported client targeting takes priority; original equipped-dagger fixture/capture still pending"
+  },
+  "execution": "core completed before separate D2GS invocation; max-workers=1",
+  "core": {
+    "status": "passed",
+    "tests": 24,
+    "suites": [
+      {
+        "name": "com.riiablo.engine.client.CursorArcticBlastInputTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T09:00:28",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.019"
+      },
+      {
+        "name": "com.riiablo.engine.client.CursorMovementSystemTest",
+        "tests": "12",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T09:00:28",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.028"
+      },
+      {
+        "name": "com.riiablo.engine.client.NecromancerCorpseTargetTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T09:00:33",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.012"
+      },
+      {
+        "name": "com.riiablo.engine.client.PoisonDaggerCursorInputTest",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T09:00:17",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "3.688"
+      },
+      {
+        "name": "com.riiablo.engine.server.NativeNecromancerPoisonDaggerDataTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T09:00:38",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.002"
+      },
+      {
+        "name": "com.riiablo.engine.server.NecromancerPoisonDaggerIntegrationTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T09:00:43",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.195"
+      }
+    ],
+    "task": ":core:test",
+    "filters": [
+      "PoisonDaggerCursorInputTest",
+      "CursorMovementSystemTest",
+      "CursorArcticBlastInputTest",
+      "NecromancerCorpseTargetTest",
+      "NecromancerPoisonDaggerIntegrationTest",
+      "NativeNecromancerPoisonDaggerDataTest"
+    ],
+    "log": "core-after.log",
+    "arguments": [
+      "-Dorg.gradle.java.home=C:/Program Files/Java/jdk-17",
+      "-Pd2Home=G:/BaiduNetdiskDownload/Diablo II 1.10F",
+      "--no-daemon",
+      "--max-workers=1"
+    ]
+  },
+  "d2gs": {
+    "status": "passed",
+    "tests": 7,
+    "suites": [
+      {
+        "name": "com.riiablo.server.d2gs.D2GSSimulationAssemblyTest",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T09:02:45",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.351"
+      },
+      {
+        "name": "com.riiablo.server.d2gs.ServerEntityLifecycleTest",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T09:02:50",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.288"
+      }
+    ],
+    "task": ":server:d2gs:test",
+    "filters": [
+      "D2GSSimulationAssemblyTest",
+      "ServerEntityLifecycleTest"
+    ],
+    "log": "d2gs.log",
+    "arguments": [
+      "-Dorg.gradle.java.home=C:/Program Files/Java/jdk-17",
+      "-Pd2Home=G:/BaiduNetdiskDownload/Diablo II 1.10F",
+      "--no-daemon",
+      "--max-workers=1"
+    ]
+  },
+  "source_sha256": {
+    "core/src/main/java/com/riiablo/engine/client/CursorMovementSystem.java": "fcfcb379ad83f877545174de64271b4145b68654cb8d4daadc161ceb15eb9790",
+    "core/src/test/java/com/riiablo/engine/client/PoisonDaggerCursorInputTest.java": "7875e2eff84a6f8bd97fea006211ebe2176d3e2d8fdd5e7ad40f369831904f24",
+    "docs/necromancer-poison-dagger-targeting-analysis-2026-11-30.md": "fd01e945f6e24b166bba8df08ddd9d92ce35a4182321ab604b0d8b8c080ee198"
+  },
+  "total_tests": 31,
+  "limitations": [
+    "No live user-session or pixel-level hit testing performed",
+    "Original Poison Dagger draw comparison not performed",
+    "Input test mocks Actioneer; separate existing integration tests validate dagger gate/hit/poison/durability",
+    "This does not prove the cause of every initial-click targeting failure"
+  ]
+}

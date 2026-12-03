@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "Decrepify authoritative movement/animation rate and client presentation clock",
+  "production_changed": true,
+  "core": {
+    "status": "passed",
+    "tests": 72,
+    "suites": [
+      {
+        "name": "com.riiablo.engine.server.DecrepifyPresentationClockTest",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T02:28:23",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.051"
+      },
+      {
+        "name": "com.riiablo.engine.server.MonsterSpeedCompositionTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T02:28:19",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.312"
+      },
+      {
+        "name": "com.riiablo.presentation.AnimationStepperTest",
+        "tests": "14",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T02:28:31",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.057"
+      },
+      {
+        "name": "com.riiablo.presentation.NecromancerClientLifecycleTest",
+        "tests": "12",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T02:28:33",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "2.463"
+      },
+      {
+        "name": "com.riiablo.engine.server.NecromancerCurseIntegrationTest",
+        "tests": "19",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T02:28:28",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.067"
+      },
+      {
+        "name": "com.riiablo.engine.server.NativeNecromancerCurseDataTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T02:28:25",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.005"
+      },
+      {
+        "name": "com.riiablo.presentation.StateOverlaySystemTest",
+        "tests": "17",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T02:28:41",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.323"
+      }
+    ],
+    "log": "core-final.log",
+    "task": ":core:test",
+    "java_home": "C:/Program Files/Java/jdk-17",
+    "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "gradle_d2Home": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "flags": [
+      "--no-daemon",
+      "--max-workers=1"
+    ]
+  },
+  "before": {
+    "status": "failed_as_expected",
+    "log": "before.log",
+    "xml": "before.xml",
+    "finding": "Decrepify slowed authoritative AnimData but AnimationStepper played resident SK animation at base rate"
+  },
+  "original": {
+    "status": "not_run_for_decrepify_original_capture",
+    "skill_draws": 0
+  },
+  "batch_runtime_status": "not_run_in_class_batch",
+  "d2gs": "not_run_no_server_changes",
+  "source_sha256": {
+    "core/src/main/java/com/riiablo/presentation/AnimationStepper.java": "170b484c0a16a9375ec7552fbe85d7338d8b5befbb3a0fa55ab6a379b06ac4ce",
+    "core/src/test/java/com/riiablo/engine/server/DecrepifyPresentationClockTest.java": "bfa68d6275b7ea8c6db7ccc84541b5cf73dbe2b966010483eb0a9b0e701a52e8",
+    "core/src/test/java/com/riiablo/engine/server/MonsterSpeedCompositionTest.java": "3fa102d3236b35b6ceaace2bd2c0addf4a3e4e6f3280f8f2428efc793ac79abe",
+    "core/src/test/java/com/riiablo/presentation/AnimationStepperTest.java": "de9e5e902b1616ce07660441001baa4b4285a6ff74a91f029fd0e80963ce4587",
+    "core/src/test/java/com/riiablo/presentation/NecromancerClientLifecycleTest.java": "6d4eaf0c7114c64c4f8b4225e564f9b584063fb1d130a92bbec7c4965beedf31",
+    "core/src/test/java/com/riiablo/engine/server/NecromancerCurseIntegrationTest.java": "946e165961941b4e6ce629386b28dc34d9ad412a126893f0608f3e5539876da7",
+    "core/src/main/java/com/riiablo/engine/server/AnimStepper.java": "41fd2d8a43c3ec4131a678254b66940e996a3d04c55b65472f22da4612745266",
+    "core/src/main/java/com/riiablo/engine/server/state/StateList.java": "ca2c5a30b0f6b6177764fc314bb3655afed88fba4039b3fee4f8196cb74e5558",
+    "tools/original-observer/class-skill-batch-2026-11-21/class-skill-inventory.json": "11b24a3fc8d01529146304b770a44fbf3c2b38f016a39fe0163bf4573bef7b2f",
+    "tools/original-observer/class-skill-batch-2026-11-21/nec-manifest.json": "c9c48d382f19131ce068600b01445e8f0e77a91fb3a0e60543114a2841ea900d",
+    "docs/necromancer-decrepify-client-analysis-2026-12-01.md": "c6fc109a2d075124bb87fd2b808359d5dc333c7d6cbb320d284bd1ca56b3e6d6"
+  },
+  "limitations": [
+    "No original GPU/frame comparison",
+    "Decrepify cursor fix is validated headlessly against authoritative fixed-point AnimData",
+    "No claim on overlay pixel timing or final cleanup"
+  ]
+}

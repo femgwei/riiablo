@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "Bone Spear controlled-target hit capture and duplicate unit ExplosionMissile correction",
+  "production_changed": true,
+  "runtime_status": "not_run_in_class_batch",
+  "comparison_status": "partial_original_flight_trail_and_teeth_hit_draw_verified_duplicate_server_explosion_fixed_pixel_parity_pending",
+  "prior_runtime_evidence": {
+    "run_id": "20261119-173202-8642f303",
+    "document": "docs/bone-spear-background-comparison-2026-11-19.md",
+    "direction": "+X",
+    "server_projectile_states": 40,
+    "client_sprite_submissions": 305,
+    "observed_dcc_selections": 303,
+    "trail_units": 38
+  },
+  "native_rows_from_1_10f_mpq": {
+    "bonespear": {
+      "id": 192,
+      "client_hit_function": 24,
+      "client_hit_child": "teethexplode",
+      "client_hit_child_id": 204,
+      "explosion_missile": "bonespearexplode",
+      "explosion_missile_id": 216,
+      "last_collide": true,
+      "collide_kill": false
+    },
+    "teethexplode": {
+      "id": 204,
+      "cel_file": "teethexplode",
+      "range": 13,
+      "dcc_directions": 1,
+      "dcc_frames": 13
+    },
+    "bonespearexplode": {
+      "id": 216,
+      "cel_file": "teethexplode",
+      "range": 13
+    }
+  },
+  "menu_entry_fix": {
+    "status": "implemented_and_used",
+    "description": "When the requested test character is outside the currently visible character cards, post at most 12 downward WM_MOUSEWHEEL notches to the game HWND. Stop as soon as the exact card appears.",
+    "first_attempt": {
+      "broker_run_id": "20261201-154727-cf0d4813",
+      "result": "walk_incomplete_timeout_before_target_level",
+      "reason": "CXSpear was below the visible portion of the character list; the old automation clicked Single Player then waited without scrolling."
+    },
+    "successful_scroll_count": 4,
+    "entry_timeout_seconds": 75,
+    "tests": "python -m unittest test_menu_driver test_necromancer_capture_route: 7 passed"
+  },
+  "original_capture": {
+    "broker_run_id": "20261201-162733-a79cca31",
+    "job": "bone-spear-private-desktop",
+    "status": "passed",
+    "entry": {
+      "character": "CXSpear",
+      "level_id": 2,
+      "walk_status": "level_2_observed"
+    },
+    "fixture": {
+      "skill_id": 84,
+      "skill_level": 1,
+      "map_seed": 127897359
+    },
+    "prepared_target": {
+      "unit_id": 21,
+      "class_id": 19,
+      "position": [
+        4525,
+        5642
+      ],
+      "target_stats_changed": false,
+      "synthetic_damage_call": false,
+      "native_ai_after_spawn": true,
+      "client_presence_samples": 100,
+      "observed_modes": [
+        1,
+        2,
+        9,
+        12
+      ]
+    },
+    "capture": {
+      "server_samples": 40,
+      "server_unique": {
+        "192": 1
+      },
+      "client_samples": 330,
+      "client_unique": {
+        "192": 1,
+        "204": 2,
+        "248": 38
+      },
+      "sprite_submissions_by_class": {
+        "192": 39,
+        "204": 24,
+        "248": 267
+      },
+      "observed_dcc_selections": 327,
+      "class_204_draws": [
+        {
+          "unit_id": 217,
+          "samples": 12,
+          "frames": "1-12",
+          "position": [
+            4523,
+            5642
+          ]
+        },
+        {
+          "unit_id": 220,
+          "samples": 12,
+          "frames": "1-12",
+          "position": [
+            4526,
+            5642
+          ]
+        }
+      ],
+      "class_204_dcc_directions": 1,
+      "class_204_dcc_frames": 13,
+      "class_216_unit_or_draw_observed": false,
+      "target_attribution": "Two class-204 impact units were drawn near the prepared target. The native draw records do not expose a parent target ID, and the loaded map also contained natural monsters, so one-to-one target attribution and health delta are not established."
+    },
+    "evidence_directory": "tools/original-observer/broker/20261121-165133-4490d598/runs/20261201-162733-a79cca31/orchestrator/worker/capture",
+    "worker_summary": "tools/original-observer/broker/20261121-165133-4490d598/runs/20261201-162733-a79cca31/orchestrator/worker/capture/summary.json",
+    "target_identity": "tools/original-observer/broker/20261121-165133-4490d598/runs/20261201-162733-a79cca31/orchestrator/worker/capture/identity.json",
+    "target_states": "tools/original-observer/broker/20261121-165133-4490d598/runs/20261201-162733-a79cca31/orchestrator/worker/capture/target-states.jsonl",
+    "missile_states": "tools/original-observer/broker/20261121-165133-4490d598/runs/20261201-162733-a79cca31/orchestrator/worker/capture/missiles.jsonl",
+    "sprite_submissions": "tools/original-observer/broker/20261121-165133-4490d598/runs/20261201-162733-a79cca31/orchestrator/worker/capture/sprite-submissions.jsonl"
+  },
+  "fix": {
+    "finding": "The native Bone Spear unit-hit appearance is its CltHitFunc=24 CltHitSubMissile 204 teethexplode. Riiablo's generic server collision path also created ExplosionMissile 216 bonespearexplode on unit contact, duplicating impact presentation relative to the controlled retail capture.",
+    "change": "Skip the generic ExplosionMissile unit-hit child only for Bone Spear. Preserve LastCollide piercing, the MissileImpactEvent/204 client child, and the separate map-impact ExplosionMissile path.",
+    "regression": "NecromancerBoneSpearImpactTest verifies target damage, 204 client child identity and 13-frame lifetime, absence of 216, and continued flight after the pierce hit."
+  },
+  "validation": {
+    "core": {
+      "status": "passed",
+      "task": ":core:test",
+      "java_major": 17,
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "classes": [
+        "com.riiablo.engine.server.NecromancerBoneSpearImpactTest",
+        "com.riiablo.presentation.NecromancerClientPresentationTest"
+      ],
+      "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F"
+    },
+    "observer": {
+      "status": "passed",
+      "tests": 7,
+      "classes": [
+        "test_menu_driver",
+        "test_necromancer_capture_route"
+      ]
+    },
+    "native_build": {
+      "status": "passed",
+      "compiler": "MSVC 2019 x86 /utf-8 /std:c++17 /EHsc /W4",
+      "warnings": [
+        "C4505 unused static targetPosition helper",
+        "C4505 unused static distancePoint helper"
+      ],
+      "executable_sha256": "73AAD76DC04A76227FC713D86E5B576248461B4A8F7883DE94168A546262AFAC"
+    },
+    "python_syntax": "passed",
+    "diff_check": "passed"
+  },
+  "desktop_safety": {
+    "private_desktop": "riiablo_spear_4859bc010a87",
+    "input_desktop_before": "Default",
+    "input_desktop_after": "Default",
+    "private_desktop_not_input_checks": 80,
+    "screen_before": [
+      1920,
+      1080
+    ],
+    "screen_after": [
+      1920,
+      1080
+    ],
+    "foreground_before": {
+      "hwnd": 462625182,
+      "process_id": 12252,
+      "class": "Chrome_WidgetWin_1",
+      "title": "ChatGPT"
+    },
+    "foreground_after": {
+      "hwnd": 462625182,
+      "process_id": 12252,
+      "class": "Chrome_WidgetWin_1",
+      "title": "ChatGPT"
+    },
+    "desktop_switch_or_global_input": false,
+    "owned_original_process_closed": true,
+    "private_desktop_closed": true,
+    "native_debugger_detached": true,
+    "cleanup_attention_required": false,
+    "broker_cleanup_blocked": false
+  },
+  "source_sha256": {
+    "tools/original-observer/native-harness/d2game_bone_spear.cpp": "A5D666A9790F2ED7FAD6467CFE95B32E79A4D02368519B5F630FB737CE30C576",
+    "tools/original-observer/native-harness/build/d2game_bone_spear.exe": "73AAD76DC04A76227FC713D86E5B576248461B4A8F7883DE94168A546262AFAC",
+    "tools/original-observer/menu-driver.py": "5F82EA4271A9AAE40C3B9C11977838EDF5404430F0E82ABF4C514EA845A57C66",
+    "tools/original-observer/test_menu_driver.py": "98E5EB8F5CBE8A97068810B0D8317D8FAB16D575F6C2C6ADFF36A47A9E7DDB48",
+    "tools/original-observer/bone_spear_background.py": "B68291799E68F11076634B29F3F372152D31B0C8FA8DA216E2BE9C78AFCB1160",
+    "core/src/main/java/com/riiablo/engine/server/MissileCollisionSystem.java": "DAF418BE3A383A21EF10B87D65FD89A3D7FA6A808F9A0CD6A3C9CB5582B5E981",
+    "core/src/test/java/com/riiablo/engine/server/NecromancerBoneSpearImpactTest.java": "56139F3C8D92EF04CD6C20D926DCED2C50B46B4E6CA1E9C0E3858E917034E175",
+    "core/src/test/java/com/riiablo/presentation/NecromancerClientPresentationTest.java": "61266C8C99A2EEFD5F44BA70336F4CC1051ADC0992C9063F4B4A9122507A0786"
+  },
+  "limitations": [
+    "Prepared-target identity is known, but the two class-204 draw units cannot be attributed one-to-one because original draw records do not expose a target/parent identifier and the map had natural monsters.",
+    "No target health delta or exact per-target impact timestamp was captured.",
+    "Only one +X level-1 cast was captured; other directions, levels, skill-speed cases, map collision visuals, and GPU pixel parity remain open.",
+    "runtime_status remains not_run_in_class_batch because this is an individual private-desktop run, not the class batch."
+  ]
+}

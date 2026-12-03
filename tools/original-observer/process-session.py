@@ -22,6 +22,7 @@ from scene_reader import scene_snapshot, layout_snapshot
 from collector_specs import validate_collector
 from background_walk import TownExitWalker
 from room_census import run_room_census
+from necromancer_curse_batch import select_curse_skill, select_golem_skill
 
 ROOT = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("live", ROOT / "live-observer.py")
@@ -62,6 +63,7 @@ def run(args):
     commands = args.output / "commands"
     commands.mkdir()
     win, process = Win32(), None
+    pinned_target_id = None
     report = dict(status="starting", pid=args.pid, actions=[], window_control="WM_ACTIVATEAPP",
                   scope="original-only process observations/cast; visual and port parity untested")
 
@@ -85,6 +87,10 @@ def run(args):
                 transient = ("unit list" in str(error)
                              or str(error) == "Invalid unit type")
                 if not transient or attempt == 4:
+                    raise
+                time.sleep(0.04)
+            except OSError as error:
+                if getattr(error, "winerror", None) != 299 or attempt == 4:
                     raise
                 time.sleep(0.04)
         return dict(time=time.time(), player=player, scene=scene,
@@ -307,8 +313,26 @@ def run(args):
                 raise ValueError("corpse target requested but preparation identity is missing")
             identity = json.loads(identity_path.read_text(encoding="utf8"))
             target_position = (identity["corpse_x"], identity["corpse_y"])
+        selected_monster = None
+        if command.get("scenario", {}).get("target_nearby_monster"):
+            from monster_target import select_visible_monster
+            required_id = None
+            if command.get("scenario", {}).get("prepare_teeth_target"):
+                identity_path = args.output / (path.stem + "-artifacts") / "teeth-target" / "identity.json"
+                identity = json.loads(identity_path.read_text(encoding="utf8"))
+                required_id = identity["target_id"]
+            elif command.get("scenario", {}).get("prepare_necromancer_target"):
+                identity_path = args.output / (path.stem + "-artifacts") / "necromancer-target" / "identity.json"
+                identity = json.loads(identity_path.read_text(encoding="utf8"))
+                required_id = identity["target_id"]
+            elif command.get("scenario", {}).get("reuse_prepared_target"):
+                if pinned_target_id is None:
+                    raise ValueError("no prepared Necromancer target is pinned for reuse")
+                required_id = pinned_target_id
+            selected_monster, target_position = select_visible_monster(
+                state["scene"], target_position, project, client.right, client.bottom, required_id)
         px, py = project(target_position)
-        if command.get("scenario", {}).get("target_corpse"):
+        if selected_monster is not None or command.get("scenario", {}).get("target_corpse"):
             tx, ty = int(px), int(py)
         else:
             tx, ty = int(px + 48), int(py + 24)
@@ -329,6 +353,8 @@ def run(args):
         return dict(kind="ground", button="right", delivery="PostMessageW",
                     hwnd=window["hwnd"], player=[player["position"]["x"], player["position"]["y"]],
                     target=list(target_position),
+                    target_monster=({k: selected_monster.get(k) for k in ("unit_id", "class_id", "mode", "pointer")}
+                                    if selected_monster is not None else None),
                     camera=list(camera), client=[client.right, client.bottom],
                     click=[tx, ty])
 
@@ -914,32 +940,44 @@ def run(args):
                                 raise ValueError("Requires existing test character in Blood Moor")
                         artifacts = args.output / (path.stem + "-artifacts")
                         artifacts.mkdir()
-                        if command.get("scenario", {}).get("prepare_bone_armor_attacker"):
-                            preparer = ROOT / "native-harness/build/d2game_bone_armor_attacker.exe"
-                            prep_output = artifacts / "bone-armor-attacker"
+                        if (command.get("scenario", {}).get("prepare_bone_armor_attacker")
+                                or command.get("scenario", {}).get("prepare_teeth_target")
+                                or command.get("scenario", {}).get("prepare_necromancer_target")):
+                            necromancer_target = bool(command.get("scenario", {}).get("prepare_necromancer_target"))
+                            teeth_target = bool(command.get("scenario", {}).get("prepare_teeth_target"))
+                            target_preparation = necromancer_target or teeth_target
+                            prep_name = "d2game_teeth_target" if target_preparation else "d2game_bone_armor_attacker"
+                            prep_key = "necromancer_target" if necromancer_target else ("teeth_target" if teeth_target else "bone_armor_attacker")
+                            prep_label = "Necromancer target" if necromancer_target else ("target" if teeth_target else "Bone Armor attacker")
+                            preparer = ROOT / "native-harness/build" / (prep_name + ".exe")
+                            prep_output = artifacts / ("necromancer-target" if necromancer_target else ("teeth-target" if teeth_target else "bone-armor-attacker"))
                             prep = subprocess.Popen([str(preparer), str(args.pid), str(args.home), str(prep_output)],
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                 creationflags=subprocess.CREATE_NO_WINDOW)
-                            action["bone_armor_preparer_pid"] = prep.pid
+                            action[prep_key + "_preparer_pid"] = prep.pid
                             try:
-                                prep_stdout, prep_stderr = prep.communicate(timeout=30)
+                                # This target scan can run after a long private
+                                # scene load with hundreds of loaded units.
+                                # Allow one minute for its verified debugger
+                                # attach/spawn/detach transaction to finish.
+                                prep_stdout, prep_stderr = prep.communicate(timeout=60)
                             except subprocess.TimeoutExpired:
                                 # This process may own an unresolved debug context.
                                 # Leave it alive for cleanup inspection; never let
                                 # subprocess.run's timeout path terminate it.
                                 report["status"] = "native_cleanup_attention_required"
-                                raise ValueError("Bone Armor preparer deadline; helper left alive for cleanup")
+                                raise ValueError(prep_label + " preparer deadline; helper left alive for cleanup")
                             prepared = json.loads((prep_output / "summary.json").read_text(encoding="utf8"))
-                            action["bone_armor_attacker"] = {"exit_code": prep.returncode,
+                            action[prep_key] = {"exit_code": prep.returncode,
                                 "output": str(prep_output), "result": prepared,
-                                "source_sha256": digest(ROOT / "native-harness/d2game_bone_armor_attacker.cpp"),
+                                "source_sha256": digest(ROOT / "native-harness" / (prep_name + ".cpp")),
                                 "executable_sha256": digest(preparer),
                                 "stderr": prep_stderr.decode("utf8", "replace")[-2000:]}
                             if not prepared.get("cleanup_confirmed") or not prepared.get("detached"):
                                 report["status"] = "native_cleanup_attention_required"
-                                raise ValueError("Bone Armor preparer cleanup unconfirmed")
+                                raise ValueError(prep_label + " preparer cleanup unconfirmed")
                             if prep.returncode:
-                                raise ValueError("Bone Armor attacker preparation failed")
+                                raise ValueError(prep_label + " preparation failed")
                             state = snapshot()
                         if (collector_op == "native_runtime_trace"
                                 and command.get("scenario", {}).get("input") == "d2gfx_callchain"
@@ -1013,9 +1051,10 @@ def run(args):
                             # native helper triggers the skill. Both processes
                             # already run elevated inside this session.
                             client_dir = args.output / (path.stem + "-client-animation")
+                            client_seconds = 12
                             client_cmd = [str(__import__("sys").executable), str(ROOT / "live-observer.py"),
                                           "--pid", str(args.pid), "--home", str(args.home),
-                                          "--output", str(client_dir), "--seconds", "12", "--interval", "0.04",
+                                          "--output", str(client_dir), "--seconds", str(client_seconds), "--interval", "0.04",
                                           "--animation-candidates", "--visual"]
                             if command.get("scenario", {}).get("prepare_bone_armor_attacker"):
                                 client_cmd += ["--bone-armor", "--seconds", "32"]
@@ -1047,6 +1086,7 @@ def run(args):
                                 native_args.append(str(command.get("scenario", {}).get("level", 1)))
                             if op == "fallen_death":
                                 native_args.append(command.get("scenario", {}).get("profile", "same-room-native-death"))
+                            native_started_at = time.monotonic()
                             child = subprocess.Popen(native_args,
                                 stdout=out, stderr=err, creationflags=subprocess.CREATE_NO_WINDOW)
                             action["native_pid"] = child.pid
@@ -1075,8 +1115,69 @@ def run(args):
                                 if (collector_op == "native_runtime_trace" and
                                         input_mode == "d2gfx_callchain"):
                                     try:
-                                        action["skill_input"] = post_skill_ground(
-                                            game_window, snapshot(), action.get("visible_client_size"))
+                                        if (scenario.get("select_skill") or scenario.get("curse_sequence")
+                                                or scenario.get("golem_sequence")):
+                                            post_key = api(win.u, "PostMessageW", W.BOOL, W.HWND, W.UINT, C.c_size_t, C.c_ssize_t)
+                                            def post_private_message(hwnd, message, wparam, lparam):
+                                                return bool(post_key(hwnd, message, wparam, lparam))
+                                        if scenario.get("golem_sequence"):
+                                            selections, inputs, steps = [], [], []
+                                            for index, skill_id in enumerate(scenario["golem_sequence"]):
+                                                if index:
+                                                    time.sleep(scenario.get("golem_sequence_spacing_ms", 1200) / 1000.0)
+                                                selection = select_golem_skill(
+                                                    win, process, game_window["hwnd"], state["player"]["pointer"],
+                                                    skill_id, scenario["level"], post_private_message)
+                                                skill_input = post_skill_ground(
+                                                    game_window, snapshot(), action.get("visible_client_size"))
+                                                selections.append(selection)
+                                                inputs.append(skill_input)
+                                                steps.append(dict(skill_id=skill_id,
+                                                    elapsed_ms=round((time.monotonic() - native_started_at) * 1000),
+                                                    skill_selection=selection, skill_input=skill_input))
+                                            action["skill_sequence"] = steps
+                                            action["skill_selections"] = selections
+                                            action["skill_inputs"] = inputs
+                                            action["skill_selection"] = selections[0]
+                                            action["skill_input"] = inputs[0]
+                                        elif scenario.get("curse_sequence"):
+                                            selections, inputs, steps = [], [], []
+                                            for index, skill_id in enumerate(scenario["curse_sequence"]):
+                                                if index:
+                                                    time.sleep(scenario.get("curse_sequence_spacing_ms", 850) / 1000.0)
+                                                selection = select_curse_skill(
+                                                    win, process, game_window["hwnd"], state["player"]["pointer"],
+                                                    skill_id, scenario["level"], post_private_message)
+                                                skill_input = post_skill_ground(
+                                                    game_window, snapshot(), action.get("visible_client_size"))
+                                                target_monster = skill_input.get("target_monster") or {}
+                                                if target_monster and scenario.get("prepare_necromancer_target"):
+                                                    pinned_target_id = int(target_monster["unit_id"])
+                                                selections.append(selection)
+                                                inputs.append(skill_input)
+                                                steps.append(dict(skill_id=skill_id,
+                                                    elapsed_ms=round((time.monotonic() - native_started_at) * 1000),
+                                                    skill_selection=selection, skill_input=skill_input))
+                                            action["skill_sequence"] = steps
+                                            action["skill_selections"] = selections
+                                            action["skill_inputs"] = inputs
+                                            action["skill_selection"] = selections[0]
+                                            action["skill_input"] = inputs[0]
+                                        else:
+                                            if scenario.get("select_skill"):
+                                                action["skill_selection"] = select_curse_skill(
+                                                    win, process, game_window["hwnd"], state["player"]["pointer"],
+                                                    scenario["skill"], scenario["level"], post_private_message)
+                                            action["skill_input"] = post_skill_ground(
+                                                game_window, snapshot(), action.get("visible_client_size"))
+                                            target_monster = action["skill_input"].get("target_monster") or {}
+                                            if target_monster and scenario.get("prepare_necromancer_target"):
+                                                pinned_target_id = int(target_monster["unit_id"])
+                                            elif target_monster and scenario.get("reuse_prepared_target"):
+                                                if (pinned_target_id is None
+                                                        or int(target_monster["unit_id"]) != int(pinned_target_id)):
+                                                    raise ValueError("selected target changed during curse batch")
+                                                pinned_target_id = int(target_monster["unit_id"])
                                     except (OSError, ValueError) as error:
                                         # Always await the bounded debugger and
                                         # confirm cleanup even if input fails.
@@ -1200,7 +1301,24 @@ def run(args):
                             raise ValueError(action["input_error"])
                     else:
                         raise ValueError("Supported operations: snapshot, walk, room_census_walk, waypoint_open, waypoint_select, layout_snapshot, native_cast, barbarian_formulas, barbarian_bash, barbarian_bash_target, native_runtime_trace, native_net_trace, native_socket_trace, native_server_population, barbarian_whirlwind, barbarian_whirlwind_animation, stop")
-                    write_json(args.output / (path.stem + "-after.json"), snapshot())
+                    try:
+                        after_state = snapshot()
+                    except OSError as error:
+                        scenario = command.get("scenario", {})
+                        native_result = action.get("native_result", {})
+                        confirmed_visual_capture = (
+                            collector_op == "native_runtime_trace"
+                            and scenario.get("input") == "d2gfx_callchain"
+                            and action.get("skill_input")
+                            and native_result.get("status") == "passed"
+                            and native_result.get("cleanup_confirmed")
+                            and native_result.get("detached"))
+                        if getattr(error, "winerror", None) != 299 or not confirmed_visual_capture:
+                            raise
+                        action["after_snapshot_status"] = "partial_copy_race_after_confirmed_capture"
+                        action["after_snapshot_error"] = str(error)
+                    else:
+                        write_json(args.output / (path.stem + "-after.json"), after_state)
                     action["status"] = "completed"
                 except Exception as error:
                     action.update(status="failed", error=str(error))

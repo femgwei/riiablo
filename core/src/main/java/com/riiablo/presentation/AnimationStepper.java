@@ -133,12 +133,39 @@ public class AnimationStepper extends IntervalIteratingSystem {
       return;
     }
     AnimData animData = mAnimData.get(entityId);
+    if (animData != null && states != null && states.stateList != null
+        && states.stateList.hasState(StateId.DECREPIFY)) {
+      // AnimStepper already applies the state's rate to the authoritative
+      // cursor. Independent base-rate playback made cursed walk/attack
+      // sprites advance faster than their movement and hit clock. Retain
+      // fractional progress so removing the curse resumes without a jump.
+      int count = wrapper.animation.getNumFramesPerDir();
+      if (count > 0) {
+        int rate = animData.override >= 0 ? animData.override : animData.speed;
+        wrapper.animation.setFrameDelta(Math.max(1, rate));
+        float cursor = Math.max(0f, Math.min(count - 1f / 256f, animData.frame / 256f));
+        wrapper.animation.seek(cursor * wrapper.animation.getFrameDuration());
+      }
+      phase = "decrepify_cursor";
+      return;
+    }
     com.riiablo.engine.server.component.Casting cast = mCasting.get(entityId);
     boolean inferno = cast != null && cast.monInferno != null
         && (cast.monInferno.started || cast.monInferno.horrorSequence);
     com.riiablo.engine.server.component.SummonedPet trap = mSummonedPet.get(entityId);
+    // Bone Wall's captured S1 includes every frame 0..23. Its authoritative
+    // integer cursor avoids float playback repeating 14 and skipping 15.
+    boolean boneWallBirth = trap != null
+        && trap.skillId == com.riiablo.engine.server.skill.SkillId.BONE_WALL
+        && reference != null && reference.mode == com.riiablo.engine.Engine.Monster.MODE_S1;
+    // The captured dagger A1 includes frame 15, which float tick accumulation
+    // skips at the base rate. Follow the same integer clock as its hit event.
+    boolean poisonDaggerAttack = cast != null
+        && cast.skillId == com.riiablo.engine.server.skill.SkillId.POISON_DAGGER
+        && sequence != null && sequence.mode1 == com.riiablo.engine.Engine.Player.MODE_A1
+        && reference != null && reference.mode == com.riiablo.engine.Engine.Player.MODE_A1;
     if (animData != null && ((trap != null && trap.infernoChanneling)
-        || inferno || sequence != null && (sequence.nativeMonster != null || sequence.nativeJab || sequence.nativeSubmerge || sequence.nativeFrogHidden || sequence.nativeDiabRun || sequence.nativeDeathMaul || sequence.nativeMummy))) {
+        || boneWallBirth || poisonDaggerAttack || inferno || sequence != null && (sequence.nativeMonster != null || sequence.nativeJab || sequence.nativeSubmerge || sequence.nativeFrogHidden || sequence.nativeDiabRun || sequence.nativeDeathMaul || sequence.nativeMummy))) {
       // SQ presentation follows the authoritative source-frame mapping.
       // In particular Submerge reverses S1 and holds at zero; looping the
       // resident emergence COF forward would show the opposite action.

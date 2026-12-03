@@ -1,0 +1,13 @@
+{
+  "bone_armor_background.py": "32a00a10f12e639cd848759c8ca36a7e870d64e17639e23ade298007ea1c13fe",
+  "orchestrator.py": "f93b9400eaf551e4710c12409d785388eeb1928c9b93d7159262344a7fa65c84",
+  "process-session.py": "9e19e7336a6a1c45a7c841226f5bcd9a1b5fcd05db37183f95307cabe3f442dc",
+  "poison_dagger_fixture.py": "906deca97a95161e15c25c4150a8daf5198ea04ae83758c2946193e0ec9e0272",
+  "monster_target.py": "284df9c225a10e44c10a2af1dff13930be60364321247d9eb5364da655717919",
+  "collector_specs.py": "504a8672a4629cffa47ff26bed84ba381f2bba283022aabce33d278b79c7e68b",
+  "animation_compare.py": "11e3d43078610c7bd59d087a1cf47bf00ebbac8c99e186ed0d0ad54f0df71da9",
+  "native-harness/d2game_teeth_target.cpp": "08d50ad49b0e47762a632df04ceaa04d7479d500f1cd83c3743b33fd831a4a4e",
+  "native-harness/d2game_fallen_death.cpp": "25a7d1efad990317375f7874602220aaf8db333ccd23d17a1e1b3ef812a2cdc8",
+  "native-harness/d2game_controller.cpp": "0689375600842b34b6de6eab97221b8be7e5c02b753f012ff04404f6b8beae4e",
+  "fixtures/equipped-dgr-1.10f.d2i": "05c18ae6c9fa4bf432e80e73f5272965122fd1ce6dc077f114fd40e5e67f7b64"
+}

@@ -1,0 +1,23 @@
+{
+  "character": "CXNecro",
+  "fixture": "necromancer-skeleton",
+  "lifecycle": "restart",
+  "entry_visibility": "visible",
+  "batches": [
+    {
+      "name": "poison-dagger-d2gfx-minimized",
+      "collector": "native_runtime_trace",
+      "scenario": {
+        "scope": "update-target-damage",
+        "seconds": 15,
+        "input": "d2gfx_callchain",
+        "render_state": "minimized",
+        "class": 2,
+        "skill": 73,
+        "level": 20,
+        "target_nearby_monster": true,
+        "prepare_teeth_target": true
+      }
+    }
+  ]
+}

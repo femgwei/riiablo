@@ -1,0 +1,24 @@
+{
+  "character": "CXNecro",
+  "fixture": "necromancer-golem-batch",
+  "lifecycle": "restart",
+  "entry_visibility": "hidden",
+  "batches": [
+    {
+      "name": "clay-blood-fire-golem-single-d2gfx-attach",
+      "collector": "native_runtime_trace",
+      "scenario": {
+        "scope": "update-target-damage",
+        "seconds": 20,
+        "input": "d2gfx_callchain",
+        "render_state": "minimized",
+        "class": 2,
+        "skill": 75,
+        "level": 20,
+        "select_skill": true,
+        "golem_sequence": [75, 85, 94],
+        "golem_sequence_spacing_ms": 1500
+      }
+    }
+  ]
+}

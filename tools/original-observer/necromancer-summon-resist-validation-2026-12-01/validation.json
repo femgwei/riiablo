@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "Summon Resist passive client-animation applicability and owner-to-pet resistance inheritance",
+  "production_changed": false,
+  "client_visual_status": "not_applicable_no_standalone_animation_or_impact_resource",
+  "core": {
+    "status": "passed",
+    "tests": 15,
+    "suites": [
+      {
+        "name": "com.riiablo.engine.server.NativeNecromancerSummonDataTest",
+        "tests": 7,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "xml": "final-results/TEST-com.riiablo.engine.server.NativeNecromancerSummonDataTest.xml"
+      },
+      {
+        "name": "com.riiablo.engine.server.AssassinNecromancerPassiveIntegrationTest",
+        "tests": 8,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "xml": "final-results/TEST-com.riiablo.engine.server.AssassinNecromancerPassiveIntegrationTest.xml"
+      }
+    ],
+    "task": ":core:test",
+    "java_major": 17,
+    "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "gradle_d2Home": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "flags": [
+      "--no-daemon",
+      "--max-workers=1",
+      "-XX:+UseSerialGC",
+      "-XX:ActiveProcessorCount=2",
+      "-Xss512k"
+    ]
+  },
+  "mpq_row": {
+    "skill_id": 89,
+    "skill": "Summon Resist",
+    "passive": true,
+    "passive_state": "summonresist",
+    "passive_stat": "passive_summon_resist",
+    "passive_calc": "dm12",
+    "param1": 20,
+    "param2": 75,
+    "srv_st_func": 0,
+    "srv_do_func": 0,
+    "clt_st_func": 0,
+    "clt_do_func": 0,
+    "client_missiles": [],
+    "cast_overlay": ""
+  },
+  "headless_behavior": {
+    "level1_owner_passive_contribution": 28,
+    "repeated_refresh_accumulates": false,
+    "unlearning_removes_passive_state": true,
+    "new_golem_inherits": {
+      "fire_resist": 28,
+      "cold_resist": 28,
+      "lightning_resist": 28,
+      "poison_resist": 28
+    }
+  },
+  "original": {
+    "status": "not_run_no_standalone_client_draw_applicable",
+    "d2gfx_draws": 0,
+    "window_state": "not_run"
+  },
+  "batch_runtime_status": "not_run_in_class_batch",
+  "d2gs": "not_run_no_production_or_server_changes",
+  "source_sha256": {
+    "core/src/test/java/com/riiablo/engine/server/NativeNecromancerSummonDataTest.java": "40a685739866c8514f12f8ea122c6a0177679ca35904f734761a4102274d93ad",
+    "core/src/test/java/com/riiablo/engine/server/AssassinNecromancerPassiveIntegrationTest.java": "2f9821f7112a5cace96406d02533ac528fbbab257fc8a32a7cc26edd6f83017d",
+    "core/src/main/java/com/riiablo/engine/server/StateUpdater.java": "3e319d2dae8b4282ea426ec1b3cab639ac4a88cf45ecb78231051cefa79131c0",
+    "core/src/main/java/com/riiablo/engine/server/ServerSkillSystem.java": "ccd92638cc86fb3f66e6c03128c23d44bfd748aa8a9487a25d33b21d771017f1",
+    "core/src/main/java/com/riiablo/engine/server/skill/NecromancerSkills.java": "2398fbe541bf610adc2b0465cb270deab6999052fec8e312abeec28205428492"
+  },
+  "limitations": [
+    "This closes the standalone client-animation applicability question; no original runtime or pixels were applicable or captured.",
+    "The 28-point level-one and owner-to-Golem inheritance case is covered, but full skill-level and every summon-type resistance scaling is not a golden matrix."
+  ]
+}

@@ -15,24 +15,25 @@
 - 9 项生产路径存在但伤害测试仍不足：Teeth、Skeleton Mastery、Raise Skeleton、
   Weaken、Raise Skeletal Mage、Bone Spear、Decrepify、Bone Spirit 和 Revive。
 - 10 项没有独立输出伤害曲线。其中 Bone Armor、Dim Vision、Terror、Bone Wall、
-  Golem Mastery、Confuse、Life Tap、Attract 和 Bone Prison 是明确 N/A；Summon Resist
-  还暴露一个防御侧实现缺口；其余诅咒和被动只修改后续伤害所有者。
+  Golem Mastery、Confuse、Life Tap、Attract 和 Bone Prison 是明确 N/A。Summon Resist
+  是防御被动，不产生独立伤害；主人同步和新召唤物抗性复制已有生产路径与集成测试。
 - 本子项只确认所有者与语义，不向黄金矩阵填写 `expected_*`。召唤伤害必须在后续
   DMG-04/06/07 中把 MonStats、召唤技能 stat、装备或原怪物技能分别建模，不能把
   `Skills.txt` 中的零值误写成 0–0 伤害。
 
-## 明确实现缺口
+## 被动抗性验证
 
-### Summon Resist（89）
+### Summon Resist（89）已实现
 
 D2MOO 的 `SKILLS_RefreshPassiveSkills` 先把 `passive_summon_resist` 安装到施法者，
-`D2GAME_SetSummonResistance_6FD0C2E0` 再在召唤时读取该属性并复制到宠物。riiablo 的
-`ServerSkillSystem.applySummonResistance` 同样读取施法者的
-`Stat.passive_summon_resist`，但 `StateUpdater` 只同步 Barbarian、Paladin、Amazon 和
-Sorceress 被动，没有 Necromancer 被动同步入口。代码库中除该读取点外也没有生产写入。
+`D2GAME_SetSummonResistance_6FD0C2E0` 再在召唤时读取该属性并复制到宠物。当前
+`StateUpdater.synchronizeAssassinAndNecromancerPassives` 已同步 Necromancer 的
+`summonresist` 状态，`ServerSkillSystem.applySummonResistance` 将其写入新召唤物四抗。
+`AssassinNecromancerPassiveIntegrationTest` 覆盖等级 1 的 28 点贡献、重复更新不叠加、
+遗忘技能后移除，以及新 Golem 四种抗性的继承。
 
-因此当前技能本身没有输出伤害值，但宠物抗性不会按硬点生效。这是已确认的防御侧
-实现缺口，应在抗性/召唤继承审计中修复并增加“硬点变化—新召唤物四抗变化”的回归。
+该技能没有独立世界动画或伤害输出。全等级和每类召唤物的精确抗性矩阵仍可扩充，
+但不再标记为“被动同步未实现”。
 
 ## 仍缺聚焦测试的伤害路径
 

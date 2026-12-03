@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "Golem Mastery client-animation applicability and Golem summon-row data references",
+  "production_changed": false,
+  "client_visual_status": "not_applicable_no_standalone_animation_or_impact_resource",
+  "core": {
+    "status": "passed",
+    "tests": 6,
+    "suites": [
+      {
+        "name": "com.riiablo.engine.server.NativeNecromancerSummonDataTest",
+        "tests": 6,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "xml": "final-results/TEST-com.riiablo.engine.server.NativeNecromancerSummonDataTest.xml"
+      }
+    ],
+    "task": ":core:test",
+    "java_major": 17,
+    "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "gradle_d2Home": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "flags": [
+      "--no-daemon",
+      "--max-workers=1",
+      "-XX:+UseSerialGC",
+      "-XX:ActiveProcessorCount=2",
+      "-Xss512k"
+    ]
+  },
+  "mpq_row": {
+    "skill_id": 79,
+    "skill": "Golem Mastery",
+    "passive": true,
+    "passive_state": "golem_mastery",
+    "srv_st_func": 0,
+    "srv_do_func": 0,
+    "clt_st_func": 0,
+    "clt_do_func": 0,
+    "client_missiles": [],
+    "cast_overlay": "",
+    "golem_rows": [
+      "Clay Golem",
+      "Blood Golem",
+      "IronGolem",
+      "FireGolem"
+    ],
+    "all_golem_passive_calcs_reference_mastery": true,
+    "documented_outputs": [
+      "life",
+      "movement speed",
+      "attack rating"
+    ]
+  },
+  "original": {
+    "status": "not_run_no_standalone_client_draw_applicable",
+    "d2gfx_draws": 0,
+    "window_state": "not_run"
+  },
+  "batch_runtime_status": "not_run_in_class_batch",
+  "d2gs": "not_run_no_production_or_server_changes",
+  "source_sha256": {
+    "core/src/test/java/com/riiablo/engine/server/NativeNecromancerSummonDataTest.java": "0f536f9045df3d841837418ea601531c6c13eb193d7d21eeda2e0f173cea8214",
+    "core/src/main/java/com/riiablo/engine/server/ServerSkillSystem.java": "ccd92638cc86fb3f66e6c03128c23d44bfd748aa8a9487a25d33b21d771017f1",
+    "core/src/main/java/com/riiablo/engine/server/skill/NecromancerSkills.java": "2398fbe541bf610adc2b0465cb270deab6999052fec8e312abeec28205428492",
+    "core/src/main/java/com/riiablo/codec/excel/Skills.java": "48a368e0a5888c55d477457fdff1c29d68b229cee84ac86b6073fad746a5ee1"
+  },
+  "limitations": [
+    "This closes the standalone client-animation applicability question only; it does not claim an original runtime or pixel comparison.",
+    "Exact life, movement, attack-rating, and any indirect combat changes on newly created Golems remain unverified by a summon stat-delta integration test."
+  ]
+}

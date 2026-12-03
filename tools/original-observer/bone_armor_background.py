@@ -19,13 +19,28 @@ from orchestrator import ROOT, close_loader, existing_loader_pids, run
 PREFIX = "riiablo_bonearmor_"
 
 
-def run_private(home, output, depletion=False):
+def run_private(home, output, depletion=False, teeth=False, bone_wall=False, amplify=False, weaken=False, iron_maiden=False, poison_dagger=False):
+    if sum((depletion, teeth, bone_wall, amplify, weaken, iron_maiden, poison_dagger)) > 1:
+        raise ValueError("Teeth does not use the Bone Armor attacker fixture")
     return run_isolated(home, output, worker_script=Path(__file__).resolve(),
-                        desktop_prefix=PREFIX, probe="bone-armor-hit-d2gfx" if depletion else "bone-armor-d2gfx",
-                        worker_arguments=("--depletion",) if depletion else ())
+                        desktop_prefix="riiablo_ironmaiden_" if iron_maiden else "riiablo_poisondagger_" if poison_dagger else "riiablo_weaken_" if weaken else "riiablo_amplify_" if amplify else "riiablo_bonewall_" if bone_wall else "riiablo_teeth_" if teeth else PREFIX,
+                        probe="iron-maiden-d2gfx" if iron_maiden else "poison-dagger-d2gfx" if poison_dagger else "weaken-d2gfx" if weaken else "amplify-d2gfx" if amplify else "bone-wall-d2gfx" if bone_wall else "teeth-d2gfx" if teeth else "bone-armor-hit-d2gfx" if depletion else "bone-armor-d2gfx",
+                        worker_arguments=("--iron-maiden",) if iron_maiden else ("--poison-dagger",) if poison_dagger else ("--weaken",) if weaken else ("--amplify",) if amplify else ("--bone-wall",) if bone_wall else ("--teeth",) if teeth else ("--depletion",) if depletion else ())
 
 
-def worker(home, output, depletion=False):
+def capture_job(*, teeth=False, bone_wall=False, amplify=False, weaken=False, iron_maiden=False, poison_dagger=False):
+    if sum((teeth, bone_wall, amplify, weaken, iron_maiden, poison_dagger)) > 1:
+        raise ValueError("Select exactly one capture skill")
+    name, expected_skill = (("iron-maiden", 76) if iron_maiden else ("poison-dagger", 73) if poison_dagger else ("weaken", 72) if weaken else ("amplify", 66) if amplify
+                            else ("bone-wall", 78) if bone_wall else ("teeth", 67) if teeth
+                            else ("bone-armor", 68))
+    job = json.loads((ROOT / ("jobs/necromancer-" + name + "-d2gfx.json")).read_text(encoding="utf8"))
+    if any(batch.get("scenario", {}).get("skill") != expected_skill for batch in job["batches"]):
+        raise ValueError("Capture job skill does not match its private-desktop route")
+    return job
+
+
+def worker(home, output, depletion=False, teeth=False, bone_wall=False, amplify=False, weaken=False, iron_maiden=False, poison_dagger=False):
     output.mkdir(parents=True, exist_ok=False)
     win = Win32()
     report = dict(status="starting", cleanup_attention_required=False,
@@ -33,11 +48,12 @@ def worker(home, output, depletion=False):
     try:
         current = win.get_thread_desktop(api(win.k, "GetCurrentThreadId", W.DWORD)())
         report["desktop"] = desktop_name(win, current)
-        if not report["desktop"].startswith(PREFIX) or report["desktop"] == input_desktop_name(win):
+        prefix = "riiablo_ironmaiden_" if iron_maiden else "riiablo_poisondagger_" if poison_dagger else "riiablo_weaken_" if weaken else "riiablo_amplify_" if amplify else "riiablo_bonewall_" if bone_wall else "riiablo_teeth_" if teeth else PREFIX
+        if not report["desktop"].startswith(prefix) or report["desktop"] == input_desktop_name(win):
             raise ValueError("Worker requires the non-input Bone Armor private desktop")
         if existing_loader_pids():
             raise ValueError("Another original game appeared; refusing to reuse or interrupt it")
-        job = json.loads((ROOT / "jobs/necromancer-bone-armor-d2gfx.json").read_text(encoding="utf8"))
+        job = capture_job(teeth=teeth, bone_wall=bone_wall, amplify=amplify, weaken=weaken, iron_maiden=iron_maiden, poison_dagger=poison_dagger)
         # Legacy DirectDraw transitions can restore its own window. Keeping
         # those transitions on this unshown desktop prevents user disruption.
         job["entry_visibility"] = "visible"
@@ -86,5 +102,13 @@ if __name__ == "__main__":
     parser.add_argument("--home", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--depletion", action="store_true")
+    parser.add_argument("--teeth", action="store_true")
+    parser.add_argument("--bone-wall", action="store_true")
+    parser.add_argument("--amplify", action="store_true")
+    parser.add_argument("--weaken", action="store_true")
+    parser.add_argument("--iron-maiden", action="store_true")
+    parser.add_argument("--poison-dagger", action="store_true")
     args = parser.parse_args()
-    raise SystemExit(worker(args.home, args.output, args.depletion))
+    if sum((args.teeth, args.depletion, args.bone_wall, args.amplify, args.weaken, args.iron_maiden, args.poison_dagger)) > 1:
+        parser.error("Teeth and Bone Armor depletion are separate fixtures")
+    raise SystemExit(worker(args.home, args.output, args.depletion, args.teeth, args.bone_wall, args.amplify, args.weaken, args.iron_maiden, args.poison_dagger))

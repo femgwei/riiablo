@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "Confuse headless client lifecycle",
+  "core": {
+    "status": "passed",
+    "tests": 48,
+    "suites": [
+      {
+        "name": "com.riiablo.engine.server.NativeNecromancerCurseDataTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T01:32:42",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.038"
+      },
+      {
+        "name": "com.riiablo.engine.server.NecromancerCurseIntegrationTest",
+        "tests": "19",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T01:32:48",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.335"
+      },
+      {
+        "name": "com.riiablo.presentation.NecromancerClientLifecycleTest",
+        "tests": "8",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T01:32:52",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "2.6"
+      },
+      {
+        "name": "com.riiablo.presentation.StateOverlaySystemTest",
+        "tests": "17",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T01:33:01",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.459"
+      }
+    ],
+    "log": "tools/original-observer/necromancer-confuse-validation-2026-12-01.log",
+    "task": ":core:test"
+  },
+  "original": {
+    "status": "not_run_for_confuse_original_capture",
+    "skill_draws": 0
+  },
+  "batch_runtime_status": "not_run_in_class_batch",
+  "source_sha256": {
+    "core/src/test/java/com/riiablo/presentation/NecromancerClientLifecycleTest.java": "5fe9a36458cd664f0082dac6544cf6eb988870bdb05c72c5f094c4d4d18a1931",
+    "core/src/main/java/com/riiablo/presentation/SkillCastHandler.java": "96a32e66dd3220d4991b1da534135b0368db1b86569723800bd009f1420b2f87",
+    "tools/original-observer/class-skill-batch-2026-11-21/class-skill-inventory.json": "11b24a3fc8d01529146304b770a44fbf3c2b38f016a39fe0163bf4573bef7b2f",
+    "tools/original-observer/class-skill-batch-2026-11-21/nec-manifest.json": "150fd710dc5b2726f1fa96555646bc0883a5149fd6ba02b6678d128fea03019a",
+    "docs/necromancer-confuse-client-analysis-2026-12-01.md": "6737d1d273eb130e6c092a3b9bda1d00e8fba677d9d2ba23b449d3b37883ea9a"
+  }
+}

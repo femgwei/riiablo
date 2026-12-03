@@ -1,0 +1,13 @@
+{
+  "bone_armor_background.py": "5b8dea6e052e2e136db03853e22d4ceef39ba8054761ff544d9776a0cd4c1dbf",
+  "orchestrator.py": "79507d736515dfb05327e2454405b1b85d83705a62555a42144814612ea02c48",
+  "process-session.py": "9e19e7336a6a1c45a7c841226f5bcd9a1b5fcd05db37183f95307cabe3f442dc",
+  "collector_specs.py": "c56609e16375c70ec7e8e81412c60c0c7ed3c190ac1c5f7794a6ee6b4608fd99",
+  "monster_target.py": "284df9c225a10e44c10a2af1dff13930be60364321247d9eb5364da655717919",
+  "animation_compare.py": "4b2c5754b7ab2ae53523df2f464330b310c47c6f4efe8ff5bb629b482a625a3d",
+  "native-harness/d2game_teeth_target.cpp": "08d50ad49b0e47762a632df04ceaa04d7479d500f1cd83c3743b33fd831a4a4e",
+  "native-harness/d2game_fallen_death.cpp": "25a7d1efad990317375f7874602220aaf8db333ccd23d17a1e1b3ef812a2cdc8",
+  "native-harness/d2game_controller.cpp": "0689375600842b34b6de6eab97221b8be7e5c02b753f012ff04404f6b8beae4e",
+  "jobs/necromancer-weaken-private-desktop.json": "7bbb2265a39f3681c46e53b31a452ba2610e5e5c9e58b315608a13424ae697fa",
+  "jobs/necromancer-weaken-d2gfx.json": "c5a57d8854065b0f31c350a0126158e778a088cb330b38d4b74ab88b41575d81"
+}

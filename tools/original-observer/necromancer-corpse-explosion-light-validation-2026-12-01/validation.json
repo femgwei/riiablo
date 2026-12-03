@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "Corpse Explosion cltmissilec light carrier reconstruction; headless only; no original launch",
+  "original": {
+    "run_id": "20261125-090136-9b8aee9a",
+    "runtime_status": "partial_cast_and_effect_observed_session_exit_warning",
+    "normalized_evidence": "tools/original-observer/necromancer-corpse-explosion-original-normalized-2026-11-25.json",
+    "normalized_sha256": "b34701369878a93028630968eb3071b8f1dbeff72003c807921c6bcc68378eb0",
+    "redlight_draw_events": 16,
+    "redlight_positions": [
+      [
+        256,
+        264
+      ]
+    ],
+    "window_policy_caveat": "Historical run briefly restored the window with non-activating show before minimizing; no new run performed",
+    "cleanup_parity": "unproven",
+    "source_trace_sha256": "3564670b001817ceae63c5d116d2c106c9d929c5e0b335ba91666ee11d7c9095"
+  },
+  "effective_row": {
+    "skill_id": 74,
+    "cltmissilec": "redlightmissile",
+    "missile_id": 151,
+    "cel_file": "null",
+    "light": 5,
+    "rgb": [
+      255,
+      178,
+      64
+    ],
+    "range": 10,
+    "lev_range": 10,
+    "fixture_skill_level": 1,
+    "fixture_lifetime_frames": 20,
+    "resource_exists": "data/global/missiles/null.dcc"
+  },
+  "core": {
+    "status": "passed",
+    "tests": 26,
+    "suites": [
+      {
+        "name": "com.riiablo.presentation.NecromancerExplosionPresentationTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T22:22:00",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.147"
+      },
+      {
+        "name": "com.riiablo.engine.server.NecromancerExplosionIntegrationTest",
+        "tests": "13",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T22:22:08",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.179"
+      },
+      {
+        "name": "com.riiablo.engine.server.NativeNecromancerExplosionDataTest",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T22:22:04",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.011"
+      },
+      {
+        "name": "com.riiablo.presentation.NativeCorpseFragmentPresentationTest",
+        "tests": "3",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T22:22:11",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "2.368"
+      },
+      {
+        "name": "com.riiablo.map.RenderLightingTest",
+        "tests": "7",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T22:22:08",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.018"
+      }
+    ],
+    "task": ":core:test",
+    "log": "final.log",
+    "d2gs": "not_run_client_presentation_only"
+  },
+  "first_failure": {
+    "status": "failed_as_expected",
+    "reason": "generic presentation lifetime used Range only, removing light carrier before assertions; changed this carrier to Range + skillLevel*LevRange",
+    "log": "first-failed.log",
+    "xml": "first-failed.xml"
+  },
+  "broker_cleanup": {
+    "status": "ready",
+    "active": null,
+    "child_pid": null,
+    "cleanup_blocked": false
+  },
+  "source_sha256": {
+    "core/src/main/java/com/riiablo/presentation/SkillCastHandler.java": "96a32e66dd3220d4991b1da534135b0368db1b86569723800bd009f1420b2f87",
+    "core/src/test/java/com/riiablo/presentation/NecromancerExplosionPresentationTest.java": "2d336f26a9816a09a380001ecf73fe069e13be21f5d450081337e6f8f75f2974",
+    "core/src/main/java/com/riiablo/map/RenderSystem.java": "fa00ea223012be29f5f011ef9c95cac01dbc2597bee3d4fa748383940504725d",
+    "core/src/test/java/com/riiablo/map/RenderLightingTest.java": "267445cc4daaf12f0ed7b9e84806b570be4d38ff1c899a982f531237509015be",
+    "tools/original-observer/necromancer-corpse-explosion-original-normalized-2026-11-25.json": "b34701369878a93028630968eb3071b8f1dbeff72003c807921c6bcc68378eb0",
+    "tools/original-observer/class-skill-batch-2026-11-21/class-skill-inventory.json": "11b24a3fc8d01529146304b770a44fbf3c2b38f016a39fe0163bf4573bef7b2f",
+    "tools/original-observer/class-skill-batch-2026-11-21/nec-manifest.json": "86feee4d8e86019a99a48be1deafb98fb1146567a529034b9a20321db64de5ff",
+    "docs/necromancer-corpse-explosion-light-followup-2026-12-01.md": "e7a6dcac8516789f4a8414dbdaf3a1252e6ee950058a1099ec372a2dcf645b8a"
+  }
+}

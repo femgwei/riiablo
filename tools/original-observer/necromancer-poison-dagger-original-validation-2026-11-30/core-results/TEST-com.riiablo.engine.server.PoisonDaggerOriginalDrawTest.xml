@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.riiablo.engine.server.PoisonDaggerOriginalDrawTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-30T10:24:10" hostname="DESKTOP-7GGAVHU" time="0.525">
+  <properties/>
+  <testcase name="[1] dgr, 307" classname="com.riiablo.engine.server.PoisonDaggerOriginalDrawTest" time="0.241"/>
+  <testcase name="[2] dir, 256" classname="com.riiablo.engine.server.PoisonDaggerOriginalDrawTest" time="0.017"/>
+  <testcase name="originalEquippedAttackMetadataHasEightResolvedCandidatesAndTwoUnresolved()" classname="com.riiablo.engine.server.PoisonDaggerOriginalDrawTest" time="0.257"/>
+  <testcase name="daggerPresentationFollowsRateChangesHoldAndRestartThenReleasesToIdle()" classname="com.riiablo.engine.server.PoisonDaggerOriginalDrawTest" time="0.004"/>
+  <system-out><![CDATA[[MPQ] Loading patch_d2.mpq...
+[MPQ] Loading d2exp.mpq...
+[MPQ] Loading d2xmusic.mpq...
+[MPQ] Loading d2xtalk.mpq...
+[MPQ] Loading d2xvideo.mpq...
+[MPQ] Loading d2data.mpq...
+[MPQ] Loading d2char.mpq...
+[MPQ] Loading d2sfx.mpq...
+[MPQ] Loading d2music.mpq...
+[MPQ] Loading d2speech.mpq...
+[MPQ] Loading d2video.mpq...
+WARN  [Attributes] #reset() called on attributes with an empty base
+[AnimStepper] [ATTACK_ANIM] phase=keyframe entity=0 frame=9 keyframe=ATK
+[AnimStepper] [ATTACK_ANIM] phase=finished entity=0 frame=4605 frames=4864 lastKeyframe=17
+POISON_DAGGER_CLOCK weapon=dgr rate=307 presented=[0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17] finish_tick=16
+WARN  [Attributes] #reset() called on attributes with an empty base
+[AnimStepper] [ATTACK_ANIM] phase=keyframe entity=0 frame=9 keyframe=ATK
+[AnimStepper] [ATTACK_ANIM] phase=finished entity=0 frame=4608 frames=4864 lastKeyframe=18
+POISON_DAGGER_CLOCK weapon=dir rate=256 presented=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] finish_tick=19
+POISON_DAGGER_RESOURCE path=data/global/chars/NE/LG/NELGlitA11hs.dcc compressed=true frames=19
+POISON_DAGGER_RESOURCE path=data/global/chars/NE/TR/NETRlitA11hs.dcc compressed=true frames=19
+POISON_DAGGER_RESOURCE path=data/global/chars/NE/RA/NERAlitA11ht.dcc compressed=true frames=19
+POISON_DAGGER_RESOURCE path=data/global/chars/NE/S1/NES1litA11hs.dcc compressed=true frames=19
+POISON_DAGGER_RESOURCE path=data/global/chars/NE/HD/NEHDlitA11hs.dcc compressed=true frames=19
+POISON_DAGGER_RESOURCE path=data/global/chars/NE/LA/NELAlitA11hs.dcc compressed=true frames=19
+POISON_DAGGER_RESOURCE path=data/global/chars/NE/S2/NES2litA11hs.dcc compressed=true frames=19
+POISON_DAGGER_UNRESOLVED_CANDIDATE path=data/global/chars/NE/SH/NESHlitA11hs.dcc
+POISON_DAGGER_RESOURCE path=data/global/chars/NE/RH/NERHdgrA11ht.dcc compressed=true frames=19
+POISON_DAGGER_UNRESOLVED_CANDIDATE path=data/global/chars/NE/S3/NES3litA11ht.dcc
+]]></system-out>
+  <system-err><![CDATA[[Excel] class com.riiablo.codec.excel.AutoMap$Entry does not have a interface com.riiablo.codec.excel.Excel$Entry$Key set! Using LevelName
+[Excel] class com.riiablo.codec.excel.LvlSub$Entry does not have a interface com.riiablo.codec.excel.Excel$Entry$Key set! Using Name
+]]></system-err>
+</testsuite>

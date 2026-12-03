@@ -1,0 +1,15 @@
+{
+  "id": "20261201-161308-3fa131c0",
+  "status": "completed",
+  "started": 1796112788.3253596,
+  "broker_pid": 25512,
+  "command": {
+    "op": "run_job",
+    "job": "bone-spear-private-desktop"
+  },
+  "result": {
+    "status": "passed",
+    "report": "F:\\3rd_src\\riiablo\\tools\\original-observer\\broker\\20261121-165133-4490d598\\runs\\20261201-161308-3fa131c0\\orchestrator\\orchestrator.json"
+  },
+  "finished": 1796112832.8669481
+}

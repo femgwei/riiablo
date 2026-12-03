@@ -1,0 +1,13 @@
+{
+  "id": "20261202-001005-2c2ecdd8",
+  "status": "failed",
+  "started": 1796141405.3774154,
+  "broker_pid": 25512,
+  "command": {
+    "op": "run_job",
+    "job": "necromancer-golem-batch-private-desktop"
+  },
+  "error": "cannot import name 'GOLEM_SKILL_ORDER' from 'necromancer_curse_batch' (F:\\3rd_src\\riiablo\\tools\\original-observer\\necromancer_curse_batch.py)",
+  "traceback": "Traceback (most recent call last):\n  File \"F:\\3rd_src\\riiablo\\tools\\original-observer\\resident_broker.py\", line 376, in serve_once\n    result[\"result\"] = self.execute(command, directory)\n  File \"F:\\3rd_src\\riiablo\\tools\\original-observer\\resident_broker.py\", line 324, in execute\n    importlib.reload(_collector_specs)\n  File \"F:\\3rd_src\\emsdk\\python\\3.9.2-nuget_64bit\\lib\\importlib\\__init__.py\", line 169, in reload\n    _bootstrap._exec(spec, module)\n  File \"<frozen importlib._bootstrap>\", line 613, in _exec\n  File \"<frozen importlib._bootstrap_external>\", line 790, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 228, in _call_with_frames_removed\n  File \"F:\\3rd_src\\riiablo\\tools\\original-observer\\collector_specs.py\", line 4, in <module>\n    from necromancer_curse_batch import (\nImportError: cannot import name 'GOLEM_SKILL_ORDER' from 'necromancer_curse_batch' (F:\\3rd_src\\riiablo\\tools\\original-observer\\necromancer_curse_batch.py)\n",
+  "finished": 1796141405.440417
+}

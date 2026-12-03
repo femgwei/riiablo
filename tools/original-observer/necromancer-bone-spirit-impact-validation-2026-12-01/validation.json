@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "Bone Spirit unit-hit impact and AlwaysExplode endpoint presentation",
+  "production_changed": true,
+  "core": {
+    "status": "passed",
+    "tests": 4,
+    "suites": [
+      {
+        "name": "com.riiablo.engine.server.NecromancerBoneSpiritImpactTest",
+        "tests": 2,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "xml": "final-results/TEST-com.riiablo.engine.server.NecromancerBoneSpiritImpactTest.xml"
+      },
+      {
+        "name": "com.riiablo.engine.server.NativeBoneSpiritMotionTest",
+        "tests": 1,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "xml": "final-results/TEST-com.riiablo.engine.server.NativeBoneSpiritMotionTest.xml"
+      },
+      {
+        "name": "com.riiablo.engine.server.NativeNecromancerBoneProjectileDataTest",
+        "tests": 1,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "xml": "final-results/TEST-com.riiablo.engine.server.NativeNecromancerBoneProjectileDataTest.xml"
+      }
+    ],
+    "task": ":core:test",
+    "java_major": 17,
+    "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "gradle_d2Home": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "flags": [
+      "--no-daemon",
+      "--max-workers=1",
+      "-XX:+UseSerialGC",
+      "-XX:ActiveProcessorCount=2",
+      "-Xss512k"
+    ]
+  },
+  "headless": {
+    "skill_id": 93,
+    "flight_missile": "bonespirit",
+    "flight_missile_id": 193,
+    "impact_missile": "bonespiritexplode",
+    "impact_missile_id": 327,
+    "unit_hit": {
+      "target_cell": [
+        5,
+        0
+      ],
+      "skill_level": 20,
+      "target_life_reduced": true,
+      "impact_events": 1,
+      "flight_removed": true,
+      "impact_child_authoritative": true,
+      "impact_child_removed_at_terminal_range": true
+    },
+    "expiry": {
+      "source_lifetime_override_frames": 3,
+      "always_explode_event_emitted": true,
+      "visual_child_presentation_only": true,
+      "visual_child_removed_at_terminal_range": true
+    },
+    "impact_row_range_frames": 12,
+    "impact_dcc_directions": 1,
+    "impact_dcc_frames_per_direction": 13,
+    "impact_dcc_loaded_from_mpq": true
+  },
+  "original": {
+    "status": "reused_prior_minimized_flight_capture_no_new_original_run",
+    "run": "20261126-084711-c125e2a8",
+    "draw_trace": "tools/original-observer/necromancer-bone-spirit-original-draw-2026-11-26.json",
+    "prior_validation": "tools/original-observer/necromancer-bone-spirit-draw-validation-2026-11-26/validation.json",
+    "flight_draw_count": 80,
+    "window_state": "minimized",
+    "impact_class_327_observed": false,
+    "retail_hit_timing_verified": false,
+    "retail_final_cleanup_verified": false,
+    "gpu_pixels_verified": false
+  },
+  "batch_runtime_status": "not_run_in_class_batch",
+  "d2gs": "not_run_core_presentation_only",
+  "source_sha256": {
+    "core/src/main/java/com/riiablo/presentation/MissileImpactPresentationSystem.java": "da82b61be4bc6486525db6e18f6677d2ed3447479f2ddd376bd711ececa2c65d",
+    "core/src/test/java/com/riiablo/engine/server/NecromancerBoneSpiritImpactTest.java": "e33f70fa693d106296378dceb954bd08c5c14fca28a8cc0814757740126b1d7c",
+    "core/src/main/java/com/riiablo/engine/server/MissileCollisionSystem.java": "aa5502a7e2fcce483cc36cf5695772fd99b640a78b7c8fca5c2ba4e6752dca89",
+    "core/src/main/java/com/riiablo/engine/server/missile/NativeBoneSpiritMotion.java": "c82bc236c443cd3c445a08979df636328db0dfb553c11e8ff802607a66a8fd12",
+    "core/src/test/java/com/riiablo/engine/server/NativeBoneSpiritMotionTest.java": "e1c7b3a6fb16c66c3bccf64ca914c1a2893478d95259034880664b296074550c",
+    "core/src/test/java/com/riiablo/engine/server/NativeNecromancerBoneProjectileDataTest.java": "57d0aab890778231aa292c50dcb45a7f38aab9690d7f41e4670fd53d9e9e3a75"
+  },
+  "limitations": [
+    "Retail class-327 draw timing, impact pixels, sound, and relationship between 13 DCC frames and 12 Range frames remain unverified.",
+    "The expiry test overrides the source lifetime to three frames to exercise the native terminal callback; it does not simulate the full 128-frame flight.",
+    "The DCC is parsed from the local MPQ, but GPU palette/blend output is not compared."
+  ]
+}

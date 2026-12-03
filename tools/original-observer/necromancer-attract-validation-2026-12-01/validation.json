@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "Attract single target authoritative state versus native client area presentation; real MPQ marker resource header",
+  "production_changed": false,
+  "core": {
+    "status": "passed",
+    "tests": 52,
+    "suites": [
+      {
+        "name": "com.riiablo.presentation.NecromancerClientLifecycleTest",
+        "tests": "12",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T02:09:16",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "2.79"
+      },
+      {
+        "name": "com.riiablo.engine.server.NecromancerCurseIntegrationTest",
+        "tests": "19",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T02:09:13",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.241"
+      },
+      {
+        "name": "com.riiablo.engine.server.NativeNecromancerCurseDataTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T02:09:10",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.032"
+      },
+      {
+        "name": "com.riiablo.presentation.StateOverlaySystemTest",
+        "tests": "17",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T02:09:24",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.386"
+      }
+    ],
+    "task": ":core:test",
+    "log": "core.log",
+    "java_home": "C:/Program Files/Java/jdk-17",
+    "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "gradle_d2Home": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "flags": [
+      "--no-daemon",
+      "--max-workers=1"
+    ]
+  },
+  "resource_headers": [
+    "ATTRACT_RESOURCE path=data/global/overlays/CurseAttractHarmEffect.dcc directions=1 frames=24"
+  ],
+  "original": {
+    "status": "not_run_for_attract_original_capture",
+    "skill_draws": 0
+  },
+  "batch_runtime_status": "not_run_in_class_batch",
+  "d2gs": "not_run_no_production_changes",
+  "limitations": [
+    "No native animation or GPU pixel comparison",
+    "Native client area visual is distinct from authoritative single-target curse state",
+    "Invisible controller expiry tested; full child cleanup and state overlay timing not covered by new tests"
+  ],
+  "source_sha256": {
+    "core/src/test/java/com/riiablo/presentation/NecromancerClientLifecycleTest.java": "6d4eaf0c7114c64c4f8b4225e564f9b584063fb1d130a92bbec7c4965beedf31",
+    "core/src/test/java/com/riiablo/engine/server/NecromancerCurseIntegrationTest.java": "946e165961941b4e6ce629386b28dc34d9ad412a126893f0608f3e5539876da7",
+    "core/src/test/java/com/riiablo/engine/server/NativeNecromancerCurseDataTest.java": "db0575e4e0c503b0ef252c9aba87a5a95318428951ba746511ab20cef4e799af",
+    "core/src/test/java/com/riiablo/presentation/StateOverlaySystemTest.java": "d006ef926e3d8624780e335c1cb4cf1ac813014e00e8a79dbda63c75253c9e42",
+    "core/src/main/java/com/riiablo/presentation/SkillCastHandler.java": "96a32e66dd3220d4991b1da534135b0368db1b86569723800bd009f1420b2f87",
+    "core/src/main/java/com/riiablo/engine/server/ServerSkillSystem.java": "ccd92638cc86fb3f66e6c03128c23d44bfd748aa8a9487a25d33b21d771017f1",
+    "tools/original-observer/class-skill-batch-2026-11-21/class-skill-inventory.json": "11b24a3fc8d01529146304b770a44fbf3c2b38f016a39fe0163bf4573bef7b2f",
+    "tools/original-observer/class-skill-batch-2026-11-21/nec-manifest.json": "3852b7439444f5d54341de88fd76dbdb0fe1c7d945a52f2a4a3eb0f8751a4aa5",
+    "docs/necromancer-attract-client-analysis-2026-12-01.md": "07f7927f19087cc39478fc70624d12070d0449c93eb0cde4c695ed27e0535a67"
+  }
+}

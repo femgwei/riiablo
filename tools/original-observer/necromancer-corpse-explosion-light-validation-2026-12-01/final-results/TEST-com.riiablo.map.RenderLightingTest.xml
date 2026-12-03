@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.riiablo.map.RenderLightingTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-30T22:22:08" hostname="DESKTOP-7GGAVHU" time="0.018">
+  <properties/>
+  <testcase name="missileLightConvertsDiameterAndFlickersWithinItsMaximum()" classname="com.riiablo.map.RenderLightingTest" time="0.012"/>
+  <testcase name="fullDaylightRemainsWhite()" classname="com.riiablo.map.RenderLightingTest" time="0.0"/>
+  <testcase name="nativeCelIntensitySelectsPl2ShadowRows()" classname="com.riiablo.map.RenderLightingTest" time="0.003"/>
+  <testcase name="playerLightUsesNativeBaseAndItemModifier()" classname="com.riiablo.map.RenderLightingTest" time="0.0"/>
+  <testcase name="ambientTintRemainsIndependentFromPaletteIntensity()" classname="com.riiablo.map.RenderLightingTest" time="0.0"/>
+  <testcase name="overlayLightExpandsToItsNativeMaximum()" classname="com.riiablo.map.RenderLightingTest" time="0.0"/>
+  <testcase name="objectLightConvertsNativeDiameterToRadius()" classname="com.riiablo.map.RenderLightingTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -453,6 +453,7 @@ public class MissileCollisionSystem extends IteratingSystem {
           || NativeMoltenBoulder.moves(missile.missile)
           || com.riiablo.engine.server.missile.NativeInfernoMotion.handles(missile.missile)
           || com.riiablo.engine.server.missile.NativeBoneSpearMotion.handles(missile.missile)
+          || com.riiablo.engine.server.missile.NativeTeethMotion.handles(missile.missile)
           || com.riiablo.engine.server.missile.NativePoisonJavelinMotion.usesCellOrigin(missile.missile)
           || com.riiablo.engine.server.missile.NativePoisonNovaMotion.handles(missile.missile)
           || com.riiablo.engine.server.missile.NativeBoneSpiritMotion.handles(missile.missile)
@@ -1917,6 +1918,10 @@ public class MissileCollisionSystem extends IteratingSystem {
         }
       } else if (!suppressSideEffects && missile.missile != null
           && !missile.fistOfHeavensDelay
+          // Bone Spear's native unit-hit path renders CltHitSubMissile=teethexplode.
+          // The separate ExplosionMissile=bonespearexplode is not created on
+          // unit contact in the controlled 1.10f capture; keep its map-hit path.
+          && !com.riiablo.engine.server.missile.NativeBoneSpearMotion.handles(missile.missile)
           && (missile.missile.Explosion != 0
               || hasMissileName(missile.missile.ExplosionMissile))) {
         // Rows that do not use SrvHit04 still route their unit impact through

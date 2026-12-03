@@ -1,0 +1,24 @@
+{
+  "character": "CXNecro",
+  "fixture": "necromancer-curse-batch",
+  "lifecycle": "restart",
+  "entry_visibility": "hidden",
+  "batches": [
+    {
+      "name": "attract-clean-target-overlay-d2gfx-minimized",
+      "collector": "native_runtime_trace",
+      "scenario": {
+        "scope": "update-target-damage",
+        "seconds": 10,
+        "input": "d2gfx_callchain",
+        "render_state": "minimized",
+        "class": 2,
+        "skill": 86,
+        "level": 20,
+        "select_skill": true,
+        "target_nearby_monster": true,
+        "prepare_necromancer_target": true
+      }
+    }
+  ]
+}

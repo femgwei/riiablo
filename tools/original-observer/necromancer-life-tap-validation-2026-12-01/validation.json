@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "Life Tap selected-unit targeting, client callback controller and real MPQ resource headers; no original runtime or GPU comparison",
+  "production_changed": false,
+  "core": {
+    "status": "passed",
+    "tests": 50,
+    "suites": [
+      {
+        "name": "com.riiablo.presentation.NecromancerClientLifecycleTest",
+        "tests": "10",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T01:54:48",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "2.193"
+      },
+      {
+        "name": "com.riiablo.engine.server.NecromancerCurseIntegrationTest",
+        "tests": "19",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T01:54:45",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.193"
+      },
+      {
+        "name": "com.riiablo.engine.server.NativeNecromancerCurseDataTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T01:54:42",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.029"
+      },
+      {
+        "name": "com.riiablo.presentation.StateOverlaySystemTest",
+        "tests": "17",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T01:54:54",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.424"
+      }
+    ],
+    "log": "core.log",
+    "task": ":core:test",
+    "java_home": "C:/Program Files/Java/jdk-17",
+    "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "gradle_d2Home": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "flags": [
+      "--no-daemon",
+      "--max-workers=1"
+    ]
+  },
+  "resource_headers": [
+    "LIFE_TAP_RESOURCE path=data/global/missiles/CurseArea.dcc directions=16 frames=20",
+    "LIFE_TAP_RESOURCE path=data/global/missiles/CurseCast.dcc directions=1 frames=25",
+    "LIFE_TAP_RESOURCE path=data/global/overlays/CurseHit.dcc directions=1 frames=10",
+    "LIFE_TAP_RESOURCE path=data/global/overlays/CurseRevVampireHit.dcc directions=1 frames=13",
+    "LIFE_TAP_RESOURCE path=data/global/overlays/CurseReverseVampireEffect.dcc directions=1 frames=29"
+  ],
+  "original": {
+    "status": "not_run_for_life_tap_original_capture",
+    "skill_draws": 0
+  },
+  "batch_runtime_status": "not_run_in_class_batch",
+  "d2gs": "not_run_no_production_changes",
+  "limitations": [
+    "Resource availability is not evidence of runtime hit-overlay activation",
+    "No claim about native cast-stage timing, final pixels or palette",
+    "Controller expiry tested; full cold-loaded child cleanup not tested"
+  ],
+  "source_sha256": {
+    "core/src/test/java/com/riiablo/presentation/NecromancerClientLifecycleTest.java": "620c9a1df453a641fdd6d7527c57f153de20e50cbd3b47dbe30fd8d3ac8b8b78",
+    "core/src/main/java/com/riiablo/presentation/SkillCastHandler.java": "96a32e66dd3220d4991b1da534135b0368db1b86569723800bd009f1420b2f87",
+    "core/src/main/java/com/riiablo/presentation/StateOverlaySystem.java": "5ee8777baf9cd527a5fb307355be4c4b301a848f2b1785fc1fc21429d8b0beaf",
+    "core/src/main/java/com/riiablo/engine/server/StateUpdater.java": "3e319d2dae8b4282ea426ec1b3cab639ac4a88cf45ecb78231051cefa79131c0",
+    "core/src/test/java/com/riiablo/engine/server/NecromancerCurseIntegrationTest.java": "d7b8fa7ee03affd31f68255c0a101714e769b019e0a8897c163c9bff555a57d5",
+    "core/src/test/java/com/riiablo/engine/server/NativeNecromancerCurseDataTest.java": "db0575e4e0c503b0ef252c9aba87a5a95318428951ba746511ab20cef4e799af",
+    "core/src/test/java/com/riiablo/presentation/StateOverlaySystemTest.java": "d006ef926e3d8624780e335c1cb4cf1ac813014e00e8a79dbda63c75253c9e42",
+    "tools/original-observer/class-skill-batch-2026-11-21/class-skill-inventory.json": "11b24a3fc8d01529146304b770a44fbf3c2b38f016a39fe0163bf4573bef7b2f",
+    "tools/original-observer/class-skill-batch-2026-11-21/nec-manifest.json": "f882db77f517dbd8ff3fec5481234a119c9616667d8335ddf85509b37d2020f3",
+    "docs/necromancer-life-tap-client-analysis-2026-12-01.md": "c744fa9eed97a771446ea16dacb4469160805193867ef94d3794c067987c8d3a"
+  }
+}

@@ -1637,6 +1637,7 @@ public class ServerEntityFactory extends EntityFactory {
     missilePosition.invalidateNativePrecision();
     missilePosition.position.set(position);
     if (NativeFrozenOrbMotion.handles(missile) || NativeBoneSpearMotion.handles(missile)
+        || com.riiablo.engine.server.missile.NativeTeethMotion.handles(missile)
         || NativePoisonJavelinMotion.usesCellOrigin(missile)
         || com.riiablo.engine.server.missile.NativePoisonNovaMotion.handles(missile)
         || com.riiablo.engine.server.missile.NativeBoneSpiritMotion.handles(missile)
@@ -1674,6 +1675,9 @@ public class ServerEntityFactory extends EntityFactory {
       NativeFrozenOrbMotion.initialVelocity(angle, missileComponent.frozenOrbVelocity, missileVelocity);
     } else if (NativeBoneSpearMotion.handles(missile)) {
       NativeBoneSpearMotion.initialVelocity(missile, damageLevel, slowPercent, angle, missileVelocity);
+      } else if (com.riiablo.engine.server.missile.NativeTeethMotion.handles(missile)) {
+        com.riiablo.engine.server.missile.NativeTeethMotion.initialVelocity(
+          missile, damageLevel, slowPercent, angle, missileVelocity);
     } else if (NativeFirestormMotion.maker(missile)) {
       NativeFirestormMotion.initialVelocity(
           missile, damageLevel, angle, missileVelocity);
@@ -1700,6 +1704,7 @@ public class ServerEntityFactory extends EntityFactory {
     }
     mAngle.create(id).set(angle);
     if ((NativeFrozenOrbMotion.handles(missile) || NativeBoneSpearMotion.handles(missile)
+        || com.riiablo.engine.server.missile.NativeTeethMotion.handles(missile)
         || NativePoisonJavelinMotion.handles(missile)
         || com.riiablo.engine.server.missile.NativePoisonNovaMotion.handles(missile)
         || com.riiablo.engine.server.missile.NativeBoneSpiritMotion.handles(missile))

@@ -1,7 +1,7 @@
 // One client-input Bone Spear cast, stopped states and passive sprite probes.
 // Fixed local CXSpear fixture, original scheduler, no invoked graphics/foreground calls.
-#define D2_CONTROLLER_LIBRARY
-#include "d2game_controller.cpp"
+#define D2_FALLEN_HELPERS_ONLY
+#include "d2game_fallen_death.cpp"
 #include <array>
 #pragma comment(lib, "user32.lib")
 
@@ -13,9 +13,9 @@ static BOOL CALLBACK spearWindow(HWND hwnd, LPARAM arg) {
   return TRUE;
 }
 
-struct SpearController : Controller {};
+struct SpearController : CastController {};
 
-static bool spearClass(U id) { return id == 192 || id == 216 || id == 248; }
+static bool boneProjectileClass(U id) { return id == 192 || id == 204 || id == 216 || id == 248; }
 
 // These offsets are recorded with the raw bytes, not presumed to be the GPU's
 // final draw argument. Common path direction is checked against getter code.
@@ -72,6 +72,8 @@ int wmain(int argc, wchar_t** argv) {
   U firstFrame=0,lastFrame=0,serverSamples=0,clientSamples=0;
   U renderProbeEvents=0,renderPrepared=0,spearDraws=0,spearDrawReturns=0,spearDrawSelections=0;
   std::map<U, std::set<U>> serverIds, clientIds;
+  std::map<U, U> spriteSubmissionsByClass;
+  U targetId=0,targetPresentFrames=0;
   std::string error;
   auto output = std::filesystem::absolute(argv[3]);
   try {
@@ -117,18 +119,42 @@ int wmain(int argc, wchar_t** argv) {
     int gx=d.get<int>(grid),gy=d.get<int>(grid+4),gw=d.get<int>(grid+8),gh=d.get<int>(grid+12);
     require(gw>0 && gh>0 && gw<=512 && gh<=512, "Collision bounds");
     int tx=0,ty=0;
+    int dx=0,dy=0;
     for(auto delta : std::vector<std::pair<int,int>>{{1,0},{0,1},{0,-1},{-1,0},{1,1},{1,-1},{-1,1},{-1,-1}}) {
       bool clear=true;
       for(int n=1;n<=12;n++) {
         int x=px+delta.first*n-gx,y=py+delta.second*n-gy;
         if(x<0 || x>=gw || y<0 || y>=gh || (d.get<std::uint16_t>(cells+2*(y*gw+x))&0x0127)) {clear=false;break;}
       }
-      if(clear) {tx=px+delta.first*12;ty=py+delta.second*12;break;}
+      if(clear) {dx=delta.first;dy=delta.second;tx=px+dx*12;ty=py+dy*12;break;}
     }
     require(tx && ty, "No clear 12-subtile Spear corridor");
+    int targetX=0,targetY=0;
+    for(int distance=4;distance<=7 && !targetX;distance++) {
+      int candidateX=px+dx*distance,candidateY=py+dy*distance;
+      bool clear=true;
+      for(int ox=-1;ox<=1 && clear;ox++) for(int oy=-1;oy<=1;oy++) {
+        int x=candidateX+ox-gx,y=candidateY+oy-gy;
+        if(x<0 || x>=gw || y<0 || y>=gh || (d.get<std::uint16_t>(cells+2*(y*gw+x))&0x3FAF)) {clear=false;break;}
+      }
+      if(clear) {targetX=candidateX;targetY=candidateY;}
+    }
+    require(targetX && targetY, "No clear Fallen placement in the Spear corridor");
+    U spawn=gameModule.base+0x3A090;
+    signature(d,spawn,{0x83,0xEC,0x28,0x56,0x8B,0x74,0x24,0x38,0x33,0xC0});
+    U target=d.call(original,returnTo,spawn,game,room,{U(targetX),U(targetY),19,1,0});
+    require(target && d.get(target+4)==19 && d.get(target+0x80)==game,"Prepared Fallen identity");
+    targetId=d.get(target+0xC);
+    require(targetId!=0,"Prepared Fallen unit ID");
+    auto placedTarget=position(d,target);
+    require(placedTarget.first==U(targetX) && placedTarget.second==U(targetY),"Prepared Fallen left the clear Spear corridor");
     std::ofstream identity(output/"identity.json");
     identity << "{\"player\":" << player << ",\"game\":" << game << ",\"client_player\":" << d.get(clientGlobal)
-             << ",\"skill\":84,\"level\":1,\"x\":" << px << ",\"y\":" << py << ",\"target_x\":" << tx << ",\"target_y\":" << ty << '}';
+             << ",\"skill\":84,\"level\":1,\"x\":" << px << ",\"y\":" << py
+             << ",\"target_x\":" << tx << ",\"target_y\":" << ty
+             << ",\"prepared_target_id\":" << targetId << ",\"prepared_target_class\":19"
+             << ",\"prepared_target_position\":[" << placedTarget.first << ',' << placedTarget.second << ']'
+             << ",\"target_stats_changed\":false,\"synthetic_damage_call\":false,\"native_ai_after_spawn\":true}";
     // Observe the existing renderer only. Never invoke a renderer, wake a window,
     // switch desktops, or force StartDraw to succeed. No hits is a valid finding.
     const U preparing=client.base+0xBAF28, prepareReturned=client.base+0xBAF2D, selected=cmp.base+0xBFE7,
@@ -158,7 +184,7 @@ int wmain(int argc, wchar_t** argv) {
         renderUnit=c.Esi; renderData=d.get(c.Esp); hasSelection=false;
         selectedDir=selectedDirs=selectedFrames=selectedOffset=0;
         require(renderUnit && d.get(renderUnit)<=5,"Preparing renderer unit identity");
-        if(d.get(renderUnit)==3 && spearClass(d.get(renderUnit+4))) {
+        if(d.get(renderUnit)==3 && boneProjectileClass(d.get(renderUnit+4))) {
           require(!d.get(renderData+4),"Bone Spear unexpectedly uses the uncompressed cell-file branch");
           d.observedAlternative=selected; d.arm(selected);
         }
@@ -183,11 +209,12 @@ int wmain(int argc, wchar_t** argv) {
       } else if(at==submit || at==otherSubmit) {
         require(d.get(c.Esp)==renderData,"Final draw cell differs from prepared cell");
         pendingSpear=0;
-        if(d.get(renderUnit)==3 && spearClass(d.get(renderUnit+4))) {
+        if(d.get(renderUnit)==3 && boneProjectileClass(d.get(renderUnit+4))) {
           std::array<U,18> cell{}; d.read(renderData,cell.data(),sizeof cell);
           require(cell[8]==3 && cell[9]==d.get(renderUnit+4),"Final draw class identity");
           U mp=d.get(renderUnit+0x2C); require(mp && d.get(mp+0x30)==renderUnit,"Draw path back-reference");
           pendingSpear=++spearDraws;
+          spriteSubmissionsByClass[d.get(renderUnit+4)]++;
           if(hasSelection)spearDrawSelections++;
           draws << "{\"kind\":\"sprite_submission\",\"index\":" << pendingSpear
                 << ",\"game_frame\":" << d.get(game+0xA8) << ",\"thread\":" << renderThread
@@ -260,7 +287,9 @@ int wmain(int argc, wchar_t** argv) {
     require(PostMessageW(window.hwnd,WM_RBUTTONDOWN,MK_RBUTTON,point),"Post private cast down");
     firstFrame=d.get(game+0xA8);
     std::ofstream samples(output/"missiles.jsonl");
+    std::ofstream targetStates(output/"target-states.jsonl");
     std::ofstream frames(output/"frames.csv");
+    require(samples.is_open() && targetStates.is_open(),"Open capture logs");
     frames << "step,game_frame,server_player_mode,client_player_mode,client_hash_missiles\n";
     for(U step=0;step<=100;step++) {
       U frame=d.get(game+0xA8); lastFrame=frame;
@@ -270,7 +299,7 @@ int wmain(int argc, wchar_t** argv) {
       std::set<U> seen;
       for(U bin=0;bin<128;bin++) for(U unit=d.get(game+0x1120+4*128*4+bin*4);unit;unit=d.get(unit+0xE4)) {
         require(seen.insert(unit).second && seen.size()<=4096,"Invalid server missile chain");
-        if(d.get(unit)==3 && spearClass(d.get(unit+4))) {
+        if(d.get(unit)==3 && boneProjectileClass(d.get(unit+4))) {
           sample(d,samples,"server",step,frame,unit); serverSamples++; serverIds[d.get(unit+4)].insert(d.get(unit+0xC));
         }
       }
@@ -287,7 +316,7 @@ int wmain(int argc, wchar_t** argv) {
             require(chain.insert(unit).second && chain.size()<=4096,"Invalid client missile hash chain");
             require(d.get(unit)==3 && (d.get(unit+0xC)&127)==bin,"Client missile hash identity");
             clientHashCount++;
-            if(seen.insert(unit).second && spearClass(d.get(unit+4))) {
+            if(seen.insert(unit).second && boneProjectileClass(d.get(unit+4))) {
               sample(d,samples,"client",step,frame,unit); clientSamples++; clientIds[d.get(unit+4)].insert(d.get(unit+0xC));
             }
           }
@@ -295,16 +324,30 @@ int wmain(int argc, wchar_t** argv) {
       }
       frames << step << ',' << frame << ',' << d.get(player+0x10) << ',' << d.get(cp+0x10) << ',' << clientHashCount << '\n';
       frames.flush();
+      bool targetFoundThisFrame=false;
       for(U cr=d.get(act+4);cr;cr=d.get(cr+0x7C)) {
         require(rooms.insert(cr).second && rooms.size()<=1024 && d.get(cr+0x78)==act,"Invalid client room chain");
         std::set<U> local;
         for(U unit=d.get(cr+0x2C);unit;unit=d.get(unit+0xE8)) {
           require(local.insert(unit).second && local.size()<=8192,"Invalid client room unit chain");
-          if(seen.insert(unit).second && d.get(unit)==3 && spearClass(d.get(unit+4))) {
+          if(seen.insert(unit).second && d.get(unit)==3 && boneProjectileClass(d.get(unit+4))) {
             sample(d,samples,"client",step,frame,unit); clientSamples++; clientIds[d.get(unit+4)].insert(d.get(unit+0xC));
+          }
+          if(d.get(unit)==1 && d.get(unit+4)==19 && d.get(unit+0xC)==targetId) {
+            auto targetPosition=position(d,unit);
+            targetStates << "{\"step\":" << step << ",\"game_frame\":" << frame
+                         << ",\"target_id\":" << targetId << ",\"present\":true"
+                         << ",\"mode\":" << d.get(unit+0x10) << ",\"x\":" << targetPosition.first
+                         << ",\"y\":" << targetPosition.second << "}\n";
+            targetPresentFrames++; targetFoundThisFrame=true;
           }
         }
       }
+      if(!targetFoundThisFrame) {
+        targetStates << "{\"step\":" << step << ",\"game_frame\":" << frame
+                     << ",\"target_id\":" << targetId << ",\"present\":false}\n";
+      }
+      targetStates.flush();
       samples.flush();
       if(step==100) break;
       d.arm(returnTo); d.set(original); d.resume(); CONTEXT returned=d.waitBreakpoint(returnTo,3000);
@@ -314,6 +357,7 @@ int wmain(int argc, wchar_t** argv) {
     }
     require(castStarted && serverIds[192].size()==1,"Require one server Bone Spear");
     require(clientIds[192].size()==1 && clientIds[248].size()>0,"Missing client spear or trail observations");
+    require(targetPresentFrames>0,"Prepared target was never observed in the client room");
     success=true;
   } catch(const std::exception& e) {error=e.what();std::cerr << error << '\n';}
   bool cleaned=d.cleanup();
@@ -325,10 +369,13 @@ int wmain(int argc, wchar_t** argv) {
       << ",\"render_probe_events\":" << renderProbeEvents << ",\"render_cells_prepared\":" << renderPrepared
       << ",\"spear_sprite_submissions\":" << spearDraws << ",\"spear_sprite_calls_returned\":" << spearDrawReturns
       << ",\"spear_dcc_selections_observed\":" << spearDrawSelections
+      << ",\"prepared_target_id\":" << targetId << ",\"target_present_samples\":" << targetPresentFrames
       << ",\"server_unique\":{";
     bool first=true; for(auto& p:serverIds) {if(!first)s<<',';first=false;s<<'"'<<p.first<<"\":"<<p.second.size();}
     s << "},\"client_unique\":{";
     first=true;for(auto& p:clientIds) {if(!first)s<<',';first=false;s<<'"'<<p.first<<"\":"<<p.second.size();}
+    s << "},\"sprite_submissions_by_class\":{";
+    first=true;for(auto& p:spriteSubmissionsByClass) {if(!first)s<<',';first=false;s<<'"'<<p.first<<"\":"<<p.second;}
     s << "},\"detached\":" << (d.detached?"true":"false") << ",\"cleanup_confirmed\":" << (cleaned?"true":"false")
       << ",\"cleanup_attention_required\":" << (cleaned?"false":"true") << ",\"error\":\"" << error
       << "\",\"scope\":\"original client-input cast; separate server/client states; observed D2CMP selections and D2Gfx sprite calls/returns; no pixel or damage parity claim\"}";

@@ -315,6 +315,7 @@ class NecromancerCurseIntegrationTest extends RiiabloTest {
       int owner = player(world, "necromancer", 0, 0);
       int target = monster(world, 10, 10, 0);
       int nearby = monster(world, 1, 0, 0);
+      int adjacentToTarget = monster(world, 10, 11, 0);
       CharData data = world.getMapper(Player.class).get(owner).data;
       data.diff = 1;
       com.riiablo.codec.excel.Skills.Entry attract =
@@ -327,6 +328,10 @@ class NecromancerCurseIntegrationTest extends RiiabloTest {
       world.getSystem(EventSystem.class).dispatch(SkillDoEvent.obtain(
           owner, attract.Id, target, new Vector2(10, 10), attract.srvdofunc, 0));
       assertTrue(states(world, target).hasState(StateId.ATTRACT));
+      UnitStates adjacentStates = world.getMapper(UnitStates.class).get(adjacentToTarget);
+      assertTrue(adjacentStates == null || adjacentStates.stateList == null
+              || !adjacentStates.stateList.hasState(StateId.ATTRACT),
+          "Attract's area presentation must not turn its single target state into an area curse");
       NativeAiTargetOverride redirected = world.getMapper(NativeAiTargetOverride.class)
           .get(nearby);
       assertNotNull(redirected, "Attract must redirect nearby switch-AI monsters");

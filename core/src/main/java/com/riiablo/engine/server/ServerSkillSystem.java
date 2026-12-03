@@ -2377,7 +2377,14 @@ public class ServerSkillSystem extends PassiveSystem {
     applySummonSkillStats(owner, entity, skill, skillLevel, true);
     if (mCofReference.has(entity) && skill.summode != null && !skill.summode.isEmpty()) {
       int mode = files().MonMode.index(skill.summode);
-      if (mode >= 0) mCofReference.get(entity).mode = (byte) mode;
+      if (mode >= 0) {
+        mCofReference.get(entity).mode = (byte) mode;
+        // Original Bone Wall renders the complete S1 birth, then holds NU.
+        // A mode assignment alone leaves S1 looping without a completion path.
+        if (mode == Engine.Monster.MODE_S1) {
+          mSequence.create(entity).sequence(Engine.Monster.MODE_S1, Engine.Monster.MODE_NU);
+        }
+      }
     }
     if (mAngle.has(entity)) {
       Vector2 direction = mAngle.get(entity).target.set(facing).sub(position);

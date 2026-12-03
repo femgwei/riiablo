@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "Iron Maiden client lifecycle analysis; headless production callback replay; original capture attempts stopped before skill execution",
+  "core": {
+    "status": "passed",
+    "tests": 46,
+    "suites": [
+      {
+        "name": "com.riiablo.presentation.NecromancerClientLifecycleTest",
+        "tests": "6",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T22:50:38",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "2.359"
+      },
+      {
+        "name": "com.riiablo.engine.server.NecromancerCurseIntegrationTest",
+        "tests": "19",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T22:50:48",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.193"
+      },
+      {
+        "name": "com.riiablo.engine.server.NativeNecromancerCurseDataTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T22:50:45",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.01"
+      },
+      {
+        "name": "com.riiablo.presentation.StateOverlaySystemTest",
+        "tests": "17",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T22:50:52",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.395"
+      }
+    ],
+    "task": ":core:test",
+    "log": "core-final.log",
+    "java_home": "C:/Program Files/Java/jdk-17",
+    "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "d2gs": "not_run_client_presentation_only"
+  },
+  "observer": {
+    "status": "passed",
+    "tests": 30,
+    "command": "python -m unittest test_necromancer_capture_route test_monster_target test_animation_compare test_broker_heartbeat",
+    "log": "route-final.log",
+    "cwd": "tools/original-observer"
+  },
+  "original": {
+    "status": "attempted_no_skill_draws",
+    "attempts": [
+      {
+        "run_id": "20261201-063540-36d31a62",
+        "target_strategy": "prepared_target",
+        "status": "failed_before_skill_execution",
+        "error": "target preparer exceeded30-second deadline",
+        "skill_input": false,
+        "skill_draws": 0
+      },
+      {
+        "run_id": "20261201-064047-80ee4cb4",
+        "target_strategy": "prepared_target",
+        "status": "failed_before_skill_execution",
+        "error": "DebugActiveProcess returned Win32 5 (Access denied)",
+        "skill_input": false,
+        "skill_draws": 0
+      },
+      {
+        "run_id": "20261201-070153-136652e2",
+        "target_strategy": "existing_monster",
+        "status": "failed_before_skill_execution",
+        "error": "No living screen-visible Blood Moor monster; no approach/input sent",
+        "skill_input": false,
+        "skill_draws": 0,
+        "native_collector_status": "incomplete",
+        "native_events": 0,
+        "native_detached": false,
+        "native_cleanup_confirmed": true,
+        "client_sampler_modes": [
+          1
+        ],
+        "expected_skill_mode": 10,
+        "skill_mode_observed": false,
+        "owned_game_closed": true
+      }
+    ],
+    "collector_started": true,
+    "skill_input_sent": false,
+    "skill_draws": 0,
+    "foreground_input": false,
+    "global_input": false,
+    "broker_cleanup": {
+      "status": "ready",
+      "active": null,
+      "child_pid": null,
+      "cleanup_blocked": false
+    },
+    "capture_attempt_count": 3,
+    "third_attempt_observation": "Read-only sampler observed NE/NU only; expected SC and no skill-mode observation. Target selector found no visible living monster before sending any input."
+  },
+  "first_headless_failure": {
+    "status": "failed_as_expected",
+    "reason": "test expected cursecast at caster origin; production advances the native InitSteps before publication",
+    "log": "first-run/core.log",
+    "xml": "first-run/TEST-com.riiablo.presentation.NecromancerClientLifecycleTest.xml"
+  },
+  "production_change": "none; added client lifecycle coverage for the existing CltSt18/CltDo30 path",
+  "batch_runtime_status": "not_run_in_class_batch",
+  "individual_runtime_status": "capture_attempted_but_target_preparation_failed_before_skill_execution",
+  "source_sha256": {
+    "core/src/test/java/com/riiablo/presentation/NecromancerClientLifecycleTest.java": "74182f5a4b022613e2cd324a25256d9089796686a007fce63847a55314f477af",
+    "core/src/test/java/com/riiablo/engine/server/NecromancerCurseIntegrationTest.java": "d7b8fa7ee03affd31f68255c0a101714e769b019e0a8897c163c9bff555a57d5",
+    "core/src/test/java/com/riiablo/engine/server/NativeNecromancerCurseDataTest.java": "db0575e4e0c503b0ef252c9aba87a5a95318428951ba746511ab20cef4e799af",
+    "core/src/test/java/com/riiablo/presentation/StateOverlaySystemTest.java": "d006ef926e3d8624780e335c1cb4cf1ac813014e00e8a79dbda63c75253c9e42",
+    "tools/original-observer/bone_armor_background.py": "61b045b6234d0e2985392513e923eb89c8d0e1e1a9372a9f2bc61cc6b20a353a",
+    "tools/original-observer/orchestrator.py": "1ffeb89f6124851f352fc06a9aca93f260f0e9b320cb28225579b7672c3920f1",
+    "tools/original-observer/collector_specs.py": "618a23d0371bc648e1c084ca6c02e76924dbad632220683c17b8e1f91a59edac",
+    "tools/original-observer/animation_compare.py": "86ed8ab3ccc6f2adffbf4d0d08d9686392a8278bb4e1c718d4a899e512b73abb",
+    "tools/original-observer/process-session.py": "daa8a27b811328251335e554b4dd75a487478468f46fe33c98bc73489fe8ca4a",
+    "tools/original-observer/test_necromancer_capture_route.py": "b496a0a4af7fa8309d0d2c43a433b4b82c8921fc1fa2dc07f8c917d78b1bf3e3",
+    "tools/original-observer/test_monster_target.py": "043010096aabdf27c54357bfc96eb0e369e05c7bbe05d96dcc5628456b5c4642",
+    "tools/original-observer/test_animation_compare.py": "5dd27db4b797d56471cf523b1a0ab5f8fef9a5e68e965d79a5f11e68890c51fb",
+    "tools/original-observer/jobs/necromancer-iron-maiden-d2gfx.json": "8104a23c417ab262c01f5eaeb083cf7e929583b412de60fed5f41b15f6cd170a",
+    "tools/original-observer/jobs/necromancer-iron-maiden-private-desktop.json": "03fe352a0ac527814795a4bc02397b3c2619e391d15c2e34d64bd00c27ade9c0",
+    "tools/original-observer/class-skill-batch-2026-11-21/class-skill-inventory.json": "11b24a3fc8d01529146304b770a44fbf3c2b38f016a39fe0163bf4573bef7b2f",
+    "tools/original-observer/class-skill-batch-2026-11-21/nec-manifest.json": "a6e7af7376973140dc8bea730d85a2700bdaad6678773735af906ff3f33a2038",
+    "docs/necromancer-iron-maiden-client-analysis-2026-12-01.md": "cb0f71d40b1fc702bb06469c3684cad2d8a6d8db7b1e00a9cfba379bd737d801"
+  }
+}

@@ -449,7 +449,7 @@ class StateOverlaySystemTest extends RiiabloTest {
       for (int id : curses) {
         states.stateList.addState(id, 100, 1, entity);
         world.process();
-        if (id == StateId.DIMVISION) world.process();
+        if (id == StateId.DIMVISION || id == StateId.AMPLIFYDAMAGE) world.process();
         String nativeOverlay = Riiablo.files.States.get(id).overlays[0];
         assertFalse(nativeOverlay.isEmpty(), "native curse must declare an overlay: " + id);
         assertEquals(nativeOverlay, overlays.overlayFor(id));
@@ -464,13 +464,86 @@ class StateOverlaySystemTest extends RiiabloTest {
     } finally { world.dispose(); }
   }
 
+  @Test void amplifyPersistentMarkerWaitsForNativeCastStage() {
+    assertTrue(Riiablo.files.Overlay.get(69) != null);
+    assertEquals("curseamplifydamage", Riiablo.files.Overlay.get(128).overlay);
+    com.badlogic.gdx.utils.JsonValue original = new com.badlogic.gdx.utils.JsonReader().parse(
+        getClass().getResourceAsStream("/original/necromancer-amplify-draw-1.10f.json"));
+    assertTrue(original.get("overlays").get("69").getInt("last_tick")
+        < original.get("overlays").get("128").getInt("first_tick"));
+    RecordingOverlayManager overlays = new RecordingOverlayManager();
+    World world = new World(new WorldConfigurationBuilder()
+        .with(new EventSystem(), new CofManager(), overlays, new StateOverlaySystem())
+        .build().register("clientContext", ClientGameplayContext.fromGlobals()));
+    try {
+      int entity = world.create();
+      UnitStates states = world.getMapper(UnitStates.class).create(entity).init(entity);
+      states.stateList.addState(StateId.AMPLIFYDAMAGE, 100, 1, entity);
+      world.process();
+      assertNull(overlays.overlayFor(StateId.AMPLIFYDAMAGE));
+      world.process();
+      assertEquals("curseamplifydamage", overlays.overlayFor(StateId.AMPLIFYDAMAGE));
+      states.stateList.removeState(StateId.AMPLIFYDAMAGE);
+      world.process();
+      assertNull(overlays.overlayFor(StateId.AMPLIFYDAMAGE));
+    } finally {
+      world.dispose();
+    }
+  }
+
+  @Test void weakenWaitsWhileCastEffectRemainsActiveAndClearsItsOwnMarker() {
+    com.badlogic.gdx.utils.JsonValue original = new com.badlogic.gdx.utils.JsonReader().parse(
+        getClass().getResourceAsStream("/original/necromancer-weaken-draw-1.10f.json"));
+    assertEquals(72, original.getInt("skill_id"));
+    assertEquals(812, original.get("missiles").get("curseweaken").getInt("draw_count"));
+    assertEquals(0, original.get("missiles").get("curseamplifydamage").getInt("draw_count"));
+    assertEquals(original.get("spawn_identity").getInt("target_id"),
+        original.get("skill_input").get("target_monster").getInt("unit_id"));
+    assertTrue(original.get("overlays").get("69").getInt("last_tick")
+        < original.get("overlays").get("130").getInt("first_tick"));
+    assertEquals("curseweaken", Riiablo.files.Overlay.get(130).overlay);
+    RecordingOverlayManager overlays = new RecordingOverlayManager();
+    World world = new World(new WorldConfigurationBuilder()
+        .with(new EventSystem(), new CofManager(), overlays, new StateOverlaySystem())
+        .build().register("clientContext", ClientGameplayContext.fromGlobals()));
+    try {
+      int entity = world.create();
+      UnitStates states = world.getMapper(UnitStates.class).create(entity).init(entity);
+      states.stateList.addState(StateId.WEAKEN, 100, 1, entity);
+      world.process();
+      assertNull(overlays.overlayFor(StateId.WEAKEN));
+      assertEquals(Riiablo.files.States.get(StateId.WEAKEN).castOverlay, overlays.spawnOverlay);
+      overlays.oneShotActive = true;
+      for (int i = 0; i < 4; i++) {
+        world.process();
+        assertNull(overlays.overlayFor(StateId.WEAKEN), "cast stage must finish first");
+      }
+      overlays.oneShotActive = false;
+      world.process();
+      assertEquals("curseweaken", overlays.overlayFor(StateId.WEAKEN));
+      overlays.setPersistent(entity, StateId.LOWERRESIST, "curselowerresist");
+      states.stateList.addState(StateId.LOWERRESIST, 100, 1, entity);
+      states.stateList.removeState(StateId.WEAKEN);
+      world.process();
+      assertNull(overlays.overlayFor(StateId.WEAKEN));
+      assertEquals("curselowerresist", overlays.overlayFor(StateId.LOWERRESIST));
+    } finally {
+      world.dispose();
+    }
+  }
+
   @com.artemis.annotations.All(com.riiablo.presentation.component.Overlay.class)
   private static final class RecordingOverlayManager extends OverlayManager {
+    boolean oneShotActive;
     int spawnOverlayCount;
     String spawnOverlay;
     boolean bladeShieldActive;
     String overlayId;
     final IntMap<Array<String>> overlays = new IntMap<>();
+
+    @Override public boolean isOneShotActive(int entity, String overlayId) {
+      return oneShotActive;
+    }
 
     @Override
     public void setPersistent(int entityId, int stateId, String overlayId) {
@@ -500,4 +573,3 @@ class StateOverlaySystemTest extends RiiabloTest {
     }
   }
 }
-

@@ -50,7 +50,8 @@ class NecromancerExplosionPresentationTest extends RiiabloTest {
       world.getMapper(Position.class).create(corpse).position.set(11, 13);
 
       assertBurst(world, factory, caster, corpse, SkillId.CORPSE_EXPLOSION,
-          "corpseexplosion", "corpseexplosion", "bigblood2", "bigblood2", "bigblood2", "explodingarrowexp");
+          "corpseexplosion", "corpseexplosion", "bigblood2", "bigblood2", "bigblood2",
+          "explodingarrowexp", "redlightmissile");
       for (int i = 0; i < 5; i++) {
         Position at = world.getMapper(Position.class).get(factory.ids.get(i));
         int radius = i < 2 ? 2 : 1;
@@ -75,6 +76,22 @@ class NecromancerExplosionPresentationTest extends RiiabloTest {
       world.process();
       world.process(); // Artemis applies deletion at the next process boundary.
       assertFalse(world.getEntityManager().isActive(flame));
+      int lightId = factory.ids.get(6);
+      Missile light = world.getMapper(Missile.class).get(lightId);
+      assertTrue(light.presentationOnly);
+      assertFalse(light.authoritative);
+      assertEquals(-1, light.ownerId);
+      assertEquals("redlightmissile", light.missile.Missile);
+      assertEquals("null", light.missile.CelFile);
+      assertEquals(5, light.missile.Light);
+      assertEquals(255, light.missile.Red);
+      assertEquals(178, light.missile.Green);
+      assertEquals(64, light.missile.Blue);
+      assertEquals(20, light.nativeLifetimeFrames,
+          "level-1 fixture includes redlightmissile LevRange");
+      assertTrue(Riiablo.mpqs.contains("data/global/missiles/null.dcc"));
+      assertEquals(11f, world.getMapper(Position.class).get(lightId).position.x);
+      assertEquals(13f, world.getMapper(Position.class).get(lightId).position.y);
       assertBurst(world, factory, caster, corpse, SkillId.POISON_EXPLOSION,
           "poisoncorpseexplosion");
       factory.names.clear();

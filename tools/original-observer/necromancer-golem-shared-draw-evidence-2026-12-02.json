@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "run_id": "20261202-003427-065f8d8c",
+  "scope": "One private-desktop minimized original 1.10f D2Gfx attach with private-HWND hotkey readback; no GPU pixel parity",
+  "fixture": {
+    "character": "CXNecro",
+    "skills": [75, 85, 94],
+    "level": 20,
+    "hotkeys": {"75": "F1", "85": "F2", "94": "F3"},
+    "selected_readback": [[75, 20], [85, 20], [94, 20]]
+  },
+  "steps": [
+    {"skill_id": 75, "elapsed_ms": 1266, "selected_readback": [75, 20], "target_mode": 10},
+    {"skill_id": 85, "elapsed_ms": 3016, "selected_readback": [85, 20], "target_mode": 10},
+    {"skill_id": 94, "elapsed_ms": 4812, "selected_readback": [94, 20], "target_mode": 10}
+  ],
+  "native_collector": {
+    "status": "passed",
+    "events": 12515,
+    "texture_calls": 12003,
+    "texture_call_limit": 12000,
+    "detached": true,
+    "cleanup_confirmed": true,
+    "trace": "tools/original-observer/broker/20261121-165133-4490d598/runs/20261202-001443-b618a3b4/orchestrator/process-session/001-clay-blood-fire-golem-single-d2gfx-attach/d2gfx-call-trace.jsonl"
+  },
+  "body_draws": {
+    "clay_golem_G1_class289": {
+      "counts_by_mode": {"S1": 49, "WL": 38, "NU": 40, "DT": 48, "DD": 106},
+      "sampled_frames": {"S1": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "WL": [0, 1, 2, 3, 4, 5, 6], "NU": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "DT": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], "DD": [0]},
+      "elapsed_ms": [1344, 8344]
+    },
+    "blood_golem_G2_class290": {
+      "counts_by_mode": {"S1": 11, "WL": 32, "NU": 44, "DT": 30, "DD": 71},
+      "sampled_frames": {"S1": [13, 14, 15], "WL": [0, 1, 2, 3, 4, 5, 6, 7], "NU": [0, 1, 2, 3], "DT": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], "DD": [0]},
+      "elapsed_ms": [3109, 8328]
+    },
+    "fire_golem_G3_class292": {
+      "counts_by_mode": {"S1": 1, "WL": 52, "NU": 118},
+      "sampled_frames": {"S1": [15], "WL": [0,1,2,3,4,5,6,7], "NU": [0,1,2,3,4,5,6,7]},
+      "elapsed_ms": [4906, 8344]
+    }
+  },
+  "holy_fire_overlays": {
+    "overlay_ids": [15, 16],
+    "draws_each": 86,
+    "sampled_frames": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+    "elapsed_ms": [4906, 8344]
+  },
+  "caster_draws": {
+    "necromancer": {"modes": [1, 10], "expected_cast_mode": 10, "skill_mode_observed": true}
+  },
+  "limitations": [
+    "Golem unit_index is a monster category, not a unique GUID; the trace cannot independently prove every draw belongs to one instance.",
+    "No controlled attack, hit/leech attribution or replacement target was prepared; DT/DD samples are not a complete cleanup proof.",
+    "The D2Gfx texture-return hook was bounded at 12000 re-arms; summary reports 12003 calls including final in-flight returns.",
+    "GPU blend, shadow and pixel equality remain unverified."
+  ]
+}

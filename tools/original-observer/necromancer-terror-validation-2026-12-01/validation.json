@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "Terror headless client lifecycle",
+  "core": {
+    "status": "passed",
+    "tests": 47,
+    "suites": [
+      {
+        "name": "com.riiablo.engine.server.NativeNecromancerCurseDataTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T01:07:35",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.037"
+      },
+      {
+        "name": "com.riiablo.engine.server.NecromancerCurseIntegrationTest",
+        "tests": "19",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T01:07:38",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.228"
+      },
+      {
+        "name": "com.riiablo.presentation.NecromancerClientLifecycleTest",
+        "tests": "7",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T01:07:41",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "1.962"
+      },
+      {
+        "name": "com.riiablo.presentation.StateOverlaySystemTest",
+        "tests": "17",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T01:07:46",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.377"
+      }
+    ],
+    "log": "tools/original-observer/necromancer-terror-validation-2026-12-01.log",
+    "task": ":core:test"
+  },
+  "original": {
+    "status": "not_run_for_terror_original_capture",
+    "skill_draws": 0
+  },
+  "batch_runtime_status": "not_run_in_class_batch",
+  "source_sha256": {
+    "core/src/test/java/com/riiablo/presentation/NecromancerClientLifecycleTest.java": "4fa4392c48cdf7a4fc435692c22646cd9c5e646e5fa469e4d99cdaf53ce54341",
+    "core/src/test/java/com/riiablo/engine/server/NecromancerCurseIntegrationTest.java": "d7b8fa7ee03affd31f68255c0a101714e769b019e0a8897c163c9bff555a57d5",
+    "core/src/test/java/com/riiablo/engine/server/NativeNecromancerCurseDataTest.java": "db0575e4e0c503b0ef252c9aba87a5a95318428951ba746511ab20cef4e799af",
+    "core/src/test/java/com/riiablo/presentation/StateOverlaySystemTest.java": "d006ef926e3d8624780e335c1cb4cf1ac813014e00e8a79dbda63c75253c9e42",
+    "tools/original-observer/class-skill-batch-2026-11-21/class-skill-inventory.json": "11b24a3fc8d01529146304b770a44fbf3c2b38f016a39fe0163bf4573bef7b2f",
+    "tools/original-observer/class-skill-batch-2026-11-21/nec-manifest.json": "4f962b6b5f4e246020b34320812b10a4d1058ff0243d509822d6397bb711d1d1",
+    "docs/necromancer-terror-client-analysis-2026-12-01.md": "6a548191ef0c523fb1931d697cd8f6b4cbe249faaddd6a568fe8e2c35b563741"
+  }
+}

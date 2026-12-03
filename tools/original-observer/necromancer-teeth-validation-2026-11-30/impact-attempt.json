@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "run_id": "20261130-093903-ebcc8dba",
+  "runtime_status": "attempted_no_visible_monster_no_skill_input",
+  "outer_status": "failed",
+  "input_error": "No living screen-visible Blood Moor monster; no approach/input sent",
+  "native_collector": {
+    "status": "passed",
+    "events": 5358,
+    "candidate_count": 82,
+    "detached": true,
+    "cleanup_confirmed": true,
+    "scope": "one-shot D2Gfx entries; temporary software breakpoint code/context writes; no synthetic game calls; not final backend output"
+  },
+  "cleanup": {
+    "cleanup_attention_required": false,
+    "owned_game_closed": true,
+    "switched_desktop": false,
+    "global_input": false,
+    "desktop": "riiablo_teeth_261db1f65f76"
+  },
+  "skill_draws": 0,
+  "impact_draws": 0,
+  "limits": "No skill input delivered; cannot compare Teeth flight or impact. No chase/retry. Wrapper exited after original exit; collector passed independently.",
+  "tool_tests": {
+    "status": "passed",
+    "tests": 20,
+    "command": "python -m unittest test_monster_target test_animation_compare",
+    "log": "tools\\original-observer\\necromancer-teeth-validation-2026-11-30\\monster-target-tests.log"
+  }
+}

@@ -101,3 +101,69 @@ JDK 17，Gradle 既有缓存；core 与 server:d2gs 分开执行。
 结束检查：broker ready、active/child_pid 为空、cleanup_blocked=false，无残留原版进程。
 保留现有无关修改、接收器 heartbeat、`.gradle-user/` 与 `.tools/flutter/`；后者是另一个
 Flutter checkout，未当成本轮技能工作处理。未提交或推送。
+
+## 活动窗口 follow-up（2026-12-02）
+
+本次补充复用私有接收器进行一次有界隐藏采样，run `20261202-071331-d06b7e49`，job
+`necromancer-revive-d2gfx`。准备夹具成功生成并保留 class 0 Fallen 尸体：客户端 unit id 20，
+位置 (4528,5641)；技能输入通过该 Diablo II HWND 的 `PostMessageW` 定向投递到尸体投影点。
+采样窗口要求 minimized。初始快照与采样设置时记录的 foreground HWND 数值相同，均是目标
+游戏 HWND；任务没有调用前台激活 API、没有全局输入或系统光标移动。该 HWND 值如实保留，
+不能把它写成“原版从未是 foreground”。
+
+原始 D2Gfx trace：
+`tools/original-observer/broker/20261121-165133-4490d598/runs/20261202-071331-d06b7e49/orchestrator/process-session/001-revive-d2gfx-minimized/d2gfx-call-trace.jsonl`。
+可复查汇总：`tools/original-observer/necromancer-revive-activity-draw-2026-12-02.json`；
+归一化器及映射测试分别是
+`tools/original-observer/normalize_d2gfx_necromancer_revive_activity_trace.py` 和
+`tools/original-observer/test_normalize_necromancer_revive_activity_trace.py`。
+
+这次 trace 新增了与尸体对应的候选 body slot：prepared client unit id 20 与 D2Gfx
+`unit_index=19` 相差 1，token 为 `FA`，主体四组件 `SH/TR/S1/RH` 各 581 次；采到
+`WL` 296 次和 `NU` 2028 次，方向 8/56（另一个早期样本为 40），约 82 个屏幕位置。
+同一 trace 的玩家 `NE/SC` 为 D2Gfx mode 10，独立只读动画采样也观察到 mode 10。
+这表明单次复活后能看到原怪物主体进入活动绘制；但 unit_index 不是原生指针，且该字段
+含义可能随 unit type 不同，故该身体归属仍是候选关联，不能提升为指针级 identity 证明。
+
+复活光效 class 269 在尸体附近采到 12 次提交，帧为 2,4,...,24，direction 20，
+屏幕位置 (416,264)，约 1235..3375ms。它补齐此前 16 次爆发样本后半段的可见帧；
+两次稀疏命中都不是完整每帧 dump，也不代表最终 GPU 画面。
+
+原生采集器 `passed`、8525 events、`detached=true`、`cleanup_confirmed=true`；trace
+每个 D2Gfx export 的状态为 minimized。准备器也通过并 detached/cleanup confirmed。
+外层结果仍是 **failed**：捕获完成后的快照返回 WinError 299 部分读取竞争，随后报告
+`Original exited`，目标进程结束。因此整体 job 不标成通过；没有残留接收器子任务，broker
+回到 ready、`cleanup_blocked=false`。
+
+JDK 17 的 core 定向验证 24 项通过：`ReviveLocalMovementTest` 1、`StateOverlaySystemTest`
+17、`NecromancerGolemReviveIntegrationTest` 6；无失败/错误/跳过。Python 归一化器和石魔
+批次契约测试共 7 项通过。日志：
+`tools/original-observer/necromancer-revive-activity-validation-2026-12-02.log`。
+
+这次没有发现新的生产缺陷，所以没有改动技能实现。新证据仅把“原版主体的 WL/NU 绘制
+活动”和光效后半程推进到 observed partial。攻击模式、方向转向规则、准确路径/速度、灰色
+最终 GPU 调色、受击、过期/死亡和最终清理仍待采；outer job 失败边界仍保留，
+`runtime_status` 继续是 `not_run_in_class_batch`。
+
+## 复生 AI headless follow-up（2026-12-02）
+
+为确认本地修复没有只恢复移动而遗漏战斗，追加了端到端的真实复生攻击决策用例，并重跑
+JDK 17 core 定向回归，共 31 项通过：
+
+- `BaalCrabSummonTargetLifecycleIntegrationTest` 10 项：复生尸体作为最新 owned child
+  插入目标槽，保留 owner 与 target order；新增测试从真实 fallen1 尸体开始，运行
+  ServerSkillSystem Revive 处理和 ServerEntityFactory 恢复，再由该复生 NecroPet 获取
+  邻近 hostile zombie，进入 `ATTACK` 并创建 A1 sequence 与 `SkillCodes.attack` casting；
+- `NpcAndPetCheckpointIntegrationTest` 11 项：NecroPet 普通分支在有效敌人上进入
+  `ATTACK`，并发出 `SkillCodes.attack`；带 Skill1 的分支仍独立进入 `CAST`；
+- `SummonOwnerWarpTest` 3 项：主人位移后清理缓存目标和移动状态；
+- `NecromancerGolemReviveIntegrationTest` 6 项：复生入口、属性、presentation burst 和
+  原有 owner/奖励标记回归。
+
+`BaalCrabSummonTargetLifecycleIntegrationTest` 现在 11 项；其余三个测试类分别 11、3、6 项。
+日志和汇总在 `tools/original-observer/necromancer-revive-ai-validation-2026-12-02.log`，
+并已加入 `tools/original-observer/necromancer-revive-activity-validation-2026-12-02.json`。
+受控用例把 mock zone 中未定义的房间邻接置空，只保留同地图与相邻坐标关系；不会声称地图
+寻路几何经过验证。这组测试证明 Riiablo 的复生 AI 攻击分支已经进入真实复生生产链路，但
+属于无窗口受控夹具；原版采样没有明确暴露复生目标的攻击绘制，不能用这组测试代替原版
+攻击动画证据。

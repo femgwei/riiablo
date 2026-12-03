@@ -62,12 +62,15 @@ public class DirectionResolver extends IteratingSystem {
     com.riiablo.engine.server.component.SummonedPet pet = mSummonedPet.get(entityId);
     com.riiablo.engine.server.component.CofReference reference = mCofReference.get(entityId);
     if (pet != null
-        && pet.skillId == com.riiablo.engine.server.skill.SkillId.BONE_PRISON
         && reference != null && "BW".equals(reference.effectiveToken())
-        && (reference.mode == com.riiablo.engine.Engine.Monster.MODE_NU
-            || reference.mode == com.riiablo.engine.Engine.Monster.MODE_DT)) {
+        && ((pet.skillId == com.riiablo.engine.server.skill.SkillId.BONE_PRISON
+            && (reference.mode == com.riiablo.engine.Engine.Monster.MODE_NU
+                || reference.mode == com.riiablo.engine.Engine.Monster.MODE_DT))
+            || (pet.skillId == com.riiablo.engine.server.skill.SkillId.BONE_WALL
+                && (reference.mode == com.riiablo.engine.Engine.Monster.MODE_S1
+                    || reference.mode == com.riiablo.engine.Engine.Monster.MODE_NU)))) {
       // 1.10f's captured BW TR submissions select DCC direction zero in
-      // NU/DT, even though SrvDo062 faces each server path toward the centre.
+      // prison NU/DT and wall S1/NU, independently of server path facing.
       // Keep gameplay facing without rotating these stationary client bones.
       animation.setDirection(0);
       pendingDirection.remove(entityId, -1);

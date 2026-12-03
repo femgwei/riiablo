@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.riiablo.presentation.BonePrisonOriginalStateTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-30T01:52:52" hostname="DESKTOP-7GGAVHU" time="0.07">
+  <properties/>
+  <testcase name="reportActualMonsterArtMappingsAndDecodeObservedModes()" classname="com.riiablo.presentation.BonePrisonOriginalStateTest" time="0.066"/>
+  <testcase name="nativeRingGeometryAndDeathSequenceAreRetained()" classname="com.riiablo.presentation.BonePrisonOriginalStateTest" time="0.003"/>
+  <system-out><![CDATA[[MPQ] Loading patch_d2.mpq...
+[MPQ] Loading d2exp.mpq...
+[MPQ] Loading d2xmusic.mpq...
+[MPQ] Loading d2xtalk.mpq...
+[MPQ] Loading d2xvideo.mpq...
+[MPQ] Loading d2data.mpq...
+[MPQ] Loading d2char.mpq...
+[MPQ] Loading d2sfx.mpq...
+[MPQ] Loading d2music.mpq...
+[MPQ] Loading d2speech.mpq...
+[MPQ] Loading d2video.mpq...
+PRISON_ART class=344 id=bonewall token=BW appearance=bonewall spawn= components=[, lit, , , , , , , lit, , , , , , , ]
+PRISON_COF class=344 mode=NU dirs=4 frames=1
+PRISON_DCC data/global/monsters/BW/TR/BWTRlitNUhth.dcc dirs=4 frames=1
+PRISON_COF class=344 mode=DT dirs=4 frames=15
+PRISON_DCC data/global/monsters/BW/TR/BWTRlitDThth.dcc dirs=4 frames=15
+PRISON_COF class=344 mode=DD dirs=4 frames=1
+PRISON_DCC data/global/monsters/BW/TR/BWTRlitDDhth.dcc dirs=4 frames=1
+PRISON_ART class=345 id=councilmember1 token=HP appearance=councilmember1 spawn= components=[, lit, , , , , , , , , , , , , , ]
+PRISON_COF class=345 mode=NU dirs=8 frames=7
+PRISON_COF class=345 mode=DT dirs=8 frames=19
+PRISON_COF class=345 mode=DD dirs=8 frames=1
+PRISON_ART class=346 id=councilmember2 token=HP appearance=councilmember2 spawn= components=[, lit, , , , , , , , , , , , , , ]
+PRISON_COF class=346 mode=NU dirs=8 frames=7
+PRISON_COF class=346 mode=DT dirs=8 frames=19
+PRISON_COF class=346 mode=DD dirs=8 frames=1
+PRISON_ART class=347 id=councilmember3 token=HP appearance=councilmember3 spawn= components=[, lit, , , , , , , , , , , , , , ]
+PRISON_COF class=347 mode=NU dirs=8 frames=7
+PRISON_COF class=347 mode=DT dirs=8 frames=19
+PRISON_COF class=347 mode=DD dirs=8 frames=1
+]]></system-out>
+  <system-err><![CDATA[[Excel] class com.riiablo.codec.excel.AutoMap$Entry does not have a interface com.riiablo.codec.excel.Excel$Entry$Key set! Using LevelName
+[Excel] class com.riiablo.codec.excel.LvlSub$Entry does not have a interface com.riiablo.codec.excel.Excel$Entry$Key set! Using Name
+]]></system-err>
+</testsuite>

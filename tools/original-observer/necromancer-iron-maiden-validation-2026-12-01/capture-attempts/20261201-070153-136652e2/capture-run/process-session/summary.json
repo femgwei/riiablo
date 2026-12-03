@@ -1,0 +1,1037 @@
+{
+  "status": "native_cleanup_attention_required",
+  "pid": 16820,
+  "actions": [
+    {
+      "command_file": "001-iron-maiden-d2gfx-minimized.json",
+      "status": "failed",
+      "started": 1796079748.1545079,
+      "visible_client_size": [
+        640,
+        480
+      ],
+      "requested_render_state": "minimized",
+      "foreground_at_render_setup": null,
+      "target_hwnd": 174392998,
+      "artifacts": {
+        "d2gfx_export_trace.exe": "70e4a32df0812d0e9581b564240291c3a4850a94b39a50a4583fd36db6bf3efc",
+        "d2gfx_export_trace.cpp": "610464d8cc272bf54992d8303bf9f03ff2ca9e04a284a180997926080eb6c5f4",
+        "d2game_fallen_death.cpp": "25a7d1efad990317375f7874602220aaf8db333ccd23d17a1e1b3ef812a2cdc8",
+        "d2game_controller.cpp": "0689375600842b34b6de6eab97221b8be7e5c02b753f012ff04404f6b8beae4e",
+        "process-session.py": "daa8a27b811328251335e554b4dd75a487478468f46fe33c98bc73489fe8ca4a",
+        "collector_specs.py": "618a23d0371bc648e1c084ca6c02e76924dbad632220683c17b8e1f91a59edac"
+      },
+      "client_observer_pid": 23528,
+      "client_observer_output": "F:\\3rd_src\\riiablo\\tools\\original-observer\\broker\\20261121-165133-4490d598\\runs\\20261201-070153-136652e2\\orchestrator\\worker\\capture-run\\process-session\\001-iron-maiden-d2gfx-minimized-client-animation",
+      "native_pid": 27664,
+      "input_error": "No living screen-visible Blood Moor monster; no approach/input sent",
+      "exit_code": 1,
+      "client_observer_exit_code": 0,
+      "client_animation_result": {
+        "schema": 1,
+        "pid": 16820,
+        "read_only": true,
+        "debugger_attached": false,
+        "target_terminated": false,
+        "scope": "runtime identity and candidate player samples; no scene parity claim",
+        "foreground_before": null,
+        "screen_before": [
+          1920,
+          1080
+        ],
+        "executable": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2v110各版本免CD全功能启动.exe",
+        "executable_sha256": "602d3c638d782df6ad3edf8efbe07bbddd771f625e9491056084b83484848958",
+        "command_line": {
+          "status": "read",
+          "value": "\"G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2v110各版本免CD全功能启动.exe\" -w -res800"
+        },
+        "modules": {
+          "d2v110各版本免cd全功能启动.exe": {
+            "base": 4194304,
+            "size": 45056,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2v110各版本免CD全功能启动.exe"
+          },
+          "ntdll.dll": {
+            "base": 1995702272,
+            "size": 1720320,
+            "path": "C:\\WINDOWS\\SysWOW64\\ntdll.dll"
+          },
+          "wow64.dll": {
+            "base": 140705631502336,
+            "size": 364544,
+            "path": "C:\\WINDOWS\\System32\\wow64.dll"
+          },
+          "wow64win.dll": {
+            "base": 140705635434496,
+            "size": 536576,
+            "path": "C:\\WINDOWS\\System32\\wow64win.dll"
+          },
+          "wow64cpu.dll": {
+            "base": 1995636736,
+            "size": 40960,
+            "path": "C:\\WINDOWS\\System32\\wow64cpu.dll"
+          },
+          "kernel32.dll": {
+            "base": 1986396160,
+            "size": 983040,
+            "path": "C:\\WINDOWS\\SysWOW64\\KERNEL32.DLL"
+          },
+          "kernelbase.dll": {
+            "base": 1991966720,
+            "size": 2334720,
+            "path": "C:\\WINDOWS\\SysWOW64\\KERNELBASE.dll"
+          },
+          "apphelp.dll": {
+            "base": 1879638016,
+            "size": 651264,
+            "path": "C:\\WINDOWS\\SysWOW64\\apphelp.dll"
+          },
+          "aclayers.dll": {
+            "base": 2006122496,
+            "size": 2641920,
+            "path": "C:\\WINDOWS\\SysWOW64\\AcLayers.DLL"
+          },
+          "msvcrt.dll": {
+            "base": 1981415424,
+            "size": 782336,
+            "path": "C:\\WINDOWS\\SysWOW64\\msvcrt.dll"
+          },
+          "user32.dll": {
+            "base": 1961558016,
+            "size": 1687552,
+            "path": "C:\\WINDOWS\\SysWOW64\\USER32.dll"
+          },
+          "win32u.dll": {
+            "base": 1987772416,
+            "size": 98304,
+            "path": "C:\\WINDOWS\\SysWOW64\\win32u.dll"
+          },
+          "gdi32.dll": {
+            "base": 1995046912,
+            "size": 147456,
+            "path": "C:\\WINDOWS\\SysWOW64\\GDI32.dll"
+          },
+          "gdi32full.dll": {
+            "base": 1970470912,
+            "size": 950272,
+            "path": "C:\\WINDOWS\\SysWOW64\\gdi32full.dll"
+          },
+          "msvcp_win.dll": {
+            "base": 1980891136,
+            "size": 503808,
+            "path": "C:\\WINDOWS\\SysWOW64\\msvcp_win.dll"
+          },
+          "ucrtbase.dll": {
+            "base": 1963261952,
+            "size": 1179648,
+            "path": "C:\\WINDOWS\\SysWOW64\\ucrtbase.dll"
+          },
+          "shell32.dll": {
+            "base": 1964441600,
+            "size": 5992448,
+            "path": "C:\\WINDOWS\\SysWOW64\\SHELL32.dll"
+          },
+          "shlwapi.dll": {
+            "base": 1990983680,
+            "size": 282624,
+            "path": "C:\\WINDOWS\\SysWOW64\\SHLWAPI.dll"
+          },
+          "oleaut32.dll": {
+            "base": 1991311360,
+            "size": 614400,
+            "path": "C:\\WINDOWS\\SysWOW64\\OLEAUT32.dll"
+          },
+          "combase.dll": {
+            "base": 1987903488,
+            "size": 2621440,
+            "path": "C:\\WINDOWS\\SysWOW64\\combase.dll"
+          },
+          "rpcrt4.dll": {
+            "base": 1980104704,
+            "size": 782336,
+            "path": "C:\\WINDOWS\\SysWOW64\\RPCRT4.dll"
+          },
+          "setupapi.dll": {
+            "base": 1974599680,
+            "size": 4423680,
+            "path": "C:\\WINDOWS\\SysWOW64\\SETUPAPI.dll"
+          },
+          "cfgmgr32.dll": {
+            "base": 1982660608,
+            "size": 241664,
+            "path": "C:\\WINDOWS\\SysWOW64\\cfgmgr32.dll"
+          },
+          "bcrypt.dll": {
+            "base": 1979973632,
+            "size": 102400,
+            "path": "C:\\WINDOWS\\SysWOW64\\bcrypt.dll"
+          },
+          "mpr.dll": {
+            "base": 1936654336,
+            "size": 102400,
+            "path": "C:\\WINDOWS\\SysWOW64\\MPR.dll"
+          },
+          "sfc.dll": {
+            "base": 1718091776,
+            "size": 12288,
+            "path": "C:\\WINDOWS\\SysWOW64\\sfc.dll"
+          },
+          "winspool.drv": {
+            "base": 1518600192,
+            "size": 512000,
+            "path": "C:\\WINDOWS\\SysWOW64\\WINSPOOL.DRV"
+          },
+          "shcore.dll": {
+            "base": 1960902656,
+            "size": 552960,
+            "path": "C:\\WINDOWS\\SysWOW64\\shcore.dll"
+          },
+          "sfc_os.dll": {
+            "base": 1825898496,
+            "size": 65536,
+            "path": "C:\\WINDOWS\\SysWOW64\\sfc_os.DLL"
+          },
+          "sortserver2003compat.dll": {
+            "base": 1509425152,
+            "size": 57344,
+            "path": "C:\\WINDOWS\\SysWOW64\\SortServer2003Compat.dll"
+          },
+          "imm32.dll": {
+            "base": 1960706048,
+            "size": 151552,
+            "path": "C:\\WINDOWS\\SysWOW64\\IMM32.DLL"
+          },
+          "advapi32.dll": {
+            "base": 1972961280,
+            "size": 507904,
+            "path": "C:\\WINDOWS\\SysWOW64\\ADVAPI32.dll"
+          },
+          "sechost.dll": {
+            "base": 1985871872,
+            "size": 483328,
+            "path": "C:\\WINDOWS\\SysWOW64\\sechost.dll"
+          },
+          "storm.dll": {
+            "base": 1878720512,
+            "size": 282624,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\STORM.dll"
+          },
+          "comdlg32.dll": {
+            "base": 1994326016,
+            "size": 716800,
+            "path": "C:\\WINDOWS\\SysWOW64\\comdlg32.dll"
+          },
+          "version.dll": {
+            "base": 1960574976,
+            "size": 32768,
+            "path": "C:\\WINDOWS\\SysWOW64\\VERSION.dll"
+          },
+          "crtdll.dll": {
+            "base": 268500992,
+            "size": 159744,
+            "path": "C:\\WINDOWS\\SysWOW64\\CRTDLL.dll"
+          },
+          "comctl32.dll": {
+            "base": 1815216128,
+            "size": 2162688,
+            "path": "C:\\WINDOWS\\WinSxS\\x86_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.3636_none_a863d714867441db\\Comctl32.dll"
+          },
+          "bnclient.dll": {
+            "base": 1877999616,
+            "size": 143360,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\bnclient.dll"
+          },
+          "fog.dll": {
+            "base": 1878327296,
+            "size": 352256,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\Fog.dll"
+          },
+          "d2lang.dll": {
+            "base": 1874919424,
+            "size": 86016,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2Lang.dll"
+          },
+          "wsock32.dll": {
+            "base": 1939210240,
+            "size": 32768,
+            "path": "C:\\WINDOWS\\SysWOW64\\WSOCK32.dll"
+          },
+          "ws2_32.dll": {
+            "base": 1982922752,
+            "size": 405504,
+            "path": "C:\\WINDOWS\\SysWOW64\\ws2_32.DLL"
+          },
+          "d2gfx.dll": {
+            "base": 1873215488,
+            "size": 135168,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\d2gfx.dll"
+          },
+          "d2net.dll": {
+            "base": 1874853888,
+            "size": 53248,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\d2net.dll"
+          },
+          "d2client.dll": {
+            "base": 1873412096,
+            "size": 1257472,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\d2client.dll"
+          },
+          "d2cmp.dll": {
+            "base": 1876885504,
+            "size": 1077248,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2CMP.dll"
+          },
+          "d2game.dll": {
+            "base": 1875050496,
+            "size": 1208320,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2Game.dll"
+          },
+          "winmm.dll": {
+            "base": 1955463168,
+            "size": 163840,
+            "path": "C:\\WINDOWS\\SysWOW64\\WINMM.dll"
+          },
+          "d2sound.dll": {
+            "base": 1872232448,
+            "size": 90112,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2Sound.dll"
+          },
+          "d2win.dll": {
+            "base": 1871314944,
+            "size": 851968,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2Win.dll"
+          },
+          "d2mcpclient.dll": {
+            "base": 1872691200,
+            "size": 86016,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2MCPClient.dll"
+          },
+          "ijl11.dll": {
+            "base": 1610612736,
+            "size": 188416,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\ijl11.dll"
+          },
+          "dsound.dll": {
+            "base": 1503657984,
+            "size": 520192,
+            "path": "C:\\WINDOWS\\SysWOW64\\DSOUND.dll"
+          },
+          "winmmbase.dll": {
+            "base": 1824063488,
+            "size": 118784,
+            "path": "C:\\WINDOWS\\SysWOW64\\winmmbase.dll"
+          },
+          "powrprof.dll": {
+            "base": 1839398912,
+            "size": 278528,
+            "path": "C:\\WINDOWS\\SysWOW64\\powrprof.dll"
+          },
+          "d2common.dll": {
+            "base": 41222144,
+            "size": 737280,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2Common.dll"
+          },
+          "umpdc.dll": {
+            "base": 1839333376,
+            "size": 53248,
+            "path": "C:\\WINDOWS\\SysWOW64\\UMPDC.dll"
+          },
+          "d2launch.dll": {
+            "base": 1872822272,
+            "size": 212992,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\d2launch.dll"
+          },
+          "rasadhlp.dll": {
+            "base": 1841823744,
+            "size": 32768,
+            "path": "C:\\Windows\\SysWOW64\\rasadhlp.dll"
+          },
+          "imagehlp.dll": {
+            "base": 1990852608,
+            "size": 102400,
+            "path": "C:\\WINDOWS\\SysWOW64\\imagehlp.dll"
+          },
+          "d2gdi.dll": {
+            "base": 1870856192,
+            "size": 61440,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2Gdi.dll"
+          },
+          "smackw32.dll": {
+            "base": 54657024,
+            "size": 106496,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\smackw32.dll"
+          },
+          "uxtheme.dll": {
+            "base": 1818099712,
+            "size": 475136,
+            "path": "C:\\WINDOWS\\SysWOW64\\uxtheme.dll"
+          },
+          "msctf.dll": {
+            "base": 1979056128,
+            "size": 868352,
+            "path": "C:\\WINDOWS\\SysWOW64\\MSCTF.dll"
+          },
+          "dwmapi.dll": {
+            "base": 1811546112,
+            "size": 155648,
+            "path": "C:\\WINDOWS\\SysWOW64\\dwmapi.dll"
+          },
+          "textshaping.dll": {
+            "base": 1817444352,
+            "size": 610304,
+            "path": "C:\\WINDOWS\\SysWOW64\\TextShaping.dll"
+          },
+          "kernel.appcore.dll": {
+            "base": 1940193280,
+            "size": 61440,
+            "path": "C:\\WINDOWS\\SysWOW64\\kernel.appcore.dll"
+          },
+          "bcryptprimitives.dll": {
+            "base": 1987379200,
+            "size": 389120,
+            "path": "C:\\WINDOWS\\SysWOW64\\bcryptPrimitives.dll"
+          },
+          "msctfmonitor.dll": {
+            "base": 1509294080,
+            "size": 90112,
+            "path": "C:\\WINDOWS\\SysWOW64\\msctfmonitor.dll"
+          },
+          "winsta.dll": {
+            "base": 1955135488,
+            "size": 290816,
+            "path": "C:\\WINDOWS\\SysWOW64\\WINSTA.dll"
+          },
+          "msutb.dll": {
+            "base": 1503395840,
+            "size": 208896,
+            "path": "C:\\WINDOWS\\SysWOW64\\MSUTB.dll"
+          },
+          "ole32.dll": {
+            "base": 1984888832,
+            "size": 929792,
+            "path": "C:\\WINDOWS\\SysWOW64\\ole32.dll"
+          },
+          "textinputframework.dll": {
+            "base": 1810759680,
+            "size": 757760,
+            "path": "C:\\WINDOWS\\SysWOW64\\textinputframework.dll"
+          },
+          "coremessaging.dll": {
+            "base": 1810104320,
+            "size": 634880,
+            "path": "C:\\WINDOWS\\SysWOW64\\CoreMessaging.dll"
+          },
+          "coreuicomponents.dll": {
+            "base": 1807482880,
+            "size": 2617344,
+            "path": "C:\\WINDOWS\\SysWOW64\\CoreUIComponents.dll"
+          },
+          "wintypes.dll": {
+            "base": 1827209216,
+            "size": 901120,
+            "path": "C:\\WINDOWS\\SysWOW64\\wintypes.dll"
+          },
+          "ntmarta.dll": {
+            "base": 1914241024,
+            "size": 167936,
+            "path": "C:\\WINDOWS\\SysWOW64\\ntmarta.dll"
+          },
+          "clbcatq.dll": {
+            "base": 1972436992,
+            "size": 516096,
+            "path": "C:\\WINDOWS\\SysWOW64\\clbcatq.dll"
+          },
+          "propsys.dll": {
+            "base": 1882456064,
+            "size": 794624,
+            "path": "C:\\Windows\\SysWOW64\\PROPSYS.dll"
+          },
+          "dwrite.dll": {
+            "base": 1784741888,
+            "size": 2146304,
+            "path": "C:\\WINDOWS\\SysWOW64\\dwrite.dll"
+          },
+          "windowscodecs.dll": {
+            "base": 1805910016,
+            "size": 1511424,
+            "path": "C:\\WINDOWS\\SysWOW64\\WindowsCodecs.dll"
+          },
+          "uianimation.dll": {
+            "base": 1503133696,
+            "size": 245760,
+            "path": "C:\\WINDOWS\\SysWOW64\\UIAnimation.dll"
+          },
+          "dxcore.dll": {
+            "base": 1362100224,
+            "size": 180224,
+            "path": "C:\\WINDOWS\\SysWOW64\\dxcore.dll"
+          },
+          "mmdevapi.dll": {
+            "base": 1823604736,
+            "size": 438272,
+            "path": "C:\\WINDOWS\\SysWOW64\\MMDevApi.dll"
+          },
+          "devobj.dll": {
+            "base": 1898643456,
+            "size": 167936,
+            "path": "C:\\WINDOWS\\SysWOW64\\DEVOBJ.dll"
+          },
+          "audioses.dll": {
+            "base": 1821900800,
+            "size": 1269760,
+            "path": "C:\\WINDOWS\\SysWOW64\\AUDIOSES.DLL"
+          },
+          "inputswitch.dll": {
+            "base": 1346174976,
+            "size": 446464,
+            "path": "C:\\Windows\\SysWOW64\\InputSwitch.dll"
+          },
+          "bcp47langs.dll": {
+            "base": 1826357248,
+            "size": 294912,
+            "path": "C:\\Windows\\SysWOW64\\Bcp47Langs.dll"
+          },
+          "wininet.dll": {
+            "base": 1945763840,
+            "size": 4542464,
+            "path": "C:\\Windows\\SysWOW64\\WININET.dll"
+          },
+          "resourcepolicyclient.dll": {
+            "base": 1821835264,
+            "size": 61440,
+            "path": "C:\\WINDOWS\\SysWOW64\\resourcepolicyclient.dll"
+          },
+          "dui70.dll": {
+            "base": 2004680704,
+            "size": 1437696,
+            "path": "C:\\Windows\\SysWOW64\\DUI70.dll"
+          },
+          "duser.dll": {
+            "base": 1345650688,
+            "size": 487424,
+            "path": "C:\\Windows\\SysWOW64\\DUser.dll"
+          },
+          "d3d11.dll": {
+            "base": 1773862912,
+            "size": 1966080,
+            "path": "C:\\Windows\\SysWOW64\\d3d11.dll"
+          },
+          "dxgi.dll": {
+            "base": 1771503616,
+            "size": 794624,
+            "path": "C:\\Windows\\SysWOW64\\dxgi.dll"
+          },
+          "d3d10warp.dll": {
+            "base": 2062942208,
+            "size": 6037504,
+            "path": "C:\\WINDOWS\\SysWOW64\\D3D10Warp.dll"
+          },
+          "windows.storage.dll": {
+            "base": 1926758400,
+            "size": 6369280,
+            "path": "C:\\WINDOWS\\SysWOW64\\windows.storage.dll"
+          },
+          "wldp.dll": {
+            "base": 1936457728,
+            "size": 147456,
+            "path": "C:\\Windows\\SysWOW64\\Wldp.dll"
+          },
+          "dcomp.dll": {
+            "base": 1772355584,
+            "size": 1458176,
+            "path": "C:\\WINDOWS\\SysWOW64\\dcomp.dll"
+          },
+          "d2multi.dll": {
+            "base": 1872363520,
+            "size": 286720,
+            "path": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\d2multi.dll"
+          },
+          "windows.ui.dll": {
+            "base": 1421148160,
+            "size": 995328,
+            "path": "C:\\Windows\\SysWOW64\\Windows.UI.dll"
+          },
+          "windowmanagementapi.dll": {
+            "base": 1420623872,
+            "size": 471040,
+            "path": "C:\\Windows\\SysWOW64\\WindowManagementAPI.dll"
+          },
+          "inputhost.dll": {
+            "base": 1415446528,
+            "size": 970752,
+            "path": "C:\\Windows\\SysWOW64\\InputHost.dll"
+          },
+          "twinapi.appcore.dll": {
+            "base": 1769799680,
+            "size": 1642496,
+            "path": "C:\\WINDOWS\\SysWOW64\\twinapi.appcore.dll"
+          },
+          "avrt.dll": {
+            "base": 1823211520,
+            "size": 32768,
+            "path": "C:\\WINDOWS\\SysWOW64\\avrt.dll"
+          }
+        },
+        "version_hashes": {
+          "D2Client.dll": "94466b84c0593ab682f1d3d8dc65ef4f8170f33e430865d802bc752458b2b282",
+          "D2Common.dll": "b9d1a27c6a35992932c7c47438d02e5269f878e899f6e614d507902cecd1beab",
+          "D2Game.dll": "2bd92fb25e3e4b8269930712620ba9db00cdc1aa44569d87dc4aba76553272b6"
+        },
+        "layout_status": "player_getter_signature_checked; unit_layout_candidate",
+        "player_global_rva": "0x11c200",
+        "player_getter_rva": "0x883d0",
+        "status": "observed",
+        "samples": 300,
+        "candidate_player_states": [
+          "player"
+        ],
+        "candidate_animation_values": 6,
+        "windows": [
+          {
+            "hwnd": 96342008,
+            "title": "CompatWindow",
+            "class": "CompatWindowDesktopReplacement",
+            "visible": false,
+            "width": 1920,
+            "height": 1080,
+            "minimized": false
+          },
+          {
+            "hwnd": 127930418,
+            "title": "Tooltip",
+            "class": "Touch Tooltip Window",
+            "visible": false,
+            "width": 0,
+            "height": 0,
+            "children": [
+              {
+                "hwnd": 97388074,
+                "title": "",
+                "class": "DirectUIHWND",
+                "visible": false,
+                "width": 0,
+                "height": 0
+              }
+            ],
+            "minimized": false
+          },
+          {
+            "hwnd": 152771908,
+            "title": "",
+            "class": "UAC_InputIndicatorOverlayWnd",
+            "visible": true,
+            "width": 50,
+            "height": 50,
+            "minimized": false
+          },
+          {
+            "hwnd": 170990710,
+            "title": "",
+            "class": "UAC Input Indicator",
+            "visible": true,
+            "width": 50,
+            "height": 50,
+            "children": [
+              {
+                "hwnd": 74516554,
+                "title": "",
+                "class": "DirectUIHWND",
+                "visible": true,
+                "width": 50,
+                "height": 50
+              }
+            ],
+            "minimized": false
+          },
+          {
+            "hwnd": 52830876,
+            "title": "CiceroUIWndFrame",
+            "class": "CiceroUIWndFrame",
+            "visible": false,
+            "width": 200,
+            "height": 200,
+            "minimized": false
+          },
+          {
+            "hwnd": 242162108,
+            "title": "TF_FloatingLangBar_WndTitle",
+            "class": "CiceroUIWndFrame",
+            "visible": false,
+            "width": 46,
+            "height": 22,
+            "minimized": false
+          },
+          {
+            "hwnd": 203624290,
+            "title": "",
+            "class": "CicLoaderWndClass",
+            "visible": false,
+            "width": 130,
+            "height": 10,
+            "minimized": false
+          },
+          {
+            "hwnd": 174392998,
+            "title": "D2Loader v1.10b14 Build On Oct 29 2003",
+            "class": "Diablo II",
+            "visible": true,
+            "width": 0,
+            "height": 0,
+            "minimized": true
+          },
+          {
+            "hwnd": 23601402,
+            "title": "Default IME",
+            "class": "IME",
+            "visible": false,
+            "width": 0,
+            "height": 0,
+            "minimized": false
+          },
+          {
+            "hwnd": 177931902,
+            "title": "MSCTFIME UI",
+            "class": "MSCTFIME UI",
+            "visible": false,
+            "width": 0,
+            "height": 0,
+            "minimized": false
+          },
+          {
+            "hwnd": 277219332,
+            "title": "Default IME",
+            "class": "IME",
+            "visible": false,
+            "width": 0,
+            "height": 0,
+            "minimized": false
+          }
+        ],
+        "visual_samples": 0,
+        "simulation_progress": "unproven",
+        "animation_candidate_scan": {
+          "status": "candidate_only",
+          "stable_small_value_offsets": [
+            {
+              "offset": 68,
+              "distinct_values": 6,
+              "values": [
+                896,
+                1024,
+                1280,
+                1408,
+                1664,
+                1792
+              ]
+            }
+          ],
+          "stable_module_pointer_offsets": [],
+          "known_fields": {
+            "action_frame": {
+              "distinct_values": 1,
+              "values": [
+                0
+              ]
+            },
+            "anim_data_pointer": {
+              "distinct_values": 1,
+              "values": [
+                171872080
+              ]
+            },
+            "animation_frame_count_raw": {
+              "distinct_values": 1,
+              "values": [
+                2048
+              ]
+            },
+            "animation_frame_raw": {
+              "distinct_values": 6,
+              "values": [
+                896,
+                1024,
+                1280,
+                1408,
+                1664,
+                1792
+              ]
+            },
+            "animation_speed_16": {
+              "distinct_values": 1,
+              "values": [
+                128
+              ]
+            },
+            "animation_speed_raw": {
+              "distinct_values": 1,
+              "values": [
+                0
+              ]
+            },
+            "gfx_data_ext_pointer": {
+              "distinct_values": 1,
+              "values": [
+                0
+              ]
+            },
+            "gfx_data_pointer": {
+              "distinct_values": 1,
+              "values": [
+                164129792
+              ]
+            },
+            "sequence_frame_count_raw": {
+              "distinct_values": 1,
+              "values": [
+                0
+              ]
+            },
+            "sequence_frame_raw": {
+              "distinct_values": 1,
+              "values": [
+                0
+              ]
+            },
+            "sequence_mode": {
+              "distinct_values": 1,
+              "values": [
+                0
+              ]
+            },
+            "sequence_mode_pointer": {
+              "distinct_values": 1,
+              "values": [
+                0
+              ]
+            }
+          },
+          "pointer_previews": {
+            "80": [
+              {
+                "value": 171872080,
+                "preview_hex": "4e454e55485448000800000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "readable": true,
+                "ascii_token": "NENUHTH",
+                "weapon_class_candidate": "HTH"
+              }
+            ],
+            "84": [
+              {
+                "value": 164129792,
+                "preview_hex": "0000010001000100010001000100010000000000010000000000000000000000000000000000000040623f090000000000000000020000000200000000000000",
+                "readable": true,
+                "ascii_token": null,
+                "weapon_class_candidate": null
+              }
+            ]
+          },
+          "observed_tokens": [
+            {
+              "token": "NENUHTH",
+              "weapon_class_candidate": [
+                "HTH"
+              ]
+            }
+          ],
+          "observed_anim_data_records": [
+            {
+              "token": "NENUHTH",
+              "records": [
+                {
+                  "frames": 8,
+                  "anim_speed": 128,
+                  "nonzero_frame_flags": []
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "unit-relative candidates are not a COF/token layout proof",
+            "samples are non-atomic and may cross client update boundaries"
+          ]
+        },
+        "target_alive_after": true,
+        "foreground_after": null,
+        "screen_after": [
+          1920,
+          1080
+        ],
+        "duration_ms": 17812
+      },
+      "client_animation_trace": "F:\\3rd_src\\riiablo\\tools\\original-observer\\broker\\20261121-165133-4490d598\\runs\\20261201-070153-136652e2\\orchestrator\\worker\\capture-run\\process-session\\001-iron-maiden-d2gfx-minimized-client-animation\\animation-trace.json",
+      "client_animation_mode_ids": [
+        1
+      ],
+      "client_animation_expected_mode_id": 10,
+      "client_animation_skill_mode_observed": false,
+      "native_result": {
+        "status": "incomplete",
+        "events": 0,
+        "candidate_count": 82,
+        "detached": false,
+        "cleanup_confirmed": true,
+        "scope": "one-shot D2Gfx entries; temporary software breakpoint code/context writes; no synthetic game calls; not final backend output"
+      },
+      "error": "No confirmed debugger cleanup; session stops"
+    }
+  ],
+  "window_control": "WM_ACTIVATEAPP",
+  "scope": "original-only process observations/cast; visual and port parity untested",
+  "command_line": {
+    "status": "read",
+    "value": "\"G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\D2v110各版本免CD全功能启动.exe\" -w -res800"
+  },
+  "hashes": {
+    "D2Client.dll": "94466b84c0593ab682f1d3d8dc65ef4f8170f33e430865d802bc752458b2b282",
+    "D2Common.dll": "b9d1a27c6a35992932c7c47438d02e5269f878e899f6e614d507902cecd1beab",
+    "D2Game.dll": "2bd92fb25e3e4b8269930712620ba9db00cdc1aa44569d87dc4aba76553272b6",
+    "D2Win.dll": "9d47815916fc7082ef86fc50705331e3f59d1ffe19e46217ac0551f7d9ee6066",
+    "D2Gfx.dll": "b4247efe73169b66fe95c8cc3d085b9646e8fbf171688fee6b69799f791e56b8"
+  },
+  "save_backups": [
+    {
+      "source": "G:\\BaiduNetdiskDownload\\Diablo II 1.10F\\save",
+      "backup": "F:\\3rd_src\\riiablo\\tools\\original-observer\\broker\\20261121-165133-4490d598\\runs\\20261201-070153-136652e2\\orchestrator\\worker\\capture-run\\process-session\\save-backup-0",
+      "files": {
+        "wp-a.d2s": "92ce4e0b116132b5554382f608fe0caab42142760b6c8cbe0a8173ff857bf387",
+        "wp-a.ma0": "18872232d6e64988960fe7f5c460df2a2306795747c452720a7d1eb533bc96be",
+        "wp-a.map": "7a0cd8758a441b172d81284189036d51aca6b31b79910e98565c666ac5f5a347"
+      }
+    },
+    {
+      "source": "G:\\BaiduNetdiskDownload\\Diablo II\\Save",
+      "backup": "F:\\3rd_src\\riiablo\\tools\\original-observer\\broker\\20261121-165133-4490d598\\runs\\20261201-070153-136652e2\\orchestrator\\worker\\capture-run\\process-session\\save-backup-1",
+      "files": {
+        "aaa.d2s": "da228b3481343b5a1f221905103e434ee75722f44410593c6d5752f84bdbacdf",
+        "aaa.key": "5b857c7f7d4dab66bc332029788790bbc3b19e599c98c591ccd6f4d1802c2e53",
+        "aaa.ma0": "29202c15fc3ec7de620a6043a6da901dca870e7e3762dcee46167437343d0584",
+        "aaa.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "Census.d2s": "85fcbb27df5a21d02dfa101c3e165c2d4025808bf1376afe96308f6e4be25340",
+        "Census.key": "5b857c7f7d4dab66bc332029788790bbc3b19e599c98c591ccd6f4d1802c2e53",
+        "Census.ma0": "29202c15fc3ec7de620a6043a6da901dca870e7e3762dcee46167437343d0584",
+        "Census.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CensusB.d2s": "0a96e4a34bab55854e2527aa135aa9200815c42a491325019986cec9f3357d46",
+        "CensusB.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CensusB.ma0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "CensusB.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CensusSorc.d2s": "a3f0080d6ccb360847cf9f41805f671e2b934805a972681e590804370660cb1e",
+        "CensusSorc.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CensusSorc.ma0": "8ceac7baec18185e697fc16e8f81edcfcced855299a18e63e494ad0dd253e5ea",
+        "CensusSorc.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXArctic.d2s": "7e99f985280808b3a7f244fc1faae2480e21a4a9e2e67d0f6627bf683f94891e",
+        "CXArctic.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXArctic.ma0": "5301eb0b4498f31a00bf666b17fbc7b995506a4cbffc9009a1ec9d56cdb26b18",
+        "CXArctic.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXBarb.d2s": "3c3a455c3f3dcb78f8f15ae95eea75b315312d29ac27716c599f71b940d44f5d",
+        "CXBarb.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXBarb.ma0": "b0b157d66df23fcb3899085afff20e4db4d4ca795eff9a441c860265654e5c5a",
+        "CXBarb.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXBarbWW.d2s": "1e79c13d8f6177f28c8ac9b9f02dce2c609123dc7531b23008c3ba5f140fca4b",
+        "CXBarbWW.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXBarbWW.ma0": "b0b157d66df23fcb3899085afff20e4db4d4ca795eff9a441c860265654e5c5a",
+        "CXBarbWW.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXBlaze.d2s": "94923b1212af429dc1814b9178ff2953213ad2c2bd6cf5a3fd986169d73d93f7",
+        "CXBlaze.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXBlaze.ma0": "56220d0566a84f4079b3b4c7872a7433015e44a83b1d8129776a07b4e982104e",
+        "CXBlaze.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXDruBatch.d2s": "52b7b7304779dfe4ea29c9c0984e1286da895ecfb85d349807cbef07d6ada347",
+        "CXDruBatch.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXDruBatch.ma0": "7a2090b9bd7c78341069f1c61d1b1a6fff277b09ecd015bffe7b641abe33ed83",
+        "CXDruBatch.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXDruRaven.d2s": "e9ec3a9b724e73fed6fddcc45b836e75fe1cf24d552cd0a1af3df868e6e190a7",
+        "CXDruRaven.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXDruRaven.ma0": "a4f05c2c0453f42dab49f5d00987d1c03752db813776c7a3e7b5b5de980c7de8",
+        "CXDruRaven.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXDruState.d2s": "e7caa80e02e9b4025f66fa6c7e74473db5077fb8f49f326e1d3e38ff0f86b41d",
+        "CXDruState.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXDruState.ma0": "8967a4eecfee3a88ffa484ec0a3a42ce0162a62a38b33dc172f07cc0984f0c9f",
+        "CXDruState.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXDruSurface.d2s": "9664117c88ff7f5bcb1af808adda4b88093826dde8f868664b7aaf108c915cc6",
+        "CXDruSurface.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXDruSurface.ma0": "ef5073faf753a28e1b36d3e7ea6fb40c73976d541aa517e8cb6d3261e25a9a45",
+        "CXDruSurface.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXDruWind.d2s": "b4970962eb5ddec0aa3474addf8857b5ab0a424d85e405d8c81bcab6112c8dfa",
+        "CXDruWind.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXDruWind.ma0": "6f741553496c090b33f62f07536da276ccfbdd442240c74ef133fef99f6594bc",
+        "CXDruWind.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXDruWolf.d2s": "afb9abc9cd1f588e14bc59bb1cfc8dd0454988134e2f74df5a817b0a134dc65b",
+        "CXDruWolf.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXDruWolf.ma0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "CXDruWolf.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXEnchant.d2s": "afd41b39ec86e46f667bed8a318dbad93568d6b55d3853c5eaaaeb460792d4b7",
+        "CXEnchant.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXEnchant.ma0": "e2dc391a5adb49465beb49ebda0b2d4d1896c16caf8a8400e95b8c2e68ca3089",
+        "CXEnchant.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXFirestorm.d2s": "850502ea06d5cd763c5d9548c68bb9e588073e8769a87f65b34e763530bafab3",
+        "CXFirestorm.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXFirestorm.ma0": "dd4d826a17cfadbc3b8e3110d05ac14343f6a853ce1a157a200219206afccc1e",
+        "CXFirestorm.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXInferno.d2s": "b18910d9fa468a252320ddb8cc47879883ae869cd3551434a065a85b4f0307fa",
+        "CXInferno.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXInferno.ma0": "055e7864cb4e34866f2c4a2402d742da9d50fd7ea1bbb11d2a0e02d0d5323407",
+        "CXInferno.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXMolten.d2s": "2c908f750096355d42f21584cdfed2e2c84f40a00ae927a149cb267911df281a",
+        "CXMolten.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXMolten.ma0": "a32d8793818cefd0b7c0cfe92b29fc6dca4c419958d4628043cfd7d921ae8b2d",
+        "CXMolten.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXNecro.d2s": "21c06945177b2838e2ffaa5b44d2f0dda0e9a9a2ba694bebd96975a0ea54d23e",
+        "CXNecro.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXNecro.ma0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "CXNecro.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXOrb.d2s": "185ded7f0a888856d7492d7f6eb8ce9c6ca952085bdfca6256794716ca4d1cf4",
+        "CXOrb.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXOrb.ma0": "1f5623f36c529f8c2e92357b5796dc9a1233ce3f27222f45fa887b54501086d3",
+        "CXOrb.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXPlague.d2s": "a5d9846f6e87b2716f1054d584a80dd19ce852c1db28015317fdc4cfee64df97",
+        "CXPlague.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXPlague.ma0": "403b3ce10681b620913d8856e6587993f19472229d3ee849363cfcc8ff0155ad",
+        "CXPlague.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXPoison.d2s": "d6d03a7eba557eb0f8d56607a5907b03810280eef758ea45ad99a5c57ebd098e",
+        "CXPoison.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXPoison.ma0": "9c90a69c6d53057651e95c57f8c5bbfa14651f601172d779cdcbb88ea4706654",
+        "CXPoison.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXPortal.d2s": "b7a703e65dd9f692a91a751311a3029baeddb1496f805bf765380f7423836180",
+        "CXPortal.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXPortal.ma0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "CXPortal.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXPrison.d2s": "279492fe7c2391c7c7b2d8805e0bf439dd6e54e4f393b080f98fdef9d7ea36a4",
+        "CXPrison.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXPrison.ma0": "1c5f2ac51bd50d455f7a0e76a3b7b2c6643d4fc8d6ca50645ecc1e48948033a0",
+        "CXPrison.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXSorc.d2s": "21349fff66d97e0d8270ed15c2d1148e5c4c38e46e28621757987f18f5415374",
+        "CXSorc.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXSorc.ma0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "CXSorc.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "CXSpear.d2s": "97c4356ae0a23267949101ec283e189d54d796d236aff7aa7acf326764524103",
+        "CXSpear.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        "CXSpear.ma0": "5d35917cb1576d006571250dad3aa3d0fc5efa8f7418bedee2187e9501c2d03c",
+        "CXSpear.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        "MapWalk.d2s": "0aa1d1a36f484e9ae07221b43947b7c4bff3d32f1a2a0def1b0d0c9c3687d0db",
+        "MapWalk.key": "5b857c7f7d4dab66bc332029788790bbc3b19e599c98c591ccd6f4d1802c2e53",
+        "MapWalk.ma0": "64aa75c16a05da36898b0de5d5c58a8f774ac676890ec697276e58671ea29302",
+        "MapWalk.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        ".codex-backup-20261114-053645-301\\aaa.d2s": "a7714548f03f2e47abe465fdedda29abd2431e63393a6656fb78f6cc8ee0cce0",
+        ".codex-backup-20261114-053645-301\\aaa.key": "5b857c7f7d4dab66bc332029788790bbc3b19e599c98c591ccd6f4d1802c2e53",
+        ".codex-backup-20261114-053645-301\\aaa.ma0": "9b7f56093c111ed7d9a78b0271eef12105acdcd47875d06f172b2498abe0fc22",
+        ".codex-backup-20261114-053645-301\\aaa.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        ".codex-backup-20261114-053645-301\\CXSorc.d2s": "3412a48aa6d436569976ff73b80168725924704b0ed03ff5709e1adbc8437d4e",
+        ".codex-backup-20261114-053645-301\\CXSorc.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        ".codex-backup-20261114-053645-301\\CXSorc.ma0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".codex-backup-20261114-053645-301\\CXSorc.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        ".codex-backup-20261114-053720-262\\aaa.d2s": "a7714548f03f2e47abe465fdedda29abd2431e63393a6656fb78f6cc8ee0cce0",
+        ".codex-backup-20261114-053720-262\\aaa.key": "5b857c7f7d4dab66bc332029788790bbc3b19e599c98c591ccd6f4d1802c2e53",
+        ".codex-backup-20261114-053720-262\\aaa.ma0": "9b7f56093c111ed7d9a78b0271eef12105acdcd47875d06f172b2498abe0fc22",
+        ".codex-backup-20261114-053720-262\\aaa.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        ".codex-backup-20261114-053720-262\\CXBarb.d2s": "00de4e1319b01edda5a2f5b09ebc2f4551b56e9b1c38649871799219e41f14d0",
+        ".codex-backup-20261114-053720-262\\CXSorc.d2s": "3412a48aa6d436569976ff73b80168725924704b0ed03ff5709e1adbc8437d4e",
+        ".codex-backup-20261114-053720-262\\CXSorc.key": "5cf8409c618518d291841a15c58c9543009b004618b99ed07fa29d4387455c20",
+        ".codex-backup-20261114-053720-262\\CXSorc.ma0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".codex-backup-20261114-053720-262\\CXSorc.map": "ecc39427ab56ee64c6d4bb323f3f7e5ec5339d07dd2029dbd27ee9fc0571550e",
+        ".codex-backup-weapon-20261114-061558-663\\CXBarb.d2s": "749e5acba7117af6f7bb3cedefc8c6df9d0b621cae2379753e2fc475b2c2bee3",
+        ".codex-backup-weapon-20261114-061558-663\\fixture-before.d2s": "00de4e1319b01edda5a2f5b09ebc2f4551b56e9b1c38649871799219e41f14d0"
+      }
+    }
+  ],
+  "target_alive_after": true,
+  "finished": 1796079781.58076
+}

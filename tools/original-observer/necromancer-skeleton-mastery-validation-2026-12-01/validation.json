@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "Skeleton Mastery client-animation applicability and summon-row data references",
+  "production_changed": false,
+  "client_visual_status": "not_applicable_no_standalone_animation_or_impact_resource",
+  "core": {
+    "status": "passed",
+    "tests": 5,
+    "suites": [
+      {
+        "name": "com.riiablo.engine.server.NativeNecromancerSummonDataTest",
+        "tests": 5,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "xml": "final-results/TEST-com.riiablo.engine.server.NativeNecromancerSummonDataTest.xml"
+      }
+    ],
+    "task": ":core:test",
+    "java_major": 17,
+    "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "gradle_d2Home": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+    "flags": [
+      "--no-daemon",
+      "--max-workers=1",
+      "-XX:+UseSerialGC",
+      "-XX:ActiveProcessorCount=2",
+      "-Xss512k"
+    ]
+  },
+  "mpq_row": {
+    "skill_id": 69,
+    "skill": "Skeleton Mastery",
+    "passive": true,
+    "passive_state": "skel_mastery",
+    "srv_st_func": 0,
+    "srv_do_func": 0,
+    "clt_st_func": 0,
+    "clt_do_func": 0,
+    "client_missiles": [],
+    "cast_overlay": "",
+    "raise_skeleton_passive_stats": [
+      "maxhp",
+      "item_normaldamage"
+    ],
+    "raise_skeleton_passive_calcs_reference_mastery_level": true,
+    "raise_mage_passive_stats": [
+      "maxhp"
+    ],
+    "raise_mage_passive_calcs_reference_mastery_level": true
+  },
+  "original": {
+    "status": "not_run_no_standalone_client_draw_applicable",
+    "d2gfx_draws": 0,
+    "window_state": "not_run"
+  },
+  "batch_runtime_status": "not_run_in_class_batch",
+  "d2gs": "not_run_no_production_or_server_changes",
+  "source_sha256": {
+    "core/src/test/java/com/riiablo/engine/server/NativeNecromancerSummonDataTest.java": "9f77e0351e38add57a8198437ee9c0f125333cf0442df683ce75999eb0c4c097",
+    "core/src/main/java/com/riiablo/engine/server/ServerSkillSystem.java": "ccd92638cc86fb3f66e6c03128c23d44bfd748aa8a9487a25d33b21d771017f1",
+    "core/src/main/java/com/riiablo/engine/server/skill/NecromancerSkills.java": "2398fbe541bf610adc2b0465cb270deab6999052fec8e312abeec28205428492",
+    "core/src/main/java/com/riiablo/codec/excel/Skills.java": "48a368e0a5888c55d477457fdff1c29d68b229cee84ac86b6073fad746a5ee1f"
+  },
+  "limitations": [
+    "This closes the standalone client-animation applicability question only; it does not claim an original runtime or pixel comparison.",
+    "Exact hard-point-derived life/damage changes on newly raised Skeletons and Mages remain a summon/damage test gap."
+  ]
+}

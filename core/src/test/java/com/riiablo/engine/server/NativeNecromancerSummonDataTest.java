@@ -35,6 +35,83 @@ class NativeNecromancerSummonDataTest extends RiiabloTest {
   }
 
   @Test
+  void skeletonMasteryHasNoStandaloneClientAnimationAndFeedsSummonRows() {
+    Skills.Entry mastery = Riiablo.files.skills.get("Skeleton Mastery");
+    Skills.Entry skeleton = Riiablo.files.skills.get("Raise Skeleton");
+    Skills.Entry mage = Riiablo.files.skills.get("Raise Skeletal Mage");
+    assertNotNull(mastery);
+    assertNotNull(skeleton);
+    assertNotNull(mage);
+
+    assertTrue(mastery.passive);
+    assertEquals("skel_mastery", mastery.passivestate);
+    assertEquals(0, mastery.srvstfunc);
+    assertEquals(0, mastery.srvdofunc);
+    assertEquals(0, mastery.cltstfunc);
+    assertEquals(0, mastery.cltdofunc);
+    assertTrue(blank(mastery.cltmissile));
+    assertTrue(blank(mastery.cltmissilea));
+    assertTrue(blank(mastery.cltmissileb));
+    assertTrue(blank(mastery.cltmissilec));
+    assertTrue(blank(mastery.cltmissiled));
+    assertTrue(blank(mastery.castoverlay));
+
+    assertEquals("maxhp", skeleton.passivestat[0]);
+    assertTrue(skeleton.passivecalc[0].contains("skill('Skeleton Mastery'.lvl)"));
+    assertEquals("item_normaldamage", skeleton.passivestat[1]);
+    assertTrue(skeleton.passivecalc[1].contains("skill('Skeleton Mastery'.lvl)"));
+    assertEquals("maxhp", mage.passivestat[0]);
+    assertTrue(mage.passivecalc[0].contains("skill('Skeleton Mastery'.lvl)"));
+  }
+
+  @Test
+  void golemMasteryHasNoStandaloneClientAnimationAndFeedsGolemRows() {
+    Skills.Entry mastery = Riiablo.files.skills.get("Golem Mastery");
+    assertNotNull(mastery);
+    assertTrue(mastery.passive);
+    assertEquals("golem_mastery", mastery.passivestate);
+    assertEquals(0, mastery.srvstfunc);
+    assertEquals(0, mastery.srvdofunc);
+    assertEquals(0, mastery.cltstfunc);
+    assertEquals(0, mastery.cltdofunc);
+    assertTrue(blank(mastery.cltmissile));
+    assertTrue(blank(mastery.cltmissilea));
+    assertTrue(blank(mastery.cltmissileb));
+    assertTrue(blank(mastery.cltmissilec));
+    assertTrue(blank(mastery.cltmissiled));
+    assertTrue(blank(mastery.castoverlay));
+
+    int[] golemIds = {SkillId.CLAY_GOLEM, SkillId.BLOOD_GOLEM,
+        SkillId.IRON_GOLEM, SkillId.FIRE_GOLEM};
+    for (int id : golemIds) {
+      Skills.Entry golem = Riiablo.files.skills.get(id);
+      assertNotNull(golem);
+      assertTrue(hasGolemMasteryFormula(golem),
+          golem.skill + " passive summon stats must read Golem Mastery");
+    }
+  }
+
+  @Test
+  void summonResistIsPassiveWithNoStandaloneClientAnimation() {
+    Skills.Entry skill = Riiablo.files.skills.get("Summon Resist");
+    assertNotNull(skill);
+    assertTrue(skill.passive);
+    assertEquals("summonresist", skill.passivestate);
+    assertEquals("passive_summon_resist", skill.passivestat[0]);
+    assertEquals("dm12", skill.passivecalc[0]);
+    assertEquals(0, skill.srvstfunc);
+    assertEquals(0, skill.srvdofunc);
+    assertEquals(0, skill.cltstfunc);
+    assertEquals(0, skill.cltdofunc);
+    assertTrue(blank(skill.cltmissile));
+    assertTrue(blank(skill.cltmissilea));
+    assertTrue(blank(skill.cltmissileb));
+    assertTrue(blank(skill.cltmissilec));
+    assertTrue(blank(skill.cltmissiled));
+    assertTrue(blank(skill.castoverlay));
+  }
+
+  @Test
   void reviveAndGolemRowsUseNativeFunctionsAndData() {
     int[] ids = {SkillId.CLAY_GOLEM, SkillId.BLOOD_GOLEM,
         SkillId.FIRE_GOLEM, SkillId.IRON_GOLEM, SkillId.REVIVE};
@@ -94,5 +171,17 @@ class NativeNecromancerSummonDataTest extends RiiabloTest {
       if (row.Id != null && row.Id.equalsIgnoreCase(id)) return row;
     }
     return null;
+  }
+
+  private static boolean blank(String value) {
+    return value == null || value.isEmpty();
+  }
+
+  private static boolean hasGolemMasteryFormula(Skills.Entry skill) {
+    if (skill.passivecalc == null) return false;
+    for (String formula : skill.passivecalc) {
+      if (formula != null && formula.contains("skill('Golem Mastery'")) return true;
+    }
+    return false;
   }
 }

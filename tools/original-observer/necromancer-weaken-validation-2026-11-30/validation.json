@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "java": "JDK17",
+  "D2_HOME": "G:/BaiduNetdiskDownload/Diablo II 1.10F",
+  "core": {
+    "status": "passed",
+    "tests": 41,
+    "suites": [
+      {
+        "name": "com.riiablo.engine.server.NecromancerCurseIntegrationTest",
+        "tests": "19",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T07:45:48",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.41"
+      },
+      {
+        "name": "com.riiablo.presentation.NecromancerClientLifecycleTest",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T07:45:54",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "3.48"
+      },
+      {
+        "name": "com.riiablo.presentation.StateOverlaySystemTest",
+        "tests": "17",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T07:46:05",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.492"
+      }
+    ],
+    "log": "core-recheck.log",
+    "task": ":core:test"
+  },
+  "d2gs": {
+    "status": "passed",
+    "tests": 7,
+    "suites": [
+      {
+        "name": "com.riiablo.server.d2gs.D2GSSimulationAssemblyTest",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T01:48:57",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.414"
+      },
+      {
+        "name": "com.riiablo.server.d2gs.ServerEntityLifecycleTest",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-11-30T01:49:02",
+        "hostname": "DESKTOP-7GGAVHU",
+        "time": "0.582"
+      }
+    ],
+    "log": "d2gs.log",
+    "task": ":server:d2gs:test"
+  },
+  "python": {
+    "status": "passed",
+    "tests": 39,
+    "command": "python -m unittest test_necromancer_capture_route test_monster_target test_animation_compare test_bone_armor_draw_normalizer test_bone_armor_feedback test_broker_heartbeat",
+    "log": "python-final.log"
+  },
+  "original": {
+    "run_id": "20261130-153647-f8708612",
+    "requested_skill": 72,
+    "captured_missile_class183": 812,
+    "captured_wrong_class181": 0,
+    "native_collector": "passed",
+    "events": 5276,
+    "outer": "failed after original exit",
+    "prepared_and_selected_target_id": 17,
+    "cleanup": "confirmed",
+    "weaken_route_verified": true
+  },
+  "fixture_error_history": {
+    "run_id": "20261130-131859-014faf9e",
+    "root_cause": "private entry routed to amplify-d2gfx and loaded skill66 file",
+    "preserved": "weaken-fixture-failure.json"
+  },
+  "total_tests": 87,
+  "sha256": {
+    "tools/original-observer/jobs/necromancer-weaken-private-desktop.json": "7bbb2265a39f3681c46e53b31a452ba2610e5e5c9e58b315608a13424ae697fa",
+    "tools/original-observer/jobs/necromancer-weaken-d2gfx.json": "c5a57d8854065b0f31c350a0126158e778a088cb330b38d4b74ab88b41575d81",
+    "tools/original-observer/test_necromancer_capture_route.py": "f901ef25f767394b500bec2905819d727fdb93bafc84955458cd7e452b1f9199",
+    "tools/original-observer/bone_armor_background.py": "5b8dea6e052e2e136db03853e22d4ceef39ba8054761ff544d9776a0cd4c1dbf",
+    "tools/original-observer/orchestrator.py": "79507d736515dfb05327e2454405b1b85d83705a62555a42144814612ea02c48",
+    "core/src/main/java/com/riiablo/presentation/StateOverlaySystem.java": "5ee8777baf9cd527a5fb307355be4c4b301a848f2b1785fc1fc21429d8b0beaf",
+    "core/src/test/java/com/riiablo/presentation/NecromancerClientLifecycleTest.java": "9288aa2aacd380407dfa91fcbda72e7a8b828f61005d6e4f6c9bd07ca8a43427",
+    "core/src/test/java/com/riiablo/presentation/StateOverlaySystemTest.java": "d006ef926e3d8624780e335c1cb4cf1ac813014e00e8a79dbda63c75253c9e42",
+    "core/src/test/resources/original/necromancer-weaken-draw-1.10f.json": "8e5249c15d71875fd93cd91ed6b74f2097ae846aba6e23748b49efac913fa7e7"
+  },
+  "broker": {
+    "status": "ready",
+    "active": null,
+    "child_pid": null,
+    "cleanup_blocked": false
+  }
+}
