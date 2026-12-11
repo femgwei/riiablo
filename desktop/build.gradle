@@ -64,6 +64,311 @@ task offscreenBlockRender(type: JavaExec) {
   ignoreExitValue = false
 }
 
+task offscreenBarbarianBuffs(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Barbarian buff overlays and wave birth requests in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-buff-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-buffs',
+       '--mode', 'barbarian-buffs', '--d2-version', '1.10f'
+}
+
+task offscreenBarbarianTaunt(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture a Barbarian Taunt and target overlays in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-taunt-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-taunt',
+       '--mode', 'barbarian-taunt', '--d2-version', '1.10f'
+}
+
+task offscreenBarbarianBattleCry(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Battle Cry wave and target overlays in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-battle-cry-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-battle-cry',
+       '--mode', 'barbarian-battle-cry', '--d2-version', '1.10f'
+}
+
+task offscreenBarbarianWarCry(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture War Cry cast, wave, impact and stun in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-war-cry-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-war-cry',
+       '--mode', 'barbarian-war-cry', '--d2-version', '1.10f'
+}
+
+task offscreenBarbarianHowl(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Howl cast, wave and terror overlay in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-howl-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-howl',
+       '--mode', 'barbarian-howl', '--d2-version', '1.10f'
+}
+
+task offscreenBarbarianGrimWard(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Grim Ward corpse consumption and effect playback.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-grim-ward-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-grim-ward',
+       '--mode', 'barbarian-grim-ward', '--d2-version', '1.10f'
+}
+
+task offscreenBarbarianFindPotion(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Find Potion cast, corpse and ground-item playback.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-find-potion-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-find-potion',
+       '--mode', 'barbarian-find-potion', '--d2-version', '1.10f'
+}
+
+task offscreenBarbarianFindItem(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Find Item cast, corpse and ground-item playback.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-find-item-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-find-item',
+       '--mode', 'barbarian-find-item', '--d2-version', '1.10f'
+  if (project.hasProperty('findItemSeed')) systemProperty 'riiablo.find-item-seed', project.property('findItemSeed')
+}
+
+task offscreenBarbarianBash(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture an unarmed Bash and the target reaction in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-bash-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-bash',
+       '--mode', 'barbarian-bash', '--d2-version', '1.10f'
+}
+
+task offscreenBarbarianStun(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture an unarmed Stun and its target overlay in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-stun-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-stun',
+       '--mode', 'barbarian-stun', '--d2-version', '1.10f'
+}
+
+task offscreenBarbarianConcentrate(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture an unarmed Concentrate and its target overlay in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-concentrate-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-concentrate',
+       '--mode', 'barbarian-concentrate', '--d2-version', '1.10f'
+}
+
+task offscreenBarbarianBerserk(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture an unarmed Berserk and its foreground and background overlays.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-berserk-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-berserk',
+       '--mode', 'barbarian-berserk', '--d2-version', '1.10f'
+}
+
+task offscreenBarbarianWhirlwind(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture a production Whirlwind cast and its rendered recovery.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-whirlwind-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-whirlwind',
+       '--mode', 'barbarian-whirlwind', '--d2-version', '1.10f'
+}
+
+task offscreenPaladinFistOfHeavens(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Paladin Fist of the Heavens in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-paladin-fist-of-heavens-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/paladin-fist-of-heavens',
+       '--mode', 'paladin-fist-of-heavens', '--d2-version', '1.10f'
+}
+
+task offscreenPaladinBlessedHammer(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Paladin Blessed Hammer in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-paladin-blessed-hammer-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/paladin-blessed-hammer',
+       '--mode', 'paladin-blessed-hammer', '--d2-version', '1.10f'
+}
+
+task offscreenPaladinHolyBolt(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Paladin Holy Bolt in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-paladin-holy-bolt-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/paladin-holy-bolt',
+       '--mode', 'paladin-holy-bolt', '--d2-version', '1.10f'
+}
+
+task offscreenPaladinHolyShield(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Paladin Holy Shield in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-paladin-holy-shield-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/paladin-holy-shield',
+       '--mode', 'paladin-holy-shield', '--d2-version', '1.10f'
+}
+
+task offscreenPaladinConversion(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Paladin Conversion in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-paladin-conversion-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/paladin-conversion',
+       '--mode', 'paladin-conversion', '--d2-version', '1.10f'
+}
+
+task offscreenPaladinVengeance(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Paladin Vengeance in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-paladin-vengeance-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/paladin-vengeance',
+       '--mode', 'paladin-vengeance', '--d2-version', '1.10f'
+}
+
+task offscreenPaladinSacrifice(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Paladin Sacrifice in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-paladin-sacrifice-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/paladin-sacrifice',
+       '--mode', 'paladin-sacrifice', '--d2-version', '1.10f'
+}
+
+task offscreenPaladinZeal(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Paladin Zeal strikes in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-paladin-zeal-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/paladin-zeal',
+       '--mode', 'paladin-zeal', '--d2-version', '1.10f'
+}
+
+task offscreenPaladinSmite(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture a Paladin shield strike in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-paladin-smite-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/paladin-smite',
+       '--mode', 'paladin-smite', '--d2-version', '1.10f'
+}
+
+task offscreenPaladinCharge(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Paladin Charge movement and impact in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-paladin-charge-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/paladin-charge',
+       '--mode', 'paladin-charge', '--d2-version', '1.10f'
+  if (project.hasProperty('chargeCollision')) {
+    systemProperty 'riiablo.charge-collision', rootProject.file(project.property('chargeCollision')).absolutePath
+  }
+  if (project.hasProperty('chargeSourceX')) systemProperty 'riiablo.charge-source-x', project.property('chargeSourceX')
+  if (project.hasProperty('chargeSourceY')) systemProperty 'riiablo.charge-source-y', project.property('chargeSourceY')
+}
+
+task offscreenBarbarianFrenzy(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Frenzy with both weapon layers and the speed buff.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-frenzy-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-frenzy',
+       '--mode', 'barbarian-frenzy', '--d2-version', '1.10f'
+}
+
+task offscreenBarbarianDoubleThrow(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture Double Throw with a throwing knife and throwing axe.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-double-throw-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-double-throw',
+       '--mode', 'barbarian-double-throw', '--d2-version', '1.10f'
+}
+
+task offscreenBarbarianDoubleSwing(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture both attacks of Double Swing with two daggers.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-barbarian-double-swing-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/barbarian-double-swing',
+       '--mode', 'barbarian-double-swing', '--d2-version', '1.10f'
+}
+
+task offscreenLeapAnimation(type: JavaExec) {
+  group = 'verification'
+  description = 'Capture player Leap and Leap Attack draw submissions in a hidden client.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'com.riiablo.OffscreenRenderClient'
+  args '--d2', project.findProperty('d2Home') ?: 'build/riiablo-offscreen-d2',
+       '--saves', 'build/riiablo-leap-saves',
+       '--output', project.findProperty('visualOutput') ?: 'build/visual-tests/leap-animation',
+       '--mode', 'leap-animation', '--d2-version', '1.10f'
+  if (project.hasProperty('leapDx')) systemProperty 'riiablo.leap-dx', project.property('leapDx')
+  if (project.hasProperty('leapDy')) systemProperty 'riiablo.leap-dy', project.property('leapDy')
+}
+
 task offscreenWhirlwindAnimation(type: JavaExec) {
   group = 'verification'
   description = 'Capture the production Barbarian Whirlwind COF and FBO animation trace in a hidden client.'

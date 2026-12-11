@@ -61,11 +61,13 @@ static void cellData(Controller& d, U pointer, std::ostream& out) {
 
 int wmain(int argc, wchar_t** argv) {
   SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
-  if (argc != 5) return 2; // pid, original root, output directory, timeout ms
+  const bool doubleThrow = argc == 6 && std::wstring(argv[5]) == L"double-throw";
+  if (argc != 5 && !doubleThrow) return 2;
   Controller d;
   bool success = false;
   std::size_t calls = 0;
   U textureCalls = 0;
+  U missilePathCalls = 0, missileDraws = 0;
   auto output = std::filesystem::absolute(argv[3]);
   try {
     d.pid = std::stoul(argv[1]);
@@ -85,6 +87,19 @@ int wmain(int argc, wchar_t** argv) {
     fileHash(root / L"D2Gfx.dll",
         "b4247efe73169b66fe95c8cc3d085b9646e8fbf171688fee6b69799f791e56b8");
     Module gfx = module(d.pid, L"D2Gfx.dll", root);
+    U missileSubmit = 0, alternateSubmit = 0, missileReturn = 0;
+    DWORD missileThread = 0;
+    if (doubleThrow) {
+      fileHash(root / L"D2Client.dll",
+          "94466b84c0593ab682f1d3d8dc65ef4f8170f33e430865d802bc752458b2b282");
+      Module client = module(d.pid, L"D2Client.dll", root);
+      missileSubmit = client.base + 0xBB066;
+      alternateSubmit = client.base + 0xBB0B8;
+      signature(d, missileSubmit, {0xE8,0xE5,0x07,0x01,0x00});
+      signature(d, missileSubmit + 5, {0xB8,1,0,0,0});
+      signature(d, alternateSubmit, {0xE8,0x93,0x07,0x01,0x00});
+      signature(d, alternateSubmit + 5, {0x8B,0x84,0x24,0x34,1,0,0});
+    }
     WindowSearch window{d.pid}; EnumWindows(findWindow, reinterpret_cast<LPARAM>(&window));
     const Candidate candidates[] = {
       {"D2Gfx_ORD_10000", 0x3750u},
@@ -189,6 +204,7 @@ int wmain(int argc, wchar_t** argv) {
     require(DebugSetProcessKillOnExit(FALSE), "Disable kill on debugger exit");
     d.waitBreakpoint(0, 3000, true);
     for (const auto& item : labels) d.arm(item.first);
+    if (doubleThrow) { d.arm(missileSubmit); d.arm(alternateSubmit); }
     std::ofstream trace(output / "d2gfx-call-trace.jsonl");
     require(trace.is_open(), "Open D2Gfx trace");
     trace << "{\"type\":\"header\",\"schema\":2,\"metadata\":{";
@@ -223,7 +239,10 @@ int wmain(int argc, wchar_t** argv) {
       auto found = labels.find(address);
       const bool atFrameReturn = frameReturn && address == frameReturn && d.event.dwThreadId == frameThread;
       const bool atTextureReturn = textureReturn && address == textureReturn && d.event.dwThreadId == textureThread;
-      if (exception.ExceptionCode != EXCEPTION_BREAKPOINT || (found == labels.end() && !atFrameReturn && !atTextureReturn)) {
+      const bool atMissileSubmit = doubleThrow && (address == missileSubmit || address == alternateSubmit);
+      const bool atMissileReturn = missileReturn && address == missileReturn && d.event.dwThreadId == missileThread;
+      if (exception.ExceptionCode != EXCEPTION_BREAKPOINT || (found == labels.end() && !atFrameReturn
+          && !atTextureReturn && !atMissileSubmit && !atMissileReturn)) {
         d.resume(); continue;
       }
       // Open for this event instead of retaining handles across thread exits.
@@ -238,6 +257,31 @@ int wmain(int argc, wchar_t** argv) {
       const DWORD contextError = GetLastError(); CloseHandle(eventThread); SetLastError(contextError);
       require(wroteContext != FALSE, "Restore event EIP");
       d.disarm(address);
+      if (atMissileReturn) {
+        missileReturn = 0;
+        d.arm(address - 5);
+        d.resume(); continue;
+      }
+      if (atMissileSubmit) {
+        missilePathCalls++;
+        U cell = d.get(c.Esp);
+        if (cell && d.get(cell + 32) == 3) {
+          U id = d.get(cell + 36);
+          if (id == 35 || id == 36) {
+            missileDraws++;
+            trace << "{\"type\":\"event\",\"kind\":\"ORIGINAL_MISSILE_SUBMISSION\",\"elapsed_ms\":"
+                  << GetTickCount64() - started << ",\"render_attempt\":" << frameStarts
+                  << ",\"screen_x\":" << d.get<int>(c.Esp + 4)
+                  << ",\"screen_y\":" << d.get<int>(c.Esp + 8);
+            cellData(d, cell, trace);
+            trace << "}\n" << std::flush;
+          }
+        }
+        missileReturn = address + 5;
+        missileThread = d.event.dwThreadId;
+        d.arm(missileReturn);
+        d.resume(); continue;
+      }
       if (atFrameReturn) {
         trace << "{\"type\":\"event\",\"kind\":\"ORIGINAL_D2GFX_FRAME_RETURN\",\"elapsed_ms\":"
               << (GetTickCount64() - started) << ",\"start_draw_result\":" << c.Eax
@@ -304,6 +348,8 @@ int wmain(int argc, wchar_t** argv) {
           << "\",\"events\":" << calls
           << ",\"texture_calls\":" << textureCalls
           << ",\"texture_call_limit\":" << MAX_TEXTURE_CALLS
+          << ",\"missile_path_calls\":" << missilePathCalls
+          << ",\"missile_submissions\":" << missileDraws
           << ",\"candidate_count\":82"
           << ",\"detached\":" << (d.detached ? "true" : "false")
           << ",\"cleanup_confirmed\":" << (cleaned ? "true" : "false")

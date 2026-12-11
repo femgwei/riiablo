@@ -8,12 +8,17 @@ import com.badlogic.gdx.math.Vector2;
 import com.google.flatbuffers.FlatBufferBuilder;
 import com.riiablo.Riiablo;
 import com.riiablo.RiiabloTest;
+import com.riiablo.attributes.Attributes;
+import com.riiablo.attributes.Stat;
 import com.riiablo.codec.COF;
 import com.riiablo.engine.Engine;
 import com.riiablo.engine.SimulationClock;
 import com.riiablo.engine.server.component.AnimData;
+import com.riiablo.engine.server.component.AttributesWrapper;
 import com.riiablo.engine.server.component.CofReference;
 import com.riiablo.engine.server.component.Leap;
+import com.riiablo.engine.server.component.Monster;
+import com.riiablo.engine.server.component.Player;
 import com.riiablo.engine.server.component.Position;
 import com.riiablo.engine.server.component.Sequence;
 import com.riiablo.engine.server.component.serializer.CofReferenceSerializer;
@@ -29,52 +34,75 @@ import net.mostlyoriginal.api.system.core.PassiveSystem;
 import org.junit.jupiter.api.Test;
 
 class PlayerLeapPresentationTest extends RiiabloTest {
-  @Test void actualCastKeepsTakeoffAtOriginAndFinishesBothSkills() {
-    for (int skill : new int[] {132, 143}) for (int distance : new int[] {1, 6}) {
-      Probe probe = new Probe();
-      NoopFactory factory = new NoopFactory();
-      World world = new World(new WorldConfigurationBuilder().with(new EventSystem(),
-          new Actioneer(), new Pathfinder(), new LeapSystem(), new CofManager(),
-          new SequenceHandler(), new AnimStepper(), probe, factory).build()
-          .register("factory", factory).register("map", org.mockito.Mockito.mock(com.riiablo.map.Map.class)));
-      try {
-        int id = world.create();
-        world.getMapper(com.riiablo.engine.server.component.Class.class).create(id).type =
-            com.riiablo.engine.server.component.Class.Type.PLR;
-        Position position = world.getMapper(Position.class).create(id);
-        position.position.set(10, 10);
-        world.getMapper(com.riiablo.engine.server.component.Angle.class).create(id);
-        world.getMapper(com.riiablo.engine.server.component.Velocity.class).create(id);
-        world.getMapper(com.riiablo.engine.server.component.MovementModes.class).create(id)
-            .set(Engine.Player.MODE_NU, Engine.Player.MODE_WL, Engine.Player.MODE_RN);
-        world.getMapper(CofReference.class).create(id).set("BA", Engine.Player.MODE_NU);
-        AnimData animation = world.getMapper(AnimData.class).create(id);
-        animation.numFrames = 15 << 8; animation.speed = 256;
-        world.getSystem(Actioneer.class).cast(id, skill, -1, new Vector2(10 + distance, 10));
-        assertTrue(world.getMapper(Sequence.class).get(id).nativeLeap);
-        world.setDelta(SimulationClock.STEP_SECONDS);
+  @Test void actualCastsKeepTakeoffAtOriginAndSwingOnlyIfThereIsALandingTarget() {
+    assertCast(132, 1, false);
+    assertCast(132, 8, false);
+    assertCast(143, 1, false);
+    assertCast(143, 8, false);
+    assertCast(143, 8, true);
+  }
+
+  private void assertCast(int skill, int distance, boolean nearbyTarget) {
+    Probe probe = new Probe();
+    NoopFactory factory = new NoopFactory();
+    World world = new World(new WorldConfigurationBuilder().with(new EventSystem(),
+        new Actioneer(), new Pathfinder(), new LeapSystem(), new CofManager(),
+        new SequenceHandler(), new AnimStepper(), probe, factory).build()
+        .register("factory", factory).register("map", org.mockito.Mockito.mock(com.riiablo.map.Map.class)));
+    try {
+      int id = world.create();
+      world.getMapper(com.riiablo.engine.server.component.Class.class).create(id).type =
+          com.riiablo.engine.server.component.Class.Type.PLR;
+      world.getMapper(Player.class).create(id);
+      Position position = world.getMapper(Position.class).create(id);
+      position.position.set(10, 10);
+      world.getMapper(com.riiablo.engine.server.component.Angle.class).create(id);
+      world.getMapper(com.riiablo.engine.server.component.Velocity.class).create(id);
+      world.getMapper(com.riiablo.engine.server.component.MovementModes.class).create(id)
+          .set(Engine.Player.MODE_NU, Engine.Player.MODE_WL, Engine.Player.MODE_RN);
+      CofReference cof = world.getMapper(CofReference.class).create(id).set("BA", Engine.Player.MODE_NU);
+      AnimData animation = world.getMapper(AnimData.class).create(id);
+      animation.numFrames = 15 << 8;
+      animation.speed = 256;
+      if (nearbyTarget) {
+        int target = world.create();
+        world.getMapper(Monster.class).create(target);
+        world.getMapper(Position.class).create(target).position.set(10 + distance, 11);
+        Attributes attrs = Attributes.obtainStandard();
+        attrs.base().put(Stat.hitpoints, 20f);
+        attrs.reset();
+        world.getMapper(AttributesWrapper.class).create(target).attrs = attrs;
+      }
+      world.getSystem(Actioneer.class).cast(id, skill, -1, new Vector2(10 + distance, 10));
+      assertTrue(world.getMapper(Sequence.class).get(id).nativeLeap);
+      world.setDelta(SimulationClock.STEP_SECONDS);
+      world.process();
+      assertEquals(Engine.Player.MODE_S1, cof.mode);
+      assertEquals(10f, position.position.x, .001f);
+      boolean landed = false;
+      boolean attackTail = false;
+      for (int tick = 0; tick < 65; tick++) {
         world.process();
-        assertEquals(Engine.Player.MODE_S1, world.getMapper(CofReference.class).get(id).mode);
-        assertEquals(10f, position.position.x, .001f);
-        boolean landed = false;
-        for (int tick = 0; tick < 65; tick++) {
-          world.process();
-          if (!landed && !world.getMapper(Leap.class).has(id)) {
-            landed = true;
-            assertEquals(11, world.getMapper(CofReference.class).get(id).sequenceFrame,
-                "even a short flight must enter the landing frame on arrival");
-          }
+        if (!attackTail && cof.mode == Engine.Player.MODE_A1) {
+          attackTail = true;
+          assertEquals(5, cof.sequenceFrame, "HTH A1 tail begins at source frame 5");
         }
-        assertTrue(landed);
-        assertEquals(new Vector2(10 + distance, 10), position.position);
-        assertEquals(1, probe.landings);
-        assertEquals(skill == 143 ? 1 : 0, probe.strikes);
-        assertFalse(world.getMapper(Sequence.class).has(id));
-        assertFalse(world.getMapper(com.riiablo.engine.server.component.Casting.class).has(id));
-        assertEquals(Engine.Player.MODE_NU, world.getMapper(CofReference.class).get(id).mode);
-        assertEquals(-1, world.getMapper(CofReference.class).get(id).sequenceFrame);
-      } finally { world.dispose(); }
-    }
+        if (!landed && !world.getMapper(Leap.class).has(id)) {
+          landed = true;
+          assertEquals(distance == 1 ? 11 : 12, cof.sequenceFrame,
+              "the shortest hop presents frame 11 once, a held hop resumes at 12");
+        }
+      }
+      assertTrue(landed);
+      assertEquals(new Vector2(10 + distance, 10), position.position);
+      assertEquals(1, probe.landings);
+      assertEquals(nearbyTarget, attackTail);
+      assertEquals(nearbyTarget ? 1 : 0, probe.strikes);
+      assertFalse(world.getMapper(Sequence.class).has(id));
+      assertFalse(world.getMapper(com.riiablo.engine.server.component.Casting.class).has(id));
+      assertEquals(Engine.Player.MODE_NU, cof.mode);
+      assertEquals(-1, cof.sequenceFrame);
+    } finally { world.dispose(); }
   }
 
   @Test void playerSkillsSelectRealS1AndWeaponDependentLandingTail() {
@@ -96,7 +124,16 @@ class PlayerLeapPresentationTest extends RiiabloTest {
     assertEquals(27, NativePlayerLeapSequence.frameCount(true, Engine.WEAPON_STF));
   }
 
-  @Test void takeoffStaysAtStartFlightHoldsS1ThenLandsOnceAndPlaysA1Tail() {
+  @Test void leapAttackUsesNativeWeaponSpecificStrikePoint() {
+    assertEquals(16, NativePlayerLeapSequence.attackPoint(Engine.WEAPON_HTH));
+    assertEquals(17, NativePlayerLeapSequence.attackPoint(Engine.WEAPON_BOW));
+    assertEquals(17, NativePlayerLeapSequence.attackPoint(Engine.WEAPON_1HT));
+    assertEquals(17, NativePlayerLeapSequence.attackPoint(Engine.WEAPON_STF));
+    assertEquals(18, NativePlayerLeapSequence.attackPoint(Engine.WEAPON_1HS));
+    assertEquals(18, NativePlayerLeapSequence.attackPoint(Engine.WEAPON_XBW));
+  }
+
+  @Test void takeoffStaysAtStartFlightHoldsS1Frame11ThenLandsOnce() {
     Probe probe = new Probe();
     World world = new World(new WorldConfigurationBuilder().with(new EventSystem(),
         new LeapSystem(), new CofManager(), new AnimStepper(), probe).build());
@@ -111,7 +148,7 @@ class PlayerLeapPresentationTest extends RiiabloTest {
       data.speed = 256;
       Sequence sequence = world.getMapper(Sequence.class).create(id)
           .sequence(Engine.Player.MODE_S1, Engine.Player.MODE_NU);
-      sequence.nativeLeap = sequence.nativeLeapAttack = sequence.started = true;
+      sequence.nativeLeap = sequence.started = true;
       sequence.nativeLeapWeaponClass = Engine.WEAPON_1HS;
       world.getMapper(Leap.class).create(id).set(
           position.position, new Vector2(8, 3), .6f, -1);
@@ -124,19 +161,17 @@ class PlayerLeapPresentationTest extends RiiabloTest {
       assertTrue(position.position.x > 2 && position.position.x < 8);
       for (int i = 0; i < 8; i++) world.process();
       assertTrue(world.getMapper(Leap.class).has(id));
-      assertEquals(10, sequence.nativeLeapPoint);
-      assertEquals(10 << 8, data.frame);
-      assertEquals(10, cof.sequenceFrame);
+      assertEquals(11, sequence.nativeLeapPoint);
+      assertEquals(11 << 8, data.frame);
+      assertEquals(11, cof.sequenceFrame);
       assertEquals(0, probe.landings);
       while (world.getMapper(Leap.class).has(id)) world.process();
       assertEquals(8f, position.position.x, .001f);
       assertEquals(1, probe.landings);
-      assertEquals(11, sequence.nativeLeapPoint);
-      for (int i = 0; i < 4; i++) world.process();
-      assertEquals(Engine.Player.MODE_A1, cof.mode);
-      assertEquals(6, cof.sequenceFrame, "native 1HS attack tail starts at A1 frame 6");
-      for (int i = 0; i < 13; i++) world.process();
-      assertEquals(1, probe.strikes);
+      assertEquals(12, sequence.nativeLeapPoint);
+      for (int i = 0; i < 3; i++) world.process();
+      assertEquals(Engine.Player.MODE_S1, cof.mode);
+      assertEquals(0, probe.strikes);
       assertEquals(1, probe.finishes);
       assertEquals(1, probe.landings);
       assertEquals(-1, cof.sequenceFrame);

@@ -16,6 +16,7 @@ import java.util.IdentityHashMap;
 /** Production non-missile request/continuation/tick bridge for resolved native monsters.
  * Unknown precision, topology or skill-owned motion stays with its existing owner. */
 public final class NativePathRuntime implements D2PathTick.Effects {
+  private static final int KNOCKBACK_VELOCITY = 4096;
   private final World world;
   private final int id;
   private final Map map;
@@ -116,6 +117,11 @@ public final class NativePathRuntime implements D2PathTick.Effects {
       runtime.publishCache();
       return false;
     }
+    if (type == 8) {
+      runtime.targetId = Engine.INVALID_ENTITY;
+      runtime.targetToken = null;
+      runtime.target = null;
+    }
     world.getMapper(Running.class).remove(id);
     Pathfind path = world.getMapper(Pathfind.class).create(id);
     runtime.project(path);
@@ -152,9 +158,10 @@ public final class NativePathRuntime implements D2PathTick.Effects {
     if (gridChanged()) rebuildRooms();
     if (room == null) { stop(); return; }
     collision.refreshNow();
-    result.velocity = result.path.pathType == 8 || result.path.pathType == 11
-        ? 256 : velocity.nativeMonsterVelocity();
-    observeTarget();
+    boolean knockback = result.path.pathType == 8 || result.path.pathType == 11;
+    result.velocity = knockback ? KNOCKBACK_VELOCITY : velocity.nativeMonsterVelocity();
+    // Server knockback resolves the attacker to a fixed destination during search.
+    if (!knockback) observeTarget();
     Position position = world.getMapper(Position.class).get(id);
     float oldX = position.position.x, oldY = position.position.y;
     boolean active = D2PathTick.advance(tick,1024,this);

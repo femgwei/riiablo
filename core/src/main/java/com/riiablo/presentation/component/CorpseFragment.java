@@ -7,4 +7,5 @@ import com.artemis.annotations.Transient;
 @Transient
 public class CorpseFragment extends Component {
   public double time;
+  public int lifetimeFrames;
 }

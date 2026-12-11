@@ -61,6 +61,15 @@ public class SequenceHandler extends IteratingSystem {
           anim == null ? -1 : anim.numFrames, shrine.activated, shrine.currentMode);
     }
     Casting casting = mCasting.get(event.entityId);
+    if (sequence.mode1 == com.riiablo.engine.Engine.Monster.MODE_KNOCKBACK
+        && mMonster.has(event.entityId)) {
+      Pathfinder pathfinder = world.getSystem(Pathfinder.class);
+      if (pathfinder != null) pathfinder.findPath(event.entityId, null);
+      sequence.sequence(com.riiablo.engine.Engine.Monster.MODE_GH,
+          com.riiablo.engine.Engine.Monster.MODE_NU).started = true;
+      cofs.setMode(event.entityId, sequence.mode1, true);
+      return;
+    }
     if (casting != null && casting.dragonTalonInitialized
         && casting.dragonTalonRemainingKicks > 0
         && casting.dragonTalonKickProcessed) {
@@ -228,6 +237,15 @@ public class SequenceHandler extends IteratingSystem {
     }
     if (sequence.nativeArcticBlast) {
       mAnimData.get(entityId).override = 256;
+      return;
+    }
+    if (sequence.doubleSwing || sequence.doubleThrow) {
+      if (!sequenceWasStarted) {
+        int bonus = casting.skillId != com.riiablo.engine.server.skill.SkillId.DOUBLE_SWING
+            ? 0 : com.riiablo.engine.server.skill.SkillFormula.evaluate(
+            files().skills.get(casting.skillId).calc3, files().skills.get(casting.skillId), 1);
+        sequence.doubleSwingSpeed = playerAttackAnimationSpeed(entityId, 256, 30 - bonus, true);
+      }
       return;
     }
     if (sequence.nativeJab) {
@@ -563,6 +581,11 @@ public class SequenceHandler extends IteratingSystem {
    */
   private int playerAttackAnimationSpeed(int entityId, int baseSpeed,
       int sequencePenalty) {
+    return playerAttackAnimationSpeed(entityId, baseSpeed, sequencePenalty, false);
+  }
+
+  private int playerAttackAnimationSpeed(int entityId, int baseSpeed,
+      int sequencePenalty, boolean dualWield) {
     // Mirrors D2Common's UNITS_UpdateAttackAnimRateAndVelocity:
     // nRate = effective IAS + STAT_ATTACKRATE - 30 (SEQUENCE), clamped to
     // [15,175], then multiplied by the animation table's base speed.
@@ -600,6 +623,12 @@ public class SequenceHandler extends IteratingSystem {
         if (weapon.base instanceof Weapons.Entry) {
           int weaponAttackRate = itemStatInt(weapon, Stat.attackrate,
               -((Weapons.Entry) weapon.base).speed);
+          Item offHand = dualWield
+              ? mPlayer.get(entityId).data.getItems().getEquipped(BodyLoc.LARM) : null;
+          if (offHand != null && offHand.base instanceof Weapons.Entry) {
+            int offHandRate = itemStatInt(offHand, Stat.attackrate, -((Weapons.Entry) offHand.base).speed);
+            weaponAttackRate = (weaponAttackRate + offHandRate) / 2;
+          }
           attackRate += weaponAttackRate;
         }
         StatRef ias = !aggregateIas && weapon.attrs != null

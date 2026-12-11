@@ -14,6 +14,19 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class NativePathRuntimeTest {
+  @Test void serverKnockbackDoesNotFollowTheAttackerAfterThePathIsBuilt() {
+    try (Fixture f = new Fixture()) {
+      int victim = f.monster(30, 30);
+      int attacker = f.monster(28, 28);
+      assertTrue(f.finder.findNativeKnockbackServer(victim, attacker, 5));
+      f.position(attacker).initializeNativeCell(32, 28);
+      for (int tick = 0; tick < 5; tick++) f.world.process();
+      assertEquals(D2PathStep.toFp16Center(33), f.position(victim).nativePrecisionX());
+      assertEquals(D2PathStep.toFp16Center(33), f.position(victim).nativePrecisionY());
+      assertNull(f.path(victim));
+    }
+  }
+
   @Test void recordedArcherRoundTripAlsoMatchesThroughProductionMovement() {
     // Translate original (4541,5642)/(4523,5642) into the test room.
     // Terrain is deliberately clear; original collision export is incomplete.

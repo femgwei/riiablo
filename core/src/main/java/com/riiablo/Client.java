@@ -462,7 +462,113 @@ public class Client extends Game {
 
     bindCvars();
 
-    if (Boolean.getBoolean("riiablo.offscreen-whirlwind-animation")) {
+    if (Boolean.getBoolean("riiablo.offscreen-barbarian-whirlwind")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-whirlwind"), false,
+          com.riiablo.engine.server.skill.SkillId.WHIRLWIND));
+    } else if (Boolean.getBoolean("riiablo.offscreen-paladin-fist-of-heavens")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/paladin-fist-of-heavens"), false,
+          com.riiablo.engine.server.skill.SkillId.FIST_OF_THE_HEAVENS));
+    } else if (Boolean.getBoolean("riiablo.offscreen-paladin-blessed-hammer")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/paladin-blessed-hammer"), false,
+          com.riiablo.engine.server.skill.SkillId.BLESSED_HAMMER));
+    } else if (Boolean.getBoolean("riiablo.offscreen-paladin-holy-bolt")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/paladin-holy-bolt"), false,
+          com.riiablo.engine.server.skill.SkillId.HOLY_BOLT));
+    } else if (Boolean.getBoolean("riiablo.offscreen-paladin-holy-shield")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/paladin-holy-shield"), false,
+          com.riiablo.engine.server.skill.SkillId.HOLY_SHIELD));
+    } else if (Boolean.getBoolean("riiablo.offscreen-paladin-conversion")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/paladin-conversion"), false,
+          com.riiablo.engine.server.skill.SkillId.CONVERSION));
+    } else if (Boolean.getBoolean("riiablo.offscreen-paladin-vengeance")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/paladin-vengeance"), false,
+          com.riiablo.engine.server.skill.SkillId.VENGEANCE));
+    } else if (Boolean.getBoolean("riiablo.offscreen-paladin-sacrifice")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/paladin-sacrifice"), false,
+          com.riiablo.engine.server.skill.SkillId.SACRIFICE));
+    } else if (Boolean.getBoolean("riiablo.offscreen-paladin-zeal")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/paladin-zeal"), false,
+          com.riiablo.engine.server.skill.SkillId.ZEAL));
+    } else if (Boolean.getBoolean("riiablo.offscreen-paladin-smite")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/paladin-smite"), false,
+          com.riiablo.engine.server.skill.SkillId.SMITE));
+    } else if (Boolean.getBoolean("riiablo.offscreen-paladin-charge")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/paladin-charge"), false,
+          com.riiablo.engine.server.skill.SkillId.CHARGE));
+    } else if (Boolean.getBoolean("riiablo.offscreen-barbarian-frenzy")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-frenzy"), false,
+          com.riiablo.engine.server.skill.SkillId.FRENZY));
+    } else if (Boolean.getBoolean("riiablo.offscreen-barbarian-double-throw")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-double-throw"), false,
+          com.riiablo.engine.server.skill.SkillId.DOUBLE_THROW));
+    } else if (Boolean.getBoolean("riiablo.offscreen-barbarian-double-swing")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-double-swing"), false,
+          com.riiablo.engine.server.skill.SkillId.DOUBLE_SWING));
+    } else if (Boolean.getBoolean("riiablo.offscreen-barbarian-berserk")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-berserk"), false,
+          com.riiablo.engine.server.skill.SkillId.BERSERK));
+    } else if (Boolean.getBoolean("riiablo.offscreen-barbarian-concentrate")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-concentrate"), false,
+          com.riiablo.engine.server.skill.SkillId.CONCENTRATE));
+    } else if (Boolean.getBoolean("riiablo.offscreen-barbarian-stun")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-stun"), false,
+          com.riiablo.engine.server.skill.SkillId.STUN));
+    } else if (Boolean.getBoolean("riiablo.offscreen-barbarian-bash")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-bash"), false,
+          com.riiablo.engine.server.skill.SkillId.BASH));
+    } else if (Boolean.getBoolean("riiablo.offscreen-barbarian-find-item")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-find-item"), false,
+          com.riiablo.engine.server.skill.SkillId.FIND_ITEM));
+    } else if (Boolean.getBoolean("riiablo.offscreen-barbarian-find-potion")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-find-potion"), false,
+          com.riiablo.engine.server.skill.SkillId.FIND_POTION));
+    } else if (Boolean.getBoolean("riiablo.offscreen-barbarian-grim-ward")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-grim-ward"), false,
+          com.riiablo.engine.server.skill.SkillId.GRIM_WARD));
+    } else if (Boolean.getBoolean("riiablo.offscreen-barbarian-howl")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-howl"), false,
+          com.riiablo.engine.server.skill.SkillId.HOWL));
+    } else if (Boolean.getBoolean("riiablo.offscreen-barbarian-war-cry")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-war-cry"), false,
+          com.riiablo.engine.server.skill.SkillId.WAR_CRY));
+    } else if (Boolean.getBoolean("riiablo.offscreen-barbarian-battle-cry")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-battle-cry"), false,
+          com.riiablo.engine.server.skill.SkillId.BATTLE_CRY));
+    } else if (Boolean.getBoolean("riiablo.offscreen-barbarian-taunt")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-taunt"), false,
+          com.riiablo.engine.server.skill.SkillId.TAUNT));
+    } else if (Boolean.getBoolean("riiablo.offscreen-barbarian-buffs")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/barbarian-buffs"), true));
+    } else if (Boolean.getBoolean("riiablo.offscreen-leap-animation")) {
+      setScreen(new com.riiablo.screen.OffscreenLeapAnimationScreen(
+          System.getProperty("riiablo.offscreen-output", "build/visual-tests/leap-animation")));
+    } else if (Boolean.getBoolean("riiablo.offscreen-whirlwind-animation")) {
       setScreen(new com.riiablo.screen.OffscreenWhirlwindAnimationScreen(
           System.getProperty("riiablo.offscreen-output", "build/visual-tests/whirlwind-animation")));
     } else if (Boolean.getBoolean("riiablo.offscreen-block-render")) {

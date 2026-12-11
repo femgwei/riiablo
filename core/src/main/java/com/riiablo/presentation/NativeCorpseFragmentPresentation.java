@@ -79,6 +79,7 @@ final class NativeCorpseFragmentPresentation {
     if (steps > 0) NativePoisonMissileMotion.advance(position, velocity, steps);
     missile.nativeFrame = age;
     if (age >= landing) velocity.setZero();
-    return age >= RESIDUE_BUDGET_FRAMES;
+    int lifetime = fragment.lifetimeFrames > 0 ? fragment.lifetimeFrames : RESIDUE_BUDGET_FRAMES;
+    return age >= lifetime;
   }
 }

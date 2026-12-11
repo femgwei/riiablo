@@ -81,6 +81,12 @@ public class MissileImpactPresentationSystem extends IteratingSystem {
         world.getSystem(ReferenceElementalPresentationSystem.class);
     if (referenceElemental != null && referenceElemental.ownsPresentation(entityId)) return;
     Missile visual = mMissile.get(entityId);
+    if (!visual.presentationOnly && visual.missile != null
+        && visual.missile.pSrvHitFunc == 26 && visual.missile.pCltHitFunc == 29
+        && !visual.clientFlightInitialized) {
+      visual.clientFlightInitialized = true;
+      createGrimWardResidue(visual, mPosition.get(entityId).position);
+    }
     if (mCorpseFragment.has(entityId)) {
       if (NativeCorpseFragmentPresentation.advance(visual, mCorpseFragment.get(entityId),
           mPosition.get(entityId), mVelocity.get(entityId).velocity, world.delta)) world.delete(entityId);
@@ -203,6 +209,29 @@ public class MissileImpactPresentationSystem extends IteratingSystem {
         && animation.animation.isFinished()) {
       processClientHitFunction(visual, mPosition.get(entityId).position);
       world.delete(entityId);
+    }
+  }
+
+  private void createGrimWardResidue(Missile ward, Vector2 position) {
+    Missiles.Entry row = clientContext.files().Missiles.get("corpseexplosion");
+    if (row == null) return;
+    int id = factory instanceof ClientEntityFactory
+        ? ((ClientEntityFactory) factory).createMissilePresentation(row, Vector2.Zero, new Vector2(position))
+        : factory.createMissile(row, Vector2.Zero, new Vector2(position), -1);
+    if (id < 0 || !mMissile.has(id)) return;
+    Missile residue = mMissile.get(id);
+    residue.authoritative = false;
+    residue.presentationOnly = true;
+    residue.skillId = SkillId.GRIM_WARD;
+    mVelocity.get(id).velocity.setZero();
+    // Retail keeps the terminal sprite beside the ward throughout the sample.
+    // Bound local cleanup by the ward lifetime until the retail removal is captured.
+    com.riiablo.codec.excel.Skills.Entry skill = clientContext.files().skills.get(SkillId.GRIM_WARD);
+    if (skill != null) {
+      mCorpseFragment.create(id).lifetimeFrames = ward.missile.Range
+          + Math.max(row.AnimLen, SkillFormula.evaluate(skill.calc1, skill, Math.max(1, ward.damageLevel)));
+    } else {
+      mCorpseFragment.create(id);
     }
   }
 

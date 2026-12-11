@@ -25,6 +25,19 @@ public class Sequence extends Component {
   public int nativeLeapPoint;
   public byte nativeLeapWeaponClass;
 
+  /** Point in the player Charge run and strike sequence. */
+  public int nativeChargePoint;
+  public boolean playerSmite;
+  public boolean playerZeal;
+  public boolean playerSacrifice;
+  public boolean playerVengeance;
+  public boolean playerConversion;
+  public boolean playerHolyShield;
+  public boolean playerHolyBolt;
+  public boolean playerBlessedHammer;
+  public boolean playerFistOfHeavens;
+  public boolean holyShieldApplied;
+
   /** MonSeq seq_mummyres: SC points 0..15, missile action on point 13. */
   public boolean nativeMummy;
   public int nativeMummyFrame;
@@ -57,6 +70,10 @@ public class Sequence extends Component {
   public int nativeJabFrame;
   public int nativeJabFrameCount;
   public int nativeJabSpeed;
+  public boolean doubleSwing;
+  public boolean doubleThrow;
+  public int doubleSwingCursor;
+  public int doubleSwingSpeed;
 
   public Sequence sequence(byte mode1, byte mode2) {
     nativeMonster = null;
@@ -70,6 +87,17 @@ public class Sequence extends Component {
     nativeLeapAttack = false;
     nativeLeapPoint = 0;
     nativeLeapWeaponClass = 0;
+    nativeChargePoint = 0;
+    playerSmite = false;
+    playerZeal = false;
+    playerSacrifice = false;
+    playerVengeance = false;
+    playerConversion = false;
+    playerHolyShield = false;
+    playerHolyBolt = false;
+    playerBlessedHammer = false;
+    playerFistOfHeavens = false;
+    holyShieldApplied = false;
     nativeMummy = false;
     nativeMummyFrame = 0;
     nativeDeathMaul = false;
@@ -89,6 +117,10 @@ public class Sequence extends Component {
     nativeJabFrame = 0;
     nativeJabFrameCount = 0;
     nativeJabSpeed = 256;
+    doubleSwing = false;
+    doubleThrow = false;
+    doubleSwingCursor = 0;
+    doubleSwingSpeed = 0;
     return this;
   }
 

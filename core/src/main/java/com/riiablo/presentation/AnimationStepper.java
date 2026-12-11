@@ -100,7 +100,8 @@ public class AnimationStepper extends IntervalIteratingSystem {
           return;
         }
       }
-      wrapper.animation.update(SimulationClock.STEP_SECONDS);
+      if (mItem.has(entityId)) wrapper.animation.updateNativeFrames(1);
+      else wrapper.animation.update(SimulationClock.STEP_SECONDS);
       return;
     }
 

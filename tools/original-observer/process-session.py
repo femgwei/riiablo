@@ -32,6 +32,40 @@ HASHES = dict(live.EXPECTED, **{
     "D2Win.dll": "9d47815916fc7082ef86fc50705331e3f59d1ffe19e46217ac0551f7d9ee6066",
     "D2Gfx.dll": "b4247efe73169b66fe95c8cc3d085b9646e8fbf171688fee6b69799f791e56b8",
 })
+BARBARIAN_TARGET_PROFILES = {
+    "paladin_fist_of_heavens_fixture": ("CXPalFist", "fist-of-heavens"),
+    "paladin_holy_bolt_fixture": ("CXPalBolt", "holy-bolt"),
+    "paladin_charge_fixture": ("CXPalCharge", "charge"),
+    "paladin_smite_fixture": ("CXPalSmite", "smite"),
+    "paladin_zeal_fixture": ("CXPalZeal", "zeal"),
+    "paladin_sacrifice_fixture": ("CXPalSac", "sacrifice"),
+    "paladin_vengeance_fixture": ("CXPalVeng", "vengeance"),
+    "paladin_conversion_fixture": ("CXPalConv", "conversion"),
+    "barbarian_frenzy_fixture": ("CXBarbFrenzy", "frenzy"),
+    "barbarian_double_throw_fixture": ("CXBarbThrow", "double-throw"),
+    "barbarian_double_swing_fixture": ("CXBarbSwing", "double-swing"),
+    "barbarian_berserk_fixture": ("CXBarbBerserk", "berserk"),
+    "barbarian_concentrate_fixture": ("CXBarbConc", "concentrate"),
+    "barbarian_stun_fixture": ("CXBarbStun", "stun"),
+    "barbarian_bash_fixture": ("CXBarbBash", "bash"),
+    "barbarian_taunt_fixture": ("CXBarbTaunt", "taunt"),
+    "barbarian_battle_cry_fixture": ("CXBarbCry", "battle-cry"),
+    "barbarian_war_cry_fixture": ("CXBarbWarCry", "war-cry"),
+    "barbarian_howl_fixture": ("CXBarbHowl", "howl"),
+}
+BARBARIAN_CORPSE_PROFILES = {
+    "barbarian_grim_ward_fixture": ("CXBarbWard", "grim-ward"),
+    "barbarian_find_potion_fixture": ("CXBarbPotion", "find-potion"),
+    "barbarian_find_item_fixture": ("CXBarbItem", "find-item"),
+}
+
+
+def barbarian_target_profile(scenario):
+    return next((profile for key, profile in BARBARIAN_TARGET_PROFILES.items() if scenario.get(key)), None)
+
+
+def barbarian_corpse_profile(scenario):
+    return next((profile for key, profile in BARBARIAN_CORPSE_PROFILES.items() if scenario.get(key)), None)
 
 
 def write_json(path, value):
@@ -288,7 +322,7 @@ def run(args):
                     target=list(target_pos), camera=list(camera),
                     client=[client.right, client.bottom], click=[int(tx), int(ty)])
 
-    def post_skill_ground(window, state, visible_client_size=None):
+    def post_skill_ground(window, state, visible_client_size=None, leap_skill=None):
         """Post one right-click on a visible ground point near the player.
 
         Whirlwind is a ground-targeted client skill. Requiring a loaded,
@@ -313,8 +347,27 @@ def run(args):
                 raise ValueError("corpse target requested but preparation identity is missing")
             identity = json.loads(identity_path.read_text(encoding="utf8"))
             target_position = (identity["corpse_x"], identity["corpse_y"])
+            if barbarian_corpse_profile(command["scenario"]):
+                matches = [unit for unit in state["scene"].get("loaded_units", [])
+                           if unit.get("type") == 1 and unit.get("unit_id") == identity["corpse_id"]
+                           and unit.get("mode") == 12 and unit.get("class_id") == identity["corpse_class"]
+                           and (unit.get("position") or {}).get("x") == target_position[0]
+                           and (unit.get("position") or {}).get("y") == target_position[1]]
+                if len(matches) != 1:
+                    raise ValueError("Barbarian corpse skill requires the prepared corpse in the client scene")
+                action["verified_corpse"] = matches[0]
         selected_monster = None
-        if command.get("scenario", {}).get("target_nearby_monster"):
+        scenario = command.get("scenario", {})
+        leap_fixture = scenario.get("leap_fixture")
+        if leap_skill == 143:
+            from monster_target import select_visible_monster
+            try:
+                selected_monster, target_position = select_visible_monster(
+                    state["scene"], target_position, project, client.right, client.bottom)
+            except ValueError:
+                pass  # Ground casting is a separate, useful no-target case.
+        target_profile = barbarian_target_profile(scenario)
+        if scenario.get("target_nearby_monster") or target_profile:
             from monster_target import select_visible_monster
             required_id = None
             if command.get("scenario", {}).get("prepare_teeth_target"):
@@ -325,14 +378,23 @@ def run(args):
                 identity_path = args.output / (path.stem + "-artifacts") / "necromancer-target" / "identity.json"
                 identity = json.loads(identity_path.read_text(encoding="utf8"))
                 required_id = identity["target_id"]
+            elif target_profile:
+                folder = target_profile[1] + "-target"
+                identity_path = args.output / (path.stem + "-artifacts") / folder / "identity.json"
+                required_id = json.loads(identity_path.read_text(encoding="utf8"))["target_id"]
             elif command.get("scenario", {}).get("reuse_prepared_target"):
                 if pinned_target_id is None:
                     raise ValueError("no prepared Necromancer target is pinned for reuse")
                 required_id = pinned_target_id
             selected_monster, target_position = select_visible_monster(
                 state["scene"], target_position, project, client.right, client.bottom, required_id)
+        if (leap_fixture or scenario.get("barbarian_whirlwind_fixture")) and selected_monster is None:
+            # Use a different world tile, large enough to resolve flight.
+            target_position = (target_position[0] + 8, target_position[1])
         px, py = project(target_position)
-        if selected_monster is not None or command.get("scenario", {}).get("target_corpse"):
+        if barbarian_corpse_profile(scenario):
+            py += 8  # Corpse D2Gfx anchor includes the unit's foot offset.
+        if leap_fixture or scenario.get("barbarian_whirlwind_fixture") or selected_monster is not None or scenario.get("target_corpse"):
             tx, ty = int(px), int(py)
         else:
             tx, ty = int(px + 48), int(py + 24)
@@ -927,6 +989,8 @@ def run(args):
                                 action["foreground_at_render_setup"] = win.foreground()
                                 action["target_hwnd"] = game_window["hwnd"]
                                 game_window = resume_game_window()
+                        target_profile = barbarian_target_profile(command.get("scenario", {}))
+                        corpse_profile = barbarian_corpse_profile(command.get("scenario", {}))
                         if collector_op == "native_net_trace":
                             if state["player"].get("status") != "player":
                                 raise ValueError("D2Net trace requires an existing player scene")
@@ -934,24 +998,36 @@ def run(args):
                             if state["player"].get("name") not in ("aaa", "MapWalk", "Census", "CensusB", "CensusSorc") or state["scene"].get("status") != "scene":
                                 raise ValueError("native_server_population requires the MapWalk/aaa/Census scene")
                         else:
-                            expected_names = ({"CXBarb", "CXBarbWW"} if state["player"].get("class_id") == 4
+                            expected_names = ({corpse_profile[0]} if corpse_profile else {target_profile[0]} if target_profile
+                                              else {"CXPalShield"} if command.get("scenario", {}).get("paladin_holy_shield_fixture")
+                                              else {"CXPalHammer"} if command.get("scenario", {}).get("paladin_blessed_hammer_fixture")
+                                              else {"CXBarbBuff"} if command.get("scenario", {}).get("barbarian_buff_fixture")
+                                              else {"CXBarbLeap"} if command.get("scenario", {}).get("leap_fixture")
+                                              else {"CXBarbSpin"} if command.get("scenario", {}).get("barbarian_whirlwind_fixture")
+                                              else {"CXBarb", "CXBarbWW"} if state["player"].get("class_id") == 4
                                               else ({"CXNecro"} if state["player"].get("class_id") == 2 else {"CXSorc"}))
                             if state["player"].get("name") not in expected_names or state["scene"].get("level_id") != 2:
                                 raise ValueError("Requires existing test character in Blood Moor")
                         artifacts = args.output / (path.stem + "-artifacts")
                         artifacts.mkdir()
-                        if (command.get("scenario", {}).get("prepare_bone_armor_attacker")
+                        if (target_profile or command.get("scenario", {}).get("prepare_bone_armor_attacker")
                                 or command.get("scenario", {}).get("prepare_teeth_target")
                                 or command.get("scenario", {}).get("prepare_necromancer_target")):
                             necromancer_target = bool(command.get("scenario", {}).get("prepare_necromancer_target"))
                             teeth_target = bool(command.get("scenario", {}).get("prepare_teeth_target"))
-                            target_preparation = necromancer_target or teeth_target
+                            target_preparation = target_profile or necromancer_target or teeth_target
                             prep_name = "d2game_teeth_target" if target_preparation else "d2game_bone_armor_attacker"
-                            prep_key = "necromancer_target" if necromancer_target else ("teeth_target" if teeth_target else "bone_armor_attacker")
-                            prep_label = "Necromancer target" if necromancer_target else ("target" if teeth_target else "Bone Armor attacker")
+                            prep_key = (target_profile[1].replace("-", "_") + "_target" if target_profile
+                                        else "necromancer_target" if necromancer_target else "teeth_target" if teeth_target
+                                        else "bone_armor_attacker")
+                            prep_label = prep_key.replace("_", " ")
                             preparer = ROOT / "native-harness/build" / (prep_name + ".exe")
-                            prep_output = artifacts / ("necromancer-target" if necromancer_target else ("teeth-target" if teeth_target else "bone-armor-attacker"))
-                            prep = subprocess.Popen([str(preparer), str(args.pid), str(args.home), str(prep_output)],
+                            prep_output = artifacts / prep_key.replace("_", "-")
+                            prep_args = [str(preparer), str(args.pid), str(args.home), str(prep_output)]
+                            if target_profile:
+                                family = "paladin" if target_profile[0].startswith("CXPal") else "barbarian"
+                                prep_args.append(f"{family}-{target_profile[1]}")
+                            prep = subprocess.Popen(prep_args,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                 creationflags=subprocess.CREATE_NO_WINDOW)
                             action[prep_key + "_preparer_pid"] = prep.pid
@@ -999,6 +1075,12 @@ def run(args):
                             }
                             if prep.returncode:
                                 raise ValueError("corpse preparation failed: " + str(action["corpse_preparer"]))
+                            if corpse_profile:
+                                prepared = json.loads((prep_output / "summary.json").read_text(encoding="utf8"))
+                                action["corpse_preparer"]["result"] = prepared
+                                if not prepared.get("cleanup_confirmed") or not prepared.get("detached"):
+                                    report["status"] = "native_cleanup_attention_required"
+                                    raise ValueError("Barbarian corpse preparer cleanup unconfirmed")
                             # The corpse is a new client unit. Refresh the
                             # read-only scene snapshot before projecting the
                             # target click; the pre-preparation snapshot cannot
@@ -1052,10 +1134,29 @@ def run(args):
                             # already run elevated inside this session.
                             client_dir = args.output / (path.stem + "-client-animation")
                             client_seconds = 12
+                            spin_probe = (command.get("scenario", {}).get("barbarian_whirlwind_fixture")
+                                          or command.get("scenario", {}).get("paladin_charge_fixture")
+                                          or command.get("scenario", {}).get("paladin_smite_fixture")
+                                          or command.get("scenario", {}).get("paladin_zeal_fixture")
+                                          or command.get("scenario", {}).get("paladin_sacrifice_fixture")
+                                          or command.get("scenario", {}).get("paladin_vengeance_fixture")
+                                          or command.get("scenario", {}).get("paladin_conversion_fixture")
+                                          or command.get("scenario", {}).get("paladin_holy_bolt_fixture")
+                                          or command.get("scenario", {}).get("paladin_blessed_hammer_fixture")
+                                          or command.get("scenario", {}).get("paladin_fist_of_heavens_fixture")
+                                          or command.get("scenario", {}).get("paladin_holy_shield_fixture"))
+                            throw_probe = command.get("scenario", {}).get("barbarian_double_throw_fixture")
                             client_cmd = [str(__import__("sys").executable), str(ROOT / "live-observer.py"),
                                           "--pid", str(args.pid), "--home", str(args.home),
-                                          "--output", str(client_dir), "--seconds", str(client_seconds), "--interval", "0.04",
-                                          "--animation-candidates", "--visual"]
+                                          "--output", str(client_dir), "--seconds", str(client_seconds),
+                                          "--interval", "0.02" if spin_probe or throw_probe else "0.04",
+                                          "--animation-candidates"]
+                            if throw_probe:
+                                client_cmd.append("--double-throw-missiles")
+                            if command.get("scenario", {}).get("paladin_charge_fixture"):
+                                client_cmd.append("--player-path")
+                            if not spin_probe and not throw_probe:
+                                client_cmd.append("--visual")
                             if command.get("scenario", {}).get("prepare_bone_armor_attacker"):
                                 client_cmd += ["--bone-armor", "--seconds", "32"]
                             client_observer = subprocess.Popen(client_cmd, stdout=subprocess.PIPE,
@@ -1082,6 +1183,8 @@ def run(args):
                                 # the subsequent animation/render dispatches.
                                 trace_seconds = int(command.get("scenario", {}).get("seconds", 15))
                                 native_args.append(str(max(5000, min(30000, trace_seconds * 1000))))
+                                if command.get("scenario", {}).get("barbarian_double_throw_fixture"):
+                                    native_args.append("double-throw")
                             if op == "barbarian_bash_target":
                                 native_args.append(str(command.get("scenario", {}).get("level", 1)))
                             if op == "fallen_death":
@@ -1102,7 +1205,7 @@ def run(args):
                                                    or (input_mode in ("client_callchain", "d2gfx_callchain")
                                                        and scenario.get("skill") == 151
                                                        and scenario.get("class", 4) == 4))
-                                if whirlwind_input:
+                                if whirlwind_input and not scenario.get("barbarian_whirlwind_fixture"):
                                     # F1 is pinned to Whirlwind in CXBarbWW.
                                     post_key = api(win.u, "PostMessageW", W.BOOL, W.HWND, W.UINT, C.c_size_t, C.c_ssize_t)
                                     send_key = api(win.u, "SendMessageW", C.c_ssize_t, W.HWND, W.UINT, C.c_size_t, C.c_ssize_t)
@@ -1115,12 +1218,41 @@ def run(args):
                                 if (collector_op == "native_runtime_trace" and
                                         input_mode == "d2gfx_callchain"):
                                     try:
-                                        if (scenario.get("select_skill") or scenario.get("curse_sequence")
+                                        barbarian_buffs = scenario.get("barbarian_buff_fixture")
+                                        barbarian_spin = scenario.get("barbarian_whirlwind_fixture")
+                                        holy_shield = scenario.get("paladin_holy_shield_fixture")
+                                        blessed_hammer = scenario.get("paladin_blessed_hammer_fixture")
+                                        barbarian_batch = corpse_profile or target_profile or barbarian_buffs or scenario.get("leap_fixture") or barbarian_spin or holy_shield or blessed_hammer
+                                        if (barbarian_batch or scenario.get("select_skill") or scenario.get("curse_sequence")
                                                 or scenario.get("golem_sequence")):
                                             post_key = api(win.u, "PostMessageW", W.BOOL, W.HWND, W.UINT, C.c_size_t, C.c_ssize_t)
                                             def post_private_message(hwnd, message, wparam, lparam):
                                                 return bool(post_key(hwnd, message, wparam, lparam))
-                                        if scenario.get("golem_sequence"):
+                                        if barbarian_batch:
+                                            from barbarian_leap_background import FIXTURES, select_barbarian_skill
+                                            fixture = (corpse_profile[1] if corpse_profile else target_profile[1] if target_profile
+                                                       else "blessed-hammer" if blessed_hammer
+                                                       else "holy-shield" if holy_shield else "buffs" if barbarian_buffs
+                                                       else "whirlwind" if barbarian_spin else "leap")
+                                            hotkeys = FIXTURES[fixture][2]
+                                            steps = []
+                                            action["skill_sequence"] = steps
+                                            for skill in hotkeys:
+                                                if steps:
+                                                    time.sleep(2.2 if barbarian_buffs else 1.8)
+                                                refreshed = snapshot()
+                                                selection = select_barbarian_skill(
+                                                    win, process, game_window["hwnd"], refreshed["player"]["pointer"],
+                                                    skill, post_private_message, hotkeys)
+                                                elapsed = round((time.monotonic() - native_started_at) * 1000)
+                                                click = post_skill_ground(game_window, refreshed,
+                                                                          action.get("visible_client_size"),
+                                                                          skill if scenario.get("leap_fixture") else None)
+                                                steps.append(dict(skill_id=skill, elapsed_ms=elapsed,
+                                                                  skill_selection=selection, skill_input=click))
+                                            action["skill_selection"] = steps[0]["skill_selection"]
+                                            action["skill_input"] = steps[0]["skill_input"]
+                                        elif scenario.get("golem_sequence"):
                                             selections, inputs, steps = [], [], []
                                             for index, skill_id in enumerate(scenario["golem_sequence"]):
                                                 if index:

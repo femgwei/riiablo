@@ -295,10 +295,13 @@ public class ItemData implements com.riiablo.engine.server.quest.QuestInventory 
    * weapon is in LARM (especially after weapon-set switching).
    */
   public Item getEquippedThrowableWeapon() {
-    Item right = getEquipped(BodyLoc.RARM);
-    if (isActive(right) && isThrowableWeapon(right)) return right;
-    Item left = getEquipped(BodyLoc.LARM);
-    return isActive(left) && isThrowableWeapon(left) ? left : null;
+    Item right = getEquippedThrowableWeapon(BodyLoc.RARM);
+    return right != null ? right : getEquippedThrowableWeapon(BodyLoc.LARM);
+  }
+
+  public Item getEquippedThrowableWeapon(BodyLoc hand) {
+    Item item = getEquipped(hand);
+    return isActive(item) && isThrowableWeapon(item) ? item : null;
   }
 
   /** Returns the active Amazon javelin/spear weapon, from the current set only. */

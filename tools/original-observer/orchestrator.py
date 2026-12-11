@@ -163,7 +163,34 @@ def validate_job(job, home):
     if not isinstance(job, dict):
         raise ValueError("job must be an object")
     if "background_probe" in job:
-        if job not in ({"background_probe": "poison-dagger-d2gfx", "entry_only": True, "character": "CXNecro"},
+        if job not in ({"background_probe": "paladin-fist-of-heavens-d2gfx", "entry_only": True, "character": "CXPalFist"},
+                       {"background_probe": "paladin-blessed-hammer-d2gfx", "entry_only": True, "character": "CXPalHammer"},
+                       {"background_probe": "paladin-holy-bolt-d2gfx", "entry_only": True, "character": "CXPalBolt"},
+                       {"background_probe": "paladin-charge-d2gfx", "entry_only": True, "character": "CXPalCharge"},
+                       {"background_probe": "paladin-smite-d2gfx", "entry_only": True, "character": "CXPalSmite"},
+                       {"background_probe": "paladin-zeal-d2gfx", "entry_only": True, "character": "CXPalZeal"},
+                       {"background_probe": "paladin-sacrifice-d2gfx", "entry_only": True, "character": "CXPalSac"},
+                       {"background_probe": "paladin-vengeance-d2gfx", "entry_only": True, "character": "CXPalVeng"},
+                       {"background_probe": "paladin-conversion-d2gfx", "entry_only": True, "character": "CXPalConv"},
+                       {"background_probe": "paladin-holy-shield-d2gfx", "entry_only": True, "character": "CXPalShield"},
+                       {"background_probe": "barbarian-whirlwind-d2gfx", "entry_only": True, "character": "CXBarbSpin"},
+                       {"background_probe": "barbarian-frenzy-d2gfx", "entry_only": True, "character": "CXBarbFrenzy"},
+                       {"background_probe": "barbarian-double-throw-d2gfx", "entry_only": True, "character": "CXBarbThrow"},
+                       {"background_probe": "barbarian-double-swing-d2gfx", "entry_only": True, "character": "CXBarbSwing"},
+                       {"background_probe": "barbarian-berserk-d2gfx", "entry_only": True, "character": "CXBarbBerserk"},
+                       {"background_probe": "barbarian-concentrate-d2gfx", "entry_only": True, "character": "CXBarbConc"},
+                       {"background_probe": "barbarian-stun-d2gfx", "entry_only": True, "character": "CXBarbStun"},
+                       {"background_probe": "barbarian-bash-d2gfx", "entry_only": True, "character": "CXBarbBash"},
+                       {"background_probe": "barbarian-find-item-d2gfx", "entry_only": True, "character": "CXBarbItem"},
+                       {"background_probe": "barbarian-find-potion-d2gfx", "entry_only": True, "character": "CXBarbPotion"},
+                       {"background_probe": "barbarian-grim-ward-d2gfx", "entry_only": True, "character": "CXBarbWard"},
+                       {"background_probe": "barbarian-howl-d2gfx", "entry_only": True, "character": "CXBarbHowl"},
+                       {"background_probe": "barbarian-war-cry-d2gfx", "entry_only": True, "character": "CXBarbWarCry"},
+                       {"background_probe": "barbarian-battle-cry-d2gfx", "entry_only": True, "character": "CXBarbCry"},
+                       {"background_probe": "barbarian-taunt-d2gfx", "entry_only": True, "character": "CXBarbTaunt"},
+                       {"background_probe": "barbarian-buffs-d2gfx", "entry_only": True, "character": "CXBarbBuff"},
+                       {"background_probe": "barbarian-leap-d2gfx", "entry_only": True, "character": "CXBarbLeap"},
+                       {"background_probe": "poison-dagger-d2gfx", "entry_only": True, "character": "CXNecro"},
                        {"background_probe": "weaken-d2gfx", "entry_only": True, "character": "CXNecro"},
                        {"background_probe": "iron-maiden-d2gfx", "entry_only": True, "character": "CXNecro"},
                        {"background_probe": "amplify-d2gfx", "entry_only": True, "character": "CXNecro"},
@@ -213,8 +240,16 @@ def validate_job(job, home):
     if job.get("cleanup_only") and job != {
             "cleanup_only": True, "character": "CXNecro", "lifecycle": "restart", "entry_only": True}:
         raise ValueError("cleanup_only accepts only the pinned Necromancer loader cleanup job")
-    if character not in ("CXSorc", "CXNecro", "CXArctic", "CXDruBatch", "CXDruSurface", "CXDruWind", "CXDruState", "CXDruRaven", "CXDruWolf", "CXEnchant", "CXInferno", "CXMolten", "CXPortal", "CXBarb", "CXBarbWW", "aaa", "MapWalk", "Census", "CensusB", "CensusSorc"):
-        raise ValueError("Only the pinned CXSorc/CXBarb/CXBarbWW/aaa/MapWalk/Census/CensusB/CensusSorc fixtures are currently supported")
+    if character not in ("CXSorc", "CXNecro", "CXArctic", "CXDruBatch", "CXDruSurface", "CXDruWind", "CXDruState", "CXDruRaven", "CXDruWolf", "CXEnchant", "CXInferno", "CXMolten", "CXPortal", "CXBarb", "CXBarbWW", "CXBarbLeap", "CXBarbBuff", "CXBarbTaunt", "CXBarbCry", "CXBarbWarCry", "CXBarbHowl", "CXBarbWard", "CXBarbPotion", "CXBarbItem", "CXBarbBash", "CXBarbStun", "CXBarbConc", "CXBarbBerserk", "CXBarbSwing", "CXBarbThrow", "CXBarbFrenzy", "CXBarbSpin", "aaa", "MapWalk", "Census", "CensusB", "CensusSorc"):
+        paladin_fixture = {"CXPalCharge": "charge", "CXPalSmite": "smite",
+                           "CXPalZeal": "zeal", "CXPalSac": "sacrifice", "CXPalVeng": "vengeance",
+                           "CXPalConv": "conversion", "CXPalShield": "holy-shield", "CXPalBolt": "holy-bolt",
+                           "CXPalHammer": "blessed-hammer", "CXPalFist": "fist-of-heavens"}.get(character)
+        if not paladin_fixture or not (job.get("background_probe") == f"paladin-{paladin_fixture}-d2gfx"
+                or len(job.get("batches", [])) == 1
+                and job["batches"][0].get("scenario", {}).get(
+                    f"paladin_{paladin_fixture.replace('-', '_')}_fixture")):
+            raise ValueError("Only pinned capture fixtures are currently supported")
     lifecycle = job.get("lifecycle")
     if lifecycle not in (None, "restart"):
         raise ValueError("unsupported lifecycle: " + str(lifecycle))
@@ -248,6 +283,60 @@ def validate_job(job, home):
         if collector not in ALLOWED_COLLECTORS:
             raise ValueError("collector is not allow-listed: " + str(collector))
         native = validate_collector(collector, batch.get("scenario", {}))
+        if batch.get("scenario", {}).get("paladin_charge_fixture") and character != "CXPalCharge":
+            raise ValueError("Charge capture requires the dedicated CXPalCharge save")
+        if batch.get("scenario", {}).get("paladin_smite_fixture") and character != "CXPalSmite":
+            raise ValueError("Smite capture requires the dedicated CXPalSmite save")
+        if batch.get("scenario", {}).get("paladin_zeal_fixture") and character != "CXPalZeal":
+            raise ValueError("Zeal capture requires the dedicated CXPalZeal save")
+        if batch.get("scenario", {}).get("paladin_sacrifice_fixture") and character != "CXPalSac":
+            raise ValueError("Sacrifice capture requires the dedicated CXPalSac save")
+        if batch.get("scenario", {}).get("paladin_vengeance_fixture") and character != "CXPalVeng":
+            raise ValueError("Vengeance capture requires the dedicated CXPalVeng save")
+        if batch.get("scenario", {}).get("paladin_conversion_fixture") and character != "CXPalConv":
+            raise ValueError("Conversion capture requires the dedicated CXPalConv save")
+        if batch.get("scenario", {}).get("paladin_holy_shield_fixture") and character != "CXPalShield":
+            raise ValueError("Holy Shield capture requires the dedicated CXPalShield save")
+        if batch.get("scenario", {}).get("paladin_holy_bolt_fixture") and character != "CXPalBolt":
+            raise ValueError("Holy Bolt capture requires the dedicated CXPalBolt save")
+        if batch.get("scenario", {}).get("paladin_blessed_hammer_fixture") and character != "CXPalHammer":
+            raise ValueError("Blessed Hammer capture requires the dedicated CXPalHammer save")
+        if batch.get("scenario", {}).get("paladin_fist_of_heavens_fixture") and character != "CXPalFist":
+            raise ValueError("Fist of the Heavens capture requires the dedicated CXPalFist save")
+        if batch.get("scenario", {}).get("barbarian_whirlwind_fixture") and character != "CXBarbSpin":
+            raise ValueError("Whirlwind capture requires the dedicated CXBarbSpin save")
+        if batch.get("scenario", {}).get("barbarian_frenzy_fixture") and character != "CXBarbFrenzy":
+            raise ValueError("Frenzy capture requires the dedicated CXBarbFrenzy save")
+        if batch.get("scenario", {}).get("barbarian_double_throw_fixture") and character != "CXBarbThrow":
+            raise ValueError("Double Throw capture requires the dedicated CXBarbThrow save")
+        if batch.get("scenario", {}).get("barbarian_double_swing_fixture") and character != "CXBarbSwing":
+            raise ValueError("Double Swing capture requires the dedicated CXBarbSwing save")
+        if batch.get("scenario", {}).get("barbarian_berserk_fixture") and character != "CXBarbBerserk":
+            raise ValueError("Berserk capture requires the dedicated CXBarbBerserk save")
+        if batch.get("scenario", {}).get("barbarian_concentrate_fixture") and character != "CXBarbConc":
+            raise ValueError("Concentrate capture requires the dedicated CXBarbConc save")
+        if batch.get("scenario", {}).get("barbarian_stun_fixture") and character != "CXBarbStun":
+            raise ValueError("Stun capture requires the dedicated CXBarbStun save")
+        if batch.get("scenario", {}).get("barbarian_bash_fixture") and character != "CXBarbBash":
+            raise ValueError("Bash capture requires the dedicated CXBarbBash save")
+        if batch.get("scenario", {}).get("leap_fixture") and character != "CXBarbLeap":
+            raise ValueError("Leap capture requires the dedicated CXBarbLeap save")
+        if batch.get("scenario", {}).get("barbarian_buff_fixture") and character != "CXBarbBuff":
+            raise ValueError("Buff capture requires the dedicated CXBarbBuff save")
+        if batch.get("scenario", {}).get("barbarian_taunt_fixture") and character != "CXBarbTaunt":
+            raise ValueError("Taunt capture requires the dedicated CXBarbTaunt save")
+        if batch.get("scenario", {}).get("barbarian_battle_cry_fixture") and character != "CXBarbCry":
+            raise ValueError("Battle Cry capture requires the dedicated CXBarbCry save")
+        if batch.get("scenario", {}).get("barbarian_war_cry_fixture") and character != "CXBarbWarCry":
+            raise ValueError("War Cry capture requires the dedicated CXBarbWarCry save")
+        if batch.get("scenario", {}).get("barbarian_howl_fixture") and character != "CXBarbHowl":
+            raise ValueError("Howl capture requires the dedicated CXBarbHowl save")
+        if batch.get("scenario", {}).get("barbarian_grim_ward_fixture") and character != "CXBarbWard":
+            raise ValueError("Grim Ward capture requires the dedicated CXBarbWard save")
+        if batch.get("scenario", {}).get("barbarian_find_potion_fixture") and character != "CXBarbPotion":
+            raise ValueError("Find Potion capture requires the dedicated CXBarbPotion save")
+        if batch.get("scenario", {}).get("barbarian_find_item_fixture") and character != "CXBarbItem":
+            raise ValueError("Find Item capture requires the dedicated CXBarbItem save")
         if not native.is_file():
             raise ValueError("build collector before launch: " + str(native))
     if job.get("fixture") == "necromancer-curse-batch":
@@ -334,6 +423,22 @@ def run(args):
     home = args.home.resolve()
     job = read_json(args.job)
     validate_job(job, home)
+    if job.get("background_probe") in ("barbarian-leap-d2gfx", "barbarian-buffs-d2gfx", "barbarian-taunt-d2gfx",
+                                       "barbarian-battle-cry-d2gfx", "barbarian-war-cry-d2gfx", "barbarian-howl-d2gfx",
+                                       "barbarian-grim-ward-d2gfx", "barbarian-find-potion-d2gfx", "barbarian-find-item-d2gfx",
+                                       "barbarian-bash-d2gfx", "barbarian-stun-d2gfx", "barbarian-concentrate-d2gfx",
+                                       "barbarian-berserk-d2gfx", "barbarian-double-swing-d2gfx",
+                                       "barbarian-double-throw-d2gfx", "barbarian-frenzy-d2gfx",
+                                       "barbarian-whirlwind-d2gfx"):
+        from barbarian_leap_background import run_private
+        return run_private(home, args.output, fixture=job["background_probe"].removeprefix("barbarian-").removesuffix("-d2gfx"))
+    if job.get("background_probe") in ("paladin-charge-d2gfx", "paladin-smite-d2gfx",
+                                       "paladin-zeal-d2gfx", "paladin-sacrifice-d2gfx",
+                                       "paladin-vengeance-d2gfx", "paladin-conversion-d2gfx",
+                                       "paladin-holy-shield-d2gfx", "paladin-holy-bolt-d2gfx",
+                                       "paladin-blessed-hammer-d2gfx", "paladin-fist-of-heavens-d2gfx"):
+        from barbarian_leap_background import run_private
+        return run_private(home, args.output, fixture=job["background_probe"].removeprefix("paladin-").removesuffix("-d2gfx"))
     if job.get("background_probe") == "poison-dagger-d2gfx":
         from bone_armor_background import run_private
         return run_private(home, args.output, poison_dagger=True)

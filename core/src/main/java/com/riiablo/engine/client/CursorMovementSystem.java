@@ -909,12 +909,15 @@ public class CursorMovementSystem extends BaseSystem {
   }
 
   private boolean isMeleeNormalAttack(int skillId) {
-    // These Amazon skills use the weapon's point-blank attack packet.  They
-    // must approach a unit target before requesting the cast; otherwise the
-    // server correctly rejects the distant melee hit while the client has
-    // already cleared movement, leaving the player standing still.
+    // Approach a unit target before requesting a point-blank weapon skill.
     return (skillId == SkillCodes.attack && !isRangedNormalAttack(skillId))
         || skillId == SkillId.POISON_DAGGER
+        || skillId == SkillId.BASH
+        || skillId == SkillId.STUN
+        || skillId == SkillId.CONCENTRATE
+        || skillId == SkillId.BERSERK
+        || skillId == SkillId.DOUBLE_SWING
+        || skillId == SkillId.FRENZY
         || isAmazonMeleeSkill(skillId)
         || isPaladinMeleeSkill(skillId);
   }

@@ -22,21 +22,31 @@ import com.riiablo.map.RenderSystem;
 import com.riiablo.save.ItemController;
 import com.riiablo.skill.SkillCodes;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 /** Real queued and held pointer dispatch, without windows or global input. */
 class PoisonDaggerCursorInputTest extends RiiabloTest {
-  @Test void rightClickPassesLivingUnitAndItsPositionToPoisonDagger() {
+  @ParameterizedTest
+  @ValueSource(ints = {SkillId.POISON_DAGGER, SkillId.BASH, SkillId.STUN, SkillId.CONCENTRATE,
+      SkillId.BERSERK, SkillId.DOUBLE_SWING, SkillId.BLESSED_HAMMER})
+  void rightClickPassesLivingUnitAndItsPositionToTheSelectedSkill(int skill) {
     try (Fixture f = new Fixture()) {
+      f.selectRightSkill(skill);
       f.rightDown = true;
       f.cursor.capturePointerInput();
       f.step();
-      verify(f.actions).cast(eq(f.player), eq(SkillId.POISON_DAGGER), eq(f.target),
+      verify(f.actions).cast(eq(f.player), eq(skill), eq(f.target),
           eq(new Vector2(20, 10)));
     }
   }
 
-  @Test void rightClickApproachesAndKeepsDaggerSkillAfterRelease() {
+  @ParameterizedTest
+  @ValueSource(ints = {SkillId.POISON_DAGGER, SkillId.BASH, SkillId.STUN, SkillId.CONCENTRATE,
+      SkillId.BERSERK, SkillId.DOUBLE_SWING})
+  void rightClickApproachesAndKeepsTheSelectedSkillAfterRelease(int skill) {
     try (Fixture f = new Fixture()) {
+      f.selectRightSkill(skill);
       when(f.actions.isInMeleeRange(f.player, f.target, 0)).thenReturn(false);
       doAnswer(call -> {
         f.world.getMapper(Target.class).create(f.player).target = f.target;
@@ -50,7 +60,7 @@ class PoisonDaggerCursorInputTest extends RiiabloTest {
       f.rightDown = false;
       when(f.actions.isInMeleeRange(f.player, f.target, 0)).thenReturn(true);
       f.step();
-      verify(f.actions).cast(eq(f.player), eq(SkillId.POISON_DAGGER), eq(f.target),
+      verify(f.actions).cast(eq(f.player), eq(skill), eq(f.target),
           eq(new Vector2(20, 10)));
     }
   }
@@ -109,9 +119,8 @@ class PoisonDaggerCursorInputTest extends RiiabloTest {
       when(input.isButtonPressed(Input.Buttons.LEFT)).thenAnswer(call -> leftDown);
       when(input.getX()).thenReturn(300);
       when(input.getY()).thenReturn(200);
-      when(selected.action(Input.Buttons.RIGHT)).thenReturn(SkillId.POISON_DAGGER);
+      selectRightSkill(SkillId.POISON_DAGGER);
       when(selected.action(Input.Buttons.LEFT)).thenReturn(SkillCodes.attack);
-      when(selected.skill(SkillId.POISON_DAGGER)).thenReturn(Riiablo.files.skills.get(SkillId.POISON_DAGGER));
       when(selected.skill(SkillCodes.attack)).thenReturn(Riiablo.files.skills.get(SkillCodes.attack));
       world = new World(new WorldConfigurationBuilder().with(cursor).build()
           .register("iso", mock(IsometricCamera.class, RETURNS_DEEP_STUBS))
@@ -137,6 +146,10 @@ class PoisonDaggerCursorInputTest extends RiiabloTest {
       when(actions.canInterrupt(player)).thenReturn(true);
       when(actions.isInMeleeRange(player, target, 0)).thenReturn(true);
       world.setDelta(1f / 25f);
+    }
+    void selectRightSkill(int skill) {
+      when(selected.action(Input.Buttons.RIGHT)).thenReturn(skill);
+      when(selected.skill(skill)).thenReturn(Riiablo.files.skills.get(skill));
     }
     void step() { world.process(); }
     @Override public void close() { world.dispose(); Gdx.input = previous; }

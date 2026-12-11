@@ -44,7 +44,20 @@ public final class OffscreenRenderClient {
         && !"object-audit".equals(mode) && !"shrine-audit".equals(mode)
         && !"dialog-resources".equals(mode) && !"font-baseline".equals(mode)
         && !"hire-mercenaries".equals(mode) && !"menus".equals(mode)
-        && !"whirlwind-animation".equals(mode)) {
+        && !"whirlwind-animation".equals(mode) && !"leap-animation".equals(mode)
+        && !"barbarian-buffs".equals(mode) && !"barbarian-taunt".equals(mode)
+        && !"barbarian-battle-cry".equals(mode) && !"barbarian-war-cry".equals(mode)
+        && !"barbarian-howl".equals(mode) && !"barbarian-grim-ward".equals(mode)
+        && !"barbarian-find-potion".equals(mode) && !"barbarian-find-item".equals(mode)
+        && !"barbarian-bash".equals(mode) && !"barbarian-stun".equals(mode)
+        && !"barbarian-concentrate".equals(mode) && !"barbarian-berserk".equals(mode)
+        && !"barbarian-double-swing".equals(mode) && !"barbarian-double-throw".equals(mode)
+        && !"barbarian-frenzy".equals(mode) && !"barbarian-whirlwind".equals(mode)
+        && !"paladin-charge".equals(mode) && !"paladin-smite".equals(mode)
+        && !"paladin-zeal".equals(mode) && !"paladin-sacrifice".equals(mode)
+        && !"paladin-vengeance".equals(mode) && !"paladin-conversion".equals(mode)
+        && !"paladin-holy-shield".equals(mode) && !"paladin-holy-bolt".equals(mode)
+        && !"paladin-blessed-hammer".equals(mode) && !"paladin-fist-of-heavens".equals(mode)) {
       throw new IllegalArgumentException("Unsupported offscreen mode: " + mode);
     }
     FileHandle saves = new FileHandle(command.getOptionValue("saves"));
@@ -52,6 +65,35 @@ public final class OffscreenRenderClient {
     System.setProperty("riiablo.offscreen-render", Boolean.toString("visual".equals(mode)));
     System.setProperty("riiablo.offscreen-whirlwind-animation",
         Boolean.toString("whirlwind-animation".equals(mode)));
+    System.setProperty("riiablo.offscreen-leap-animation", Boolean.toString("leap-animation".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-buffs", Boolean.toString("barbarian-buffs".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-taunt", Boolean.toString("barbarian-taunt".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-battle-cry", Boolean.toString("barbarian-battle-cry".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-war-cry", Boolean.toString("barbarian-war-cry".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-howl", Boolean.toString("barbarian-howl".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-grim-ward", Boolean.toString("barbarian-grim-ward".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-find-potion", Boolean.toString("barbarian-find-potion".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-find-item", Boolean.toString("barbarian-find-item".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-bash", Boolean.toString("barbarian-bash".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-stun", Boolean.toString("barbarian-stun".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-concentrate", Boolean.toString("barbarian-concentrate".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-berserk", Boolean.toString("barbarian-berserk".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-double-swing",
+        Boolean.toString("barbarian-double-swing".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-double-throw",
+        Boolean.toString("barbarian-double-throw".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-frenzy", Boolean.toString("barbarian-frenzy".equals(mode)));
+    System.setProperty("riiablo.offscreen-paladin-charge", Boolean.toString("paladin-charge".equals(mode)));
+    System.setProperty("riiablo.offscreen-paladin-smite", Boolean.toString("paladin-smite".equals(mode)));
+    System.setProperty("riiablo.offscreen-paladin-zeal", Boolean.toString("paladin-zeal".equals(mode)));
+    System.setProperty("riiablo.offscreen-paladin-sacrifice", Boolean.toString("paladin-sacrifice".equals(mode)));
+    System.setProperty("riiablo.offscreen-paladin-vengeance", Boolean.toString("paladin-vengeance".equals(mode)));
+    System.setProperty("riiablo.offscreen-paladin-conversion", Boolean.toString("paladin-conversion".equals(mode)));
+    System.setProperty("riiablo.offscreen-paladin-holy-shield", Boolean.toString("paladin-holy-shield".equals(mode)));
+    System.setProperty("riiablo.offscreen-paladin-holy-bolt", Boolean.toString("paladin-holy-bolt".equals(mode)));
+    System.setProperty("riiablo.offscreen-paladin-blessed-hammer", Boolean.toString("paladin-blessed-hammer".equals(mode)));
+    System.setProperty("riiablo.offscreen-paladin-fist-of-heavens", Boolean.toString("paladin-fist-of-heavens".equals(mode)));
+    System.setProperty("riiablo.offscreen-barbarian-whirlwind", Boolean.toString("barbarian-whirlwind".equals(mode)));
     System.setProperty("riiablo.offscreen-menu-lifecycle", Boolean.toString("menus".equals(mode)));
     System.setProperty("riiablo.offscreen-hire-mercenaries", Boolean.toString("hire-mercenaries".equals(mode)));
     System.setProperty("riiablo.offscreen-font-baseline",

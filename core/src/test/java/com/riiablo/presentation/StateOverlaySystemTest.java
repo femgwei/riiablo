@@ -15,6 +15,7 @@ import com.riiablo.codec.COF;
 import com.riiablo.engine.server.CofManager;
 import com.riiablo.engine.server.component.CofTransforms;
 import com.riiablo.engine.server.component.UnitStates;
+import com.riiablo.engine.server.skill.SkillId;
 import com.riiablo.engine.server.state.StateId;
 import net.mostlyoriginal.api.event.common.EventSystem;
 import org.junit.jupiter.api.Test;
@@ -527,6 +528,36 @@ class StateOverlaySystemTest extends RiiabloTest {
       world.process();
       assertNull(overlays.overlayFor(StateId.WEAKEN));
       assertEquals("curselowerresist", overlays.overlayFor(StateId.LOWERRESIST));
+    } finally {
+      world.dispose();
+    }
+  }
+
+  @Test void howlWaitsForHitEffectBeforeShowingTerrorMarker() {
+    RecordingOverlayManager overlays = new RecordingOverlayManager();
+    World world = new World(new WorldConfigurationBuilder()
+        .with(new EventSystem(), new CofManager(), overlays, new StateOverlaySystem())
+        .build().register("clientContext", ClientGameplayContext.fromGlobals()));
+    try {
+      int entity = world.create();
+      UnitStates states = world.getMapper(UnitStates.class).create(entity).init(entity);
+      states.stateList.addState(StateId.TERROR, 550, 1, entity).skillId = SkillId.HOWL;
+      world.process();
+      assertEquals("curse_hit", overlays.spawnOverlay);
+      assertNull(overlays.overlayFor(StateId.TERROR));
+
+      overlays.oneShotActive = true;
+      world.process();
+      assertNull(overlays.overlayFor(StateId.TERROR));
+
+      overlays.oneShotActive = false;
+      world.process();
+      assertEquals("curseterror", overlays.overlayFor(StateId.TERROR));
+      assertEquals(1, overlays.spawnOverlayCount);
+
+      states.stateList.removeState(StateId.TERROR);
+      world.process();
+      assertNull(overlays.overlayFor(StateId.TERROR));
     } finally {
       world.dispose();
     }

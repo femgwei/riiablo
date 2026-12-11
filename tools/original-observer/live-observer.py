@@ -38,6 +38,57 @@ def command_line(win, process):
     return {"status": "read", "value": win.read(process, address, length).decode("utf-16-le")}
 
 
+def double_throw_missiles(win, process, client_base, owner_id):
+    missiles = {}
+    for rva in (0x11AA00 + 3 * 128 * 4, 0x11BC00):
+        heads = struct.unpack("<128I", win.read(process, client_base + rva, 512))
+        for bucket, unit in enumerate(heads):
+            visited = set()
+            while unit:
+                if unit in visited or len(visited) >= 128:
+                    raise ValueError("Invalid client missile chain")
+                visited.add(unit)
+                raw = win.read(process, unit, 0xE8)
+                kind, class_id, _, unit_id = struct.unpack_from("<4I", raw)
+                if kind != 3 or unit_id & 127 != bucket:
+                    raise ValueError("Client missile identity changed during sampling")
+                if class_id in (35, 36):
+                    data, = struct.unpack_from("<I", raw, 0x14)
+                    if data:
+                        missile = win.read(process, data, 0x20)
+                        owner_type, missile_owner = struct.unpack_from("<2I", missile, 0x18)
+                        if owner_type == 0 and missile_owner == owner_id:
+                            total, current = struct.unpack_from("<2h", missile, 0xE)
+                            if 0 <= current <= total and total > 0:
+                                missiles[unit_id] = dict(class_id=class_id, unit_id=unit_id,
+                                    current_frame=current, total_frames=total)
+                unit, = struct.unpack_from("<I", raw, 0xE4)
+    return list(missiles.values())
+
+
+def player_path_snapshot(win, process, player):
+    unit = player["pointer"]
+    address = win.u32(process, unit + 0x2C)
+    if not address:
+        return {"status": "no_path"}
+    raw = win.read(process, address, 0x9C + 78 * 4)
+    index, count = struct.unpack_from("<ii", raw, 0x24)
+    if struct.unpack_from("<I", raw, 0x30)[0] != unit or not 0 <= index <= count <= 78:
+        raise ValueError("Invalid player dynamic path")
+    return {
+        "status": "sampled",
+        "position_fp16": struct.unpack_from("<II", raw, 0),
+        "target": struct.unpack_from("<HH", raw, 0x10),
+        "final_target": struct.unpack_from("<HH", raw, 0x18),
+        "index": index,
+        "path_type": struct.unpack_from("<I", raw, 0x3C)[0],
+        "target_unit": struct.unpack_from("<III", raw, 0x58),
+        "velocity_fp16": struct.unpack_from("<ii", raw, 0x72),
+        "speed": struct.unpack_from("<i", raw, 0x7C)[0],
+        "points": list(struct.iter_unpack("<HH", raw[0x9C:0x9C + count * 4])),
+    }
+
+
 def observe(args):
     args.output.mkdir(parents=True, exist_ok=False)
     win, process = Win32(), None
@@ -97,6 +148,17 @@ def observe(args):
                     state = player_snapshot(win, process, modules)
                     sample["candidate_player"] = state
                     if state["status"] == "player":
+                        if args.player_path:
+                            try:
+                                sample["player_path"] = player_path_snapshot(win, process, state)
+                            except (OSError, ValueError) as error:
+                                sample["player_path"] = {"status": "unavailable", "error": str(error)}
+                        if args.double_throw_missiles:
+                            try:
+                                sample["double_throw_missiles"] = double_throw_missiles(
+                                    win, process, modules["d2client.dll"]["base"], state["unit_id"])
+                            except (OSError, ValueError) as error:
+                                sample["double_throw_missile_error"] = str(error)
                         if getattr(args, "bone_armor", False):
                             try:
                                 from bone_armor_feedback import snapshot as armor_snapshot
@@ -228,6 +290,9 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seconds", type=float, default=12)
     parser.add_argument("--interval", type=float, default=0.5)
+    parser.add_argument("--double-throw-missiles", action="store_true")
+    parser.add_argument("--player-path", action="store_true",
+                        help="Read the bounded 1.10f player dynamic path")
     parser.add_argument("--layouts", action="store_true", help="Read already-generated level topology without initializing rooms")
     parser.add_argument("--animation-candidates", action="store_true",
                         help="Record bounded read-only unit-relative animation field candidates")

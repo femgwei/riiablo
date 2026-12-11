@@ -11,13 +11,16 @@ import com.riiablo.engine.server.component.AnimData;
 import com.riiablo.engine.server.component.Casting;
 import com.riiablo.engine.server.component.CofReference;
 import com.riiablo.engine.server.component.Monster;
+import com.riiablo.engine.server.component.Pathfind;
 import com.riiablo.engine.server.component.Player;
 import com.riiablo.engine.server.component.Sequence;
 import com.riiablo.engine.server.component.UnitStates;
+import com.riiablo.engine.server.component.WhirlwindRuntime;
 import com.riiablo.engine.server.state.StateId;
 import com.riiablo.engine.server.event.AnimDataFinishedEvent;
 import com.riiablo.engine.server.event.AnimDataKeyframeEvent;
 import com.riiablo.engine.server.event.SoundEvent;
+import com.riiablo.engine.server.skill.SkillId;
 import com.riiablo.logger.LogManager;
 import com.riiablo.logger.Logger;
 
@@ -30,9 +33,11 @@ public class AnimStepper extends IntervalIteratingSystem {
   protected ComponentMapper<com.riiablo.engine.server.component.Leap> mLeap;
   protected ComponentMapper<CofReference> mCofReference;
   protected ComponentMapper<Monster> mMonster;
+  protected ComponentMapper<Pathfind> mPathfind;
   protected ComponentMapper<Player> mPlayer;
   protected ComponentMapper<UnitStates> mUnitStates;
   protected ComponentMapper<Sequence> mSequence;
+  protected ComponentMapper<WhirlwindRuntime> mWhirlwindRuntime;
   protected ComponentMapper<com.riiablo.engine.server.component.SummonedPet> mSummonedPet;
 
   protected CofManager cofs;
@@ -57,6 +62,21 @@ public class AnimStepper extends IntervalIteratingSystem {
     // in this batch with no AnimData anymore; treat it as a completed
     // animation instead of dereferencing a stale component.
     if (animData == null) return;
+    WhirlwindRuntime whirlwind = mWhirlwindRuntime.get(entityId);
+    if (whirlwind != null) {
+      CofReference reference = mCofReference.get(entityId);
+      if (reference != null && reference.mode == Engine.Player.MODE_A1) {
+        int point = (int) whirlwind.elapsedFrames;
+        int count = NativeWhirlwindSequence.frameCount();
+        // The opening segment plays once. The active spin repeats the final
+        // four points of the A1 source sequence until movement ends.
+        if (point >= count) point = 4 + (point - count) % (count - 4);
+        int frame = NativeWhirlwindSequence.sourceFrame(point);
+        reference.sequenceFrame = frame;
+        animData.frame = frame << 8;
+      }
+      return;
+    }
     com.riiablo.engine.server.component.SummonedPet trap = mSummonedPet.get(entityId);
     if (trap != null && trap.infernoChanneling) return;
     UnitStates states = mUnitStates.get(entityId);
@@ -69,12 +89,20 @@ public class AnimStepper extends IntervalIteratingSystem {
     }
     Sequence sequence = mSequence.get(entityId);
     Casting casting = mCasting.get(entityId);
+    if (sequence != null && (sequence.doubleSwing || sequence.doubleThrow)) {
+      if (sequence.started) processBarbarianDualWeaponSequence(entityId, sequence, animData, states);
+      return;
+    }
     if (sequence != null && sequence.nativeArcticBlast) {
       processArcticBlast(entityId, sequence, animData, casting, states);
       return;
     }
     if (sequence != null && sequence.nativeLeap) {
       processPlayerLeap(entityId, sequence, animData);
+      return;
+    }
+    if (sequence != null && casting != null && casting.chargeInitialized) {
+      if (sequence.started) processPlayerCharge(entityId, sequence, casting, animData);
       return;
     }
     com.riiablo.codec.excel.Skills.Entry leapSkill = casting == null ? null : files().skills.get(casting.skillId);
@@ -274,10 +302,40 @@ public class AnimStepper extends IntervalIteratingSystem {
     }
     animData.frame = nextFrame;
 
+    // Keep the submitted frame tied to the action cursor while layers load.
+    if (casting != null && mPlayer.has(entityId)) {
+      CofReference reference = mCofReference.get(entityId);
+      if (reference != null && ((reference.mode == Engine.Player.MODE_A1
+          && (casting.skillId == SkillId.BASH || casting.skillId == SkillId.STUN
+              || casting.skillId == SkillId.CONCENTRATE || casting.skillId == SkillId.BERSERK
+              || casting.skillId == SkillId.ZEAL || casting.skillId == SkillId.SACRIFICE
+              || casting.skillId == SkillId.VENGEANCE || casting.skillId == SkillId.CONVERSION))
+          || (reference.mode == Engine.Player.MODE_S1 && casting.skillId == SkillId.SMITE))) {
+        reference.sequenceFrame = nextFrame >>> 8;
+      }
+    }
+    if (casting != null && (casting.skillId == SkillId.TAUNT || casting.skillId == SkillId.BATTLE_CRY
+        || casting.skillId == SkillId.WAR_CRY || casting.skillId == SkillId.HOWL
+        || casting.skillId == SkillId.GRIM_WARD || casting.skillId == SkillId.FIND_POTION
+        || casting.skillId == SkillId.FIND_ITEM || casting.skillId == SkillId.HOLY_SHIELD
+        || casting.skillId == SkillId.HOLY_BOLT || casting.skillId == SkillId.BLESSED_HAMMER
+        || casting.skillId == SkillId.FIST_OF_THE_HEAVENS)
+        && mPlayer.has(entityId)) {
+      CofReference reference = mCofReference.get(entityId);
+      if (reference != null && reference.mode == Engine.Player.MODE_SC) {
+        reference.sequenceFrame = nextFrame >>> 8;
+      }
+    }
+
     if (animData.keyframes == null || animData.keyframes.length == 0) {
       return;
     }
     dispatchKeyframes(entityId, animData, false);
+    // The 1.10f player switches to the buffed idle pose at the action marker.
+    // Let the cast and its keyframe dispatch finish before changing the COF mode.
+    if (sequence != null && mSequence.get(entityId) == sequence && sequence.holyShieldApplied) {
+      events.dispatch(AnimDataFinishedEvent.obtain(entityId));
+    }
   }
 
   private void processArcticBlast(int entityId, Sequence sequence, AnimData anim,
@@ -424,6 +482,107 @@ public class AnimStepper extends IntervalIteratingSystem {
     }
   }
 
+  private static final int[] DOUBLE_SWING_FRAMES = {1, 2, 4, 6, 7, 9, 11, 13, 14, 2, 4, 5, 6, 8, 9, 10, 11};
+  private static final int DOUBLE_SWING_FIRST_HIT = 4;
+  static final int DOUBLE_SWING_SECOND_HIT = 9;
+  private static final int[] DOUBLE_THROW_FRAMES = {2, 3, 4, 6, 7, 8, 2, 4, 5, 7, 8, 10};
+  private static final int DOUBLE_THROW_SECOND_MODE = 6;
+  static final int DOUBLE_THROW_SECOND_HIT = 9;
+
+  private void processBarbarianDualWeaponSequence(
+      int entityId, Sequence sequence, AnimData animData, UnitStates states) {
+    boolean throwing = sequence.doubleThrow;
+    int[] frames = throwing ? DOUBLE_THROW_FRAMES : DOUBLE_SWING_FRAMES;
+    int firstHit = throwing ? 5 : DOUBLE_SWING_FIRST_HIT;
+    int secondHit = throwing ? DOUBLE_THROW_SECOND_HIT : DOUBLE_SWING_SECOND_HIT;
+    int secondMode = throwing ? DOUBLE_THROW_SECOND_MODE : DOUBLE_SWING_SECOND_HIT;
+    int previous = sequence.doubleSwingCursor >>> 8;
+    int point = previous;
+    int step = 0;
+    if (mCofReference.get(entityId).sequenceFrame >= 0) {
+      int modifier = states == null || states.stateList == null ? 0
+          : states.stateList.getTotalAnimationRateModifier();
+      step = barbarianDualWeaponSpeed(entityId, sequence, states, modifier);
+      sequence.doubleSwingCursor += step;
+      point = sequence.doubleSwingCursor >>> 8;
+    }
+    if (point >= frames.length) {
+      events.dispatch(AnimDataFinishedEvent.obtain(entityId));
+      return;
+    }
+    byte firstMode = throwing ? Engine.Player.MODE_TH : Engine.Player.MODE_A1;
+    byte mode = point < secondMode ? firstMode : Engine.Player.MODE_S3;
+    if (sequence.mode1 != mode) {
+      sequence.mode1 = mode;
+      cofs.setSequenceMode(entityId, mode, true);
+    }
+    int frame = frames[point];
+    animData.frame = frame << 8;
+    mCofReference.get(entityId).sequenceFrame = frame;
+    if (previous < firstHit && point >= firstHit || previous < secondHit && point >= secondHit) {
+      events.dispatch(AnimDataKeyframeEvent.obtain(entityId, Engine.KEYFRAME_ATK));
+      Casting casting = mCasting.get(entityId);
+      if (casting != null && casting.skillId == SkillId.FRENZY
+          && states != null && states.stateList != null) {
+        int modifier = states.stateList.getTotalAnimationRateModifier();
+        // The hit is selected using the old rate. The new charge changes the
+        // cursor increment recorded for that same tick.
+        sequence.doubleSwingCursor += barbarianDualWeaponSpeed(entityId, sequence, states, modifier) - step;
+      }
+    }
+  }
+
+  private int barbarianDualWeaponSpeed(int entityId, Sequence sequence, UnitStates states, int modifier) {
+    Casting casting = mCasting.get(entityId);
+    if (casting == null || casting.skillId != SkillId.FRENZY || states == null || states.stateList == null) {
+      return scaleStateAnimationSpeed(sequence.doubleSwingSpeed, modifier);
+    }
+    com.riiablo.engine.server.state.UnitState frenzy = states.stateList.getState(StateId.FRENZY);
+    if (frenzy == null) return scaleStateAnimationSpeed(sequence.doubleSwingSpeed, modifier);
+    int frenzyRate = frenzy.resolvedAnimationRateModifier();
+    int basePercent = (sequence.doubleSwingSpeed * 100 + 255) / 256;
+    int rate = 256 * Math.min(175, basePercent + frenzyRate) / 100;
+    return scaleStateAnimationSpeed(rate, modifier - frenzyRate);
+  }
+
+  // D2Common gPlayerSequenceCharge. The run points repeat while the path is active.
+  private static final int CHARGE_RUN_POINTS = 8;
+  private static final int[] CHARGE_ATTACK_FRAMES = {1, 4, 5, 6, 8, 10, 12};
+
+  private void processPlayerCharge(int entityId, Sequence sequence, Casting casting, AnimData animData) {
+    int point = sequence.nativeChargePoint;
+    Pathfind path = mPathfind.get(entityId);
+    boolean approaching = point < CHARGE_RUN_POINTS && path != null
+        && path.targetEntityId == casting.chargeTargetId;
+    byte mode;
+    int frame;
+    if (approaching) {
+      mode = Engine.Player.MODE_RN;
+      frame = point;
+      sequence.nativeChargePoint = (point + 1) % CHARGE_RUN_POINTS;
+    } else {
+      mode = Engine.Player.MODE_A1;
+      point = Math.max(point, CHARGE_RUN_POINTS);
+      int index = point - CHARGE_RUN_POINTS;
+      if (index == CHARGE_ATTACK_FRAMES.length) {
+        mCofReference.get(entityId).sequenceFrame = -1;
+        events.dispatch(AnimDataFinishedEvent.obtain(entityId));
+        return;
+      }
+      frame = CHARGE_ATTACK_FRAMES[index];
+      sequence.nativeChargePoint = point + 1;
+    }
+    if (sequence.mode1 != mode) {
+      sequence.mode1 = mode;
+      cofs.setSequenceMode(entityId, mode, true);
+    }
+    animData.frame = frame << 8;
+    mCofReference.get(entityId).sequenceFrame = frame;
+    if (mode == Engine.Player.MODE_A1 && frame == 6) {
+      events.dispatch(AnimDataKeyframeEvent.obtain(entityId, Engine.KEYFRAME_ATK));
+    }
+  }
+
   private void processPlayerLeap(int entityId, Sequence sequence, AnimData animData) {
     if (!sequence.started) return;
     int point = sequence.nativeLeapPoint;
@@ -435,7 +594,8 @@ public class AnimStepper extends IntervalIteratingSystem {
     sequence.nativeLeapPoint = point;
     int count = NativePlayerLeapSequence.frameCount(
         sequence.nativeLeapAttack, sequence.nativeLeapWeaponClass);
-    if (point >= count) {
+    if (point >= count || (sequence.nativeLeapAttack
+        && point == NativePlayerLeapSequence.ATTACK_TAIL && !hasLeapAttackLandingTarget(entityId))) {
       mCofReference.get(entityId).sequenceFrame = -1;
       events.dispatch(AnimDataFinishedEvent.obtain(entityId));
       return;
@@ -454,6 +614,11 @@ public class AnimStepper extends IntervalIteratingSystem {
         && point == NativePlayerLeapSequence.attackPoint(sequence.nativeLeapWeaponClass)) {
       events.dispatch(AnimDataKeyframeEvent.obtain(entityId, Engine.KEYFRAME_ATK));
     }
+  }
+
+  private boolean hasLeapAttackLandingTarget(int entityId) {
+    Actioneer actioneer = world.getSystem(Actioneer.class);
+    return actioneer != null && actioneer.selectLeapAttackLandingTarget(entityId);
   }
 
   /** Advances Jab's D2Common sequence cursor and emits its native hit points. */

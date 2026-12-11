@@ -334,6 +334,9 @@ public class CofLayerLoader extends IteratingSystem {
       // isLoaded() is true lets a monster release the shared asset out from
       // under the player and leaves revived monsters with missing layers.
       clientContext.assets().load(descriptor);
+      if (CofLoader.requiresImmediateSequenceLayers(mCasting.get(entityId), reference)) {
+        clientContext.assets().finishLoadingAsset(descriptor.fileName);
+      }
       requiresReload |= (1 << c);
     }
 

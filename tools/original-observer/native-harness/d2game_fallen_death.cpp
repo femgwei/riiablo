@@ -43,7 +43,8 @@ static std::pair<U, U> position(CastController& d, U unit) {
   return {d.get<std::uint16_t>(path + 2), d.get<std::uint16_t>(path + 6)};
 }
 
-static std::pair<U, U> targetPosition(CastController& d, U room, U px, U py, const std::filesystem::path& output) {
+static std::pair<U, U> targetPosition(CastController& d, U room, U px, U py,
+    const std::filesystem::path& output, int minLength = 2, int maxLength = 7) {
   U grid = d.get(room + 0x34); require(grid != 0, "Missing room collision grid");
   int x = d.get<int>(grid), y = d.get<int>(grid + 4), w = d.get<int>(grid + 8), h = d.get<int>(grid + 12);
   require(w > 0 && h > 0 && w <= 512 && h <= 512, "Invalid collision bounds");
@@ -54,7 +55,7 @@ static std::pair<U, U> targetPosition(CastController& d, U room, U px, U py, con
   // Keep the complete shot corridor inside this same populated room.
   // Bash's native melee range is shorter than a projectile corridor. Prefer
   // the nearest clear point so the server can resolve a target during A1.
-  for (int length = 2; length <= 7; length++) for (auto direction : std::vector<std::pair<int, int>>{{1,0},{0,1},{0,-1},{-1,0},{1,1},{1,-1},{-1,1},{-1,-1}}) {
+  for (int length = minLength; length <= maxLength; length++) for (auto direction : std::vector<std::pair<int, int>>{{1,0},{0,1},{0,-1},{-1,0},{1,1},{1,-1},{-1,1},{-1,-1}}) {
     bool clear = true;
     for (int distance = 1; distance <= length && clear; distance++) {
       int tx = static_cast<int>(px) + direction.first * distance, ty = static_cast<int>(py) + direction.second * distance;
@@ -67,7 +68,7 @@ static std::pair<U, U> targetPosition(CastController& d, U room, U px, U py, con
     }
     if (clear) return {px + direction.first * length, py + direction.second * length};
   }
-  throw std::runtime_error("No clear bounded 3..7 subtile shot corridor in current room");
+  throw std::runtime_error("No clear bounded shot corridor in current room");
 }
 
 
@@ -162,7 +163,10 @@ int wmain(int argc, wchar_t** argv) {
     bool sorcFixture=(std::memcmp(name,"CXSorc",7)==0 && d.get(player+4)==1)
         || (std::memcmp(name,"CXNecro",7)==0 && d.get(player+4)==2);
     bool ravenFixture=std::memcmp(name,"CXDruRaven",10)==0 && d.get(player+4)==5;
-    require(sorcFixture || ravenFixture,"Require CXSorc, CXNecro or CXDruRaven fixture");
+    bool barbarianFixture=preserveCorpse && d.get(player+4)==4
+        && (std::memcmp(name,"CXBarbWard",11)==0 || std::memcmp(name,"CXBarbPotion",13)==0
+            || std::memcmp(name,"CXBarbItem",11)==0);
+    require(sorcFixture || ravenFixture || barbarianFixture,"Require a reviewed corpse fixture character");
     require(d.get(player+0x10)!=0 && d.get(player+0x10)!=17,"Require living player");
     require(returnTo>=gm.base && returnTo<gm.base+gm.size,"Update caller outside D2Game");
     U room=d.get(d.get(player+0x2C)+0x1C);
@@ -191,8 +195,9 @@ int wmain(int argc, wchar_t** argv) {
       }
       require(found,"No adjacent-room clear corpse point within native distance 15");
     }
-    corpse=d.call(original,returnTo,spawn,game,deathRoom,{cp.first,cp.second,0,1,0});
-    require(corpse && d.get(corpse+4)==0 && d.get(corpse+0x80)==game,"Corpse identity");
+    U corpseClass=barbarianFixture?19:0;
+    corpse=d.call(original,returnTo,spawn,game,deathRoom,{cp.first,cp.second,corpseClass,1,0});
+    require(corpse && d.get(corpse+4)==corpseClass && d.get(corpse+0x80)==game,"Corpse identity");
     require(position(d,corpse)==cp,"Corpse placement moved");
     require(d.get(d.get(observer+0x2C)+0x1C)==room && d.get(d.get(corpse+0x2C)+0x1C)==deathRoom,"Validated fixture rooms");
     U oid=d.get(observer+0xC),cid=d.get(corpse+0xC);
@@ -209,7 +214,7 @@ int wmain(int argc, wchar_t** argv) {
     combatStats<<"}}";combatStats.close();
     std::ofstream identity(output / "identity.json");
     identity<<"{\"natural_ai\":"<<((profile==L"attack-natural"||profile==L"attack-natural-long")?"true":"false")<<",\"map_seed\":"<<seed<<",\"observer_id\":"<<oid<<",\"corpse_id\":"<<cid
-      <<",\"reengage_step\":"<<(profile==L"recovery-reengage"?100:0)<<",\"observation_frames\":"<<observationFrames<<",\"death_count\":"<<deathCount<<",\"requested_distance\":"<<requestedDistance<<",\"observer_class\":19,\"corpse_class\":0,\"room\":"<<room<<",\"death_room\":"<<deathRoom<<",\"adjacent_room_fixture\":"<<(deathRoom!=room?"true":"false")<<",\"player_id\":"<<d.get(player+0xC)
+      <<",\"reengage_step\":"<<(profile==L"recovery-reengage"?100:0)<<",\"observation_frames\":"<<observationFrames<<",\"death_count\":"<<deathCount<<",\"requested_distance\":"<<requestedDistance<<",\"observer_class\":19,\"corpse_class\":"<<corpseClass<<",\"room\":"<<room<<",\"death_room\":"<<deathRoom<<",\"adjacent_room_fixture\":"<<(deathRoom!=room?"true":"false")<<",\"player_id\":"<<d.get(player+0xC)
       <<",\"player_x\":"<<pp.first<<",\"player_y\":"<<pp.second<<",\"observer_x\":"<<op.first
       <<",\"observer_y\":"<<op.second<<",\"corpse_x\":"<<cp.first<<",\"corpse_y\":"<<cp.second<<",\"adjacent_rooms\":[";
     U adjacentList=d.get(room+0x24),adjacentCount=d.get(room+0x28);

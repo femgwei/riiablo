@@ -237,8 +237,14 @@ public class CofManager extends BaseEntitySystem {
     }
     reference.mode = mode;
     reference.sequenceFrame = -1;
+    Sequence sequence = mSequence.get(id);
+    reference.immediateRecoveryLayers = sequence != null
+        && (sequence.nativeChargePoint > 0 || sequence.playerSmite
+            || sequence.playerZeal || sequence.playerSacrifice || sequence.playerVengeance
+            || sequence.playerConversion || sequence.playerHolyShield || sequence.playerHolyBolt
+            || sequence.playerBlessedHammer || sequence.playerFistOfHeavens)
+        && mode == sequence.mode2;
     if (refreshDamage) {
-      Sequence sequence = mSequence.get(id);
       refreshMonsterElements(id, sequence != null && sequence.nativeMonster != null
           && mode == sequence.mode1 ? com.riiablo.engine.Engine.Monster.MODE_XX : mode);
     }

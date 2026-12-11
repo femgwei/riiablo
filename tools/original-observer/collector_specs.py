@@ -127,7 +127,16 @@ def validate_collector(name, scenario):
             return ROOT / "native-harness" / "build" / "d2game_barbarian_target.exe"
     if name == "native_runtime_trace" and isinstance(scenario, dict):
         allowed = {"scope", "seconds", "input", "skill", "level", "class", "render_state", "prepare_corpse", "target_corpse", "prepare_bone_armor_attacker", "target_nearby_monster", "prepare_teeth_target", "prepare_necromancer_target", "reuse_prepared_target", "select_skill", "curse_sequence", "curse_sequence_spacing_ms"}
-        allowed |= {"golem_sequence", "golem_sequence_spacing_ms"}
+        allowed |= {"golem_sequence", "golem_sequence_spacing_ms", "leap_fixture", "barbarian_buff_fixture",
+                    "barbarian_taunt_fixture", "barbarian_battle_cry_fixture", "barbarian_war_cry_fixture",
+                    "barbarian_howl_fixture", "barbarian_grim_ward_fixture", "barbarian_find_potion_fixture",
+                    "barbarian_find_item_fixture", "barbarian_bash_fixture", "barbarian_stun_fixture",
+                    "barbarian_concentrate_fixture", "barbarian_berserk_fixture",
+                    "barbarian_double_swing_fixture", "barbarian_double_throw_fixture", "barbarian_frenzy_fixture",
+                    "barbarian_whirlwind_fixture", "paladin_charge_fixture", "paladin_smite_fixture",
+                    "paladin_zeal_fixture", "paladin_sacrifice_fixture", "paladin_vengeance_fixture",
+                    "paladin_conversion_fixture", "paladin_holy_shield_fixture", "paladin_holy_bolt_fixture",
+                    "paladin_blessed_hammer_fixture", "paladin_fist_of_heavens_fixture"}
         if not set(scenario).issubset(allowed):
             raise ValueError("unsupported runtime trace scenario field")
         if scenario.get("scope", expected["scope"]) != expected["scope"]:
@@ -137,6 +146,32 @@ def validate_collector(name, scenario):
             raise ValueError("runtime trace seconds must be an integer in 1..30")
         if scenario.get("input") not in (None, "bash", "whirlwind", "encounter", "client_callchain", "d2gfx_callchain"):
             raise ValueError("runtime trace input must be bash, whirlwind, encounter, client_callchain or d2gfx_callchain")
+        for fixture, first_skill in (("leap_fixture", 132), ("barbarian_buff_fixture", 138),
+                                     ("barbarian_taunt_fixture", 137), ("barbarian_battle_cry_fixture", 146),
+                                     ("barbarian_war_cry_fixture", 154), ("barbarian_howl_fixture", 130),
+                                     ("barbarian_grim_ward_fixture", 150), ("barbarian_find_potion_fixture", 131),
+                                     ("barbarian_find_item_fixture", 142), ("barbarian_bash_fixture", 126),
+                                     ("barbarian_stun_fixture", 139), ("barbarian_concentrate_fixture", 144),
+                                     ("barbarian_berserk_fixture", 152), ("barbarian_double_swing_fixture", 133),
+                                     ("barbarian_double_throw_fixture", 140), ("barbarian_frenzy_fixture", 147),
+                                     ("barbarian_whirlwind_fixture", 151), ("paladin_charge_fixture", 107),
+                                     ("paladin_smite_fixture", 97), ("paladin_zeal_fixture", 106),
+                                     ("paladin_sacrifice_fixture", 96), ("paladin_vengeance_fixture", 111),
+                                     ("paladin_conversion_fixture", 116), ("paladin_holy_shield_fixture", 117),
+                                     ("paladin_holy_bolt_fixture", 101), ("paladin_blessed_hammer_fixture", 112),
+                                     ("paladin_fist_of_heavens_fixture", 121)):
+            corpse = first_skill in (131, 142, 150)
+            fields = {fixture, "class", "skill", "level", "input", "render_state", "scope", "seconds"}
+            if corpse:
+                fields |= {"prepare_corpse", "target_corpse"}
+            if fixture in scenario and (
+                    scenario[fixture] is not True or scenario.get("class") != (3 if fixture.startswith("paladin_") else 4)
+                    or scenario.get("skill") != first_skill or scenario.get("level") != 20
+                    or scenario.get("input") != "d2gfx_callchain"
+                    or scenario.get("render_state") != "minimized"
+                    or set(scenario) != fields
+                    or corpse and (scenario["prepare_corpse"] is not True or scenario["target_corpse"] is not True)):
+                raise ValueError("Capture requires the dedicated level20 minimized D2Gfx fixture")
         if "prepare_bone_armor_attacker" in scenario and (
                 scenario.get("input") != "d2gfx_callchain" or scenario["prepare_bone_armor_attacker"] is not True
                 or scenario.get("class") != 2 or scenario.get("skill") != 68

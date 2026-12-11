@@ -10,6 +10,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.riiablo.attributes.Attributes;
 import com.riiablo.attributes.Stat;
 import com.riiablo.attributes.StatRef;
+import com.riiablo.engine.Engine;
 import com.riiablo.engine.server.component.AttributesWrapper;
 import com.riiablo.engine.server.component.Angle;
 import com.riiablo.engine.server.component.Casting;
@@ -169,6 +170,7 @@ public class WhirlwindSystem extends IteratingSystem {
     resolveAttackWindows(entityId, runtime);
   }
 
+
   private void resolveAttackWindows(int entityId, WhirlwindRuntime runtime) {
     if (runtime.elapsedFrames + 0.0001f < runtime.nextAttackFrame) return;
     if (!runtime.attackTimerInitialized) {
@@ -253,8 +255,11 @@ public class WhirlwindSystem extends IteratingSystem {
     // movement frame.  Keep the authoritative presentation mode in sync so
     // headless traces and connected clients do not fall back to the A1
     // transition COF after the runtime is retired.
-    if (ownsCasting && mCofReference.has(entityId)) {
-      mCofReference.get(entityId).mode = com.riiablo.engine.Engine.Player.MODE_NU;
+    if (ownsCasting && mCofReference.has(entityId) && isAlive(entityId)) {
+      CofManager cofs = world.getSystem(CofManager.class);
+      if (cofs != null) cofs.setMode(entityId, Engine.Player.MODE_NU);
+      else mCofReference.get(entityId).mode = Engine.Player.MODE_NU;
+      mCofReference.get(entityId).sequenceFrame = -1;
     }
     if (mWhirlwindRuntime.has(entityId)) mWhirlwindRuntime.remove(entityId);
     Box2DBody physics = mBox2DBody.get(entityId);

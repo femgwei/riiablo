@@ -43,7 +43,7 @@ public final class WeaponSkillAttackProfile {
       ToIntFunction<String> hardPoints) {
     if (skill == null) throw new IllegalArgumentException("missing weapon skill");
     switch (skill.Id) {
-      case SkillId.BASH: case SkillId.STUN: case SkillId.CONCENTRATE:
+      case SkillId.BASH: case SkillId.STUN: case SkillId.CONCENTRATE: case SkillId.DOUBLE_SWING:
       case SkillId.FRENZY: case SkillId.BERSERK: case SkillId.ZEAL:
       case SkillId.SACRIFICE: case SkillId.JAB: case SkillId.FEND:
         return new WeaponSkillAttackProfile(skill, Math.max(1, level), hardPoints);

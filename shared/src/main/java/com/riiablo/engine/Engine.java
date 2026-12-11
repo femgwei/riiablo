@@ -88,7 +88,7 @@ public class Engine {
     public static final byte MODE_S3 = 10;
     public static final byte MODE_S4 = 11;
     public static final byte MODE_DD = 12;
-    //public static final byte MODE_GH = 13;
+    public static final byte MODE_KNOCKBACK = 13;
     public static final byte MODE_XX = 14;
     public static final byte MODE_RN = 15;
   }

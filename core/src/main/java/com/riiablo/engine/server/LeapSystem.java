@@ -81,10 +81,10 @@ public class LeapSystem extends IteratingSystem {
         leap.targetId, leap.destination.x, leap.destination.y, leap.duration);
     mLeap.remove(entityId);
     if (playerLeap) {
-      // A short flight can arrive before the S1 cursor reaches the hold.
-      // Resume at the landing point on this tick instead of sliding along
-      // the ground while the remaining airborne frames play out.
-      sequence.nativeLeapPoint = Math.max(sequence.nativeLeapPoint, NativePlayerLeapSequence.FLIGHT);
+      // On a short jump, let the animation step publish the contact pose
+      // once. On a longer jump it already drew that pose during the hold.
+      sequence.nativeLeapPoint = Math.max(
+          sequence.nativeLeapPoint, NativePlayerLeapSequence.FLIGHT - 1);
     }
     net.mostlyoriginal.api.event.common.EventSystem events =
         world.getSystem(net.mostlyoriginal.api.event.common.EventSystem.class);

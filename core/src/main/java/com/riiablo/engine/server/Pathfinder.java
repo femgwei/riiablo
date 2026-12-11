@@ -10,6 +10,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Pools;
 import com.riiablo.engine.server.component.Angle;
+import com.riiablo.engine.server.component.Casting;
 import com.riiablo.engine.server.component.AttributesWrapper;
 import com.riiablo.engine.server.component.Monster;
 import com.riiablo.engine.server.component.Player;
@@ -69,7 +70,7 @@ public class Pathfinder extends IteratingSystem {
   protected ComponentMapper<SummonedPet> mSummonedPet;
   protected ComponentMapper<MapWrapper> mMapWrapper;
   protected ComponentMapper<NativeUnitFlags> mNativeUnitFlags;
-  protected ComponentMapper<com.riiablo.engine.server.component.Casting> mCasting;
+  protected ComponentMapper<Casting> mCasting;
   /**
    * Optional for focused headless tests and legacy worlds.  The movement
    * queries below already treat a missing dynamic-collision service as an
@@ -172,6 +173,8 @@ public class Pathfinder extends IteratingSystem {
     // one-time location makes the server stop at its stale click position.
     boolean shouldRepath = false;
     int targetId = pathfind.targetEntityId;
+    Casting cast = mCasting.get(entityId);
+    boolean playerCharge = isPlayerChargePath(cast, targetId);
     if (targetId != Engine.INVALID_ENTITY && mPosition.has(targetId)) {
       Vector2 targetPos = mPosition.get(targetId).position;
       boolean dynamicTarget = mVelocity.has(targetId);
@@ -208,8 +211,8 @@ public class Pathfinder extends IteratingSystem {
       // Chase until the same footprint-aware range used to start the attack.
       // The player's +3 server hit allowance belongs to keyframe validation;
       // using it here stops the path before the client may begin attacking.
-      boolean inMeleeApproachRange = isInMeleeApproachRange(
-          actioneer, entityId, targetId)
+      boolean inMeleeApproachRange = (!playerCharge && isInMeleeApproachRange(
+          actioneer, entityId, targetId))
           // D2MOO's AI evaluates the live unit coordinates.  The combat
           // history can lag behind a newly blocked monster path by one tick;
           // use the same footprint-aware live check so the unit stops walking
@@ -340,14 +343,16 @@ public class Pathfinder extends IteratingSystem {
       }
     }
 
-    boolean running = VelocityModeChanger.isRunRequested(
+    boolean running = playerCharge || VelocityModeChanger.isRunRequested(
             mRunning.has(entityId), mTemporaryRunning.has(entityId))
         && (!mAttributes.has(entityId)
             || StaminaSystem.hasRunStamina(mAttributes.get(entityId)));
     velocity.movementRunning = running;
     float speed = velocity.speed(running);
-    com.riiablo.engine.server.component.Casting cast = mCasting.get(entityId);
-    if (isMonsterCharge(entityId)) {
+    if (playerCharge) {
+      speed = velocity.runSpeed * Math.max(Velocity.MIN_SPEED_MULTIPLIER,
+          velocity.baseSpeedMultiplier + cast.chargeVelocityBonusPercent / 100f);
+    } else if (isMonsterCharge(entityId)) {
       speed = NativeMonsterCharge.requestedSpeed(mMonster.get(entityId).monstats,
           files().skills.get(cast.skillId), velocity);
     }
@@ -395,6 +400,11 @@ public class Pathfinder extends IteratingSystem {
   static boolean isInMeleeApproachRange(
       Actioneer actioneer, int attackerId, int targetId) {
     return actioneer.isInMeleeRange(attackerId, targetId, 0);
+  }
+
+  private static boolean isPlayerChargePath(Casting cast, int targetId) {
+    return targetId != Engine.INVALID_ENTITY && cast != null && cast.chargeInitialized
+        && !cast.chargeHitProcessed && cast.chargeTargetId == targetId;
   }
 
   private boolean isMonsterCharge(int entityId) {
@@ -629,9 +639,13 @@ public class Pathfinder extends IteratingSystem {
       return false;
     }
 
-    Boolean nativeResult = NativePathRuntime.request(world,src,map,dynamicCollision,
-        target,targetEntityId,13,5,0);
-    if (nativeResult != null) return nativeResult;
+    // Player Charge uses the collision-checked entity approach below. The
+    // native ground-path runtime handles ordinary monster movement.
+    if (!isPlayerChargePath(mCasting.get(src), targetEntityId)) {
+      Boolean nativeResult = NativePathRuntime.request(world,src,map,dynamicCollision,
+          target,targetEntityId,13,5,0);
+      if (nativeResult != null) return nativeResult;
+    }
 
     Vector2 position = mPosition.get(src).position;
     // Fn023 changes the dynamic path to a straight coordinate flight with

@@ -73,6 +73,8 @@ import com.riiablo.engine.server.component.Networked;
 import com.riiablo.engine.server.component.Mercenary;
 import com.riiablo.engine.server.component.Object;
 import com.riiablo.engine.server.component.Position;
+import com.riiablo.engine.server.component.UnitStates;
+import com.riiablo.engine.server.state.StateId;
 import com.riiablo.graphics.BlendMode;
 import com.riiablo.graphics.PaletteIndexedBatch;
 import com.riiablo.drlg.TileGrid;
@@ -285,6 +287,7 @@ public class RenderSystem extends BaseEntitySystem {
   protected ComponentMapper<com.riiablo.engine.server.component.Monster> mMonster;
   protected ComponentMapper<Mercenary> mMercenary;
   protected ComponentMapper<com.riiablo.engine.server.component.Corpse> mCorpse;
+  protected ComponentMapper<UnitStates> mUnitStates;
   protected EntitySubscription debugEntitites;
 
   @Wire(name = "environment")
@@ -1326,7 +1329,14 @@ public class RenderSystem extends BaseEntitySystem {
     return frame == null ? null : frame.texture;
   }
 
+  private boolean isHiddenCorpse(int entity) {
+    UnitStates states = mUnitStates.get(entity);
+    return states != null && states.stateList != null
+        && states.stateList.hasState(StateId.CORPSE_NODRAW);
+  }
+
   private void drawEntity(Array<Integer>[] cache, int entity) {
+      if (isHiddenCorpse(entity)) return;
       com.riiablo.presentation.DruidWindPresentationSystem wind =
           world.getSystem(com.riiablo.presentation.DruidWindPresentationSystem.class);
       if (mMissile.has(entity) && wind != null && wind.hidesCarrier(entity)) return;
@@ -1523,7 +1533,7 @@ public class RenderSystem extends BaseEntitySystem {
         // paints a dark oval beneath the portal and makes it look like it has
         // a cast shadow.  Keep the filter local to portal objects so ordinary
         // monsters, NPCs, and scenery retain their normal shadows.
-        if (isPortalObject(entity)) continue;
+        if (isPortalObject(entity) || isHiddenCorpse(entity)) continue;
         Animation animation = mAnimationWrapper.get(entity).animation;
         Vector2 pos = renderPosition(entity);
         Vector2 tmp = iso.toScreen(tmpVec2.set(pos));

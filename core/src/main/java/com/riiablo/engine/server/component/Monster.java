@@ -232,6 +232,7 @@ public class Monster extends Component {
       case com.riiablo.engine.Engine.Monster.MODE_S3: return "S3";
       case com.riiablo.engine.Engine.Monster.MODE_S4: return "S4";
       case com.riiablo.engine.Engine.Monster.MODE_DD: return "DD";
+      case com.riiablo.engine.Engine.Monster.MODE_KNOCKBACK: return "KB";
       case com.riiablo.engine.Engine.Monster.MODE_XX: return "XX";
       case com.riiablo.engine.Engine.Monster.MODE_RN: return "RN";
       default: return "UNKNOWN(" + mode + ")";

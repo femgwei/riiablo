@@ -16,6 +16,7 @@ public class Weapons extends Excel<Weapons.Entry> {
     public int     _2handmaxdam;
     @Column public int     minmisdam;
     @Column public int     maxmisdam;
+    @Column public int     missiletype;
     @Column public int     reqstr;
     @Column public int     reqdex;
     /** Native strength/dexterity scaling used by hand-specific attacks. */

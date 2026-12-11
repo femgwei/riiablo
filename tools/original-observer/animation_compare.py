@@ -36,6 +36,13 @@ FRAME_FLAG_KEYFRAMES = {1: "ATK", 2: "MIS", 3: "SND", 4: "SKL"}
 
 def expected_capture_skill_mode(scenario):
     """Player mode expected by the reviewed runtime-capture fixtures."""
+    if (scenario.get("barbarian_bash_fixture") or scenario.get("barbarian_stun_fixture")
+            or scenario.get("barbarian_concentrate_fixture") or scenario.get("barbarian_berserk_fixture")):
+        return 7  # Barbarian A1.
+    if (scenario.get("barbarian_battle_cry_fixture") or scenario.get("barbarian_war_cry_fixture")
+            or scenario.get("barbarian_howl_fixture") or scenario.get("barbarian_grim_ward_fixture")
+            or scenario.get("barbarian_find_potion_fixture") or scenario.get("barbarian_find_item_fixture")):
+        return 10  # Barbarian SC.
     if scenario.get("class") == 2 and scenario.get("skill") == 73:
         return 7  # Poison Dagger uses the player's A1 melee mode.
     if scenario.get("class") == 2 and (scenario.get("skill") in (

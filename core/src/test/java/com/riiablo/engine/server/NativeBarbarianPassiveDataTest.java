@@ -15,15 +15,23 @@ import com.riiablo.RiiabloTest;
 import com.riiablo.attributes.Attributes;
 import com.riiablo.attributes.Stat;
 import com.riiablo.codec.excel.Skills;
+import com.riiablo.engine.Engine;
 import com.riiablo.engine.EntityFactory;
 import com.riiablo.engine.server.combat.CombatSystem;
 import com.riiablo.engine.server.component.AttributesWrapper;
+import com.riiablo.engine.server.component.AnimData;
+import com.riiablo.engine.server.component.Class;
+import com.riiablo.engine.server.component.CofReference;
+import com.riiablo.engine.server.component.MovementModes;
 import com.riiablo.engine.server.component.Player;
+import com.riiablo.engine.server.component.Position;
+import com.riiablo.engine.server.component.Running;
 import com.riiablo.engine.server.component.UnitStates;
 import com.riiablo.engine.server.component.Velocity;
 import com.riiablo.engine.server.component.serializer.StateSerializer;
 import com.riiablo.engine.server.skill.BarbarianSkills;
 import com.riiablo.engine.server.skill.SkillFormula;
+import com.riiablo.engine.server.skill.SkillId;
 import com.riiablo.engine.server.state.StateId;
 import com.riiablo.engine.server.state.StateList;
 import com.riiablo.engine.server.state.UnitState;
@@ -36,6 +44,56 @@ import net.mostlyoriginal.api.event.common.EventSystem;
 import org.junit.jupiter.api.Test;
 
 class NativeBarbarianPassiveDataTest extends RiiabloTest {
+  @Test
+  void increasedSpeedUpdatesDisplacementAndWalkRunAnimationTogether() {
+    NoopFactory factory = new NoopFactory();
+    World world = new World(new WorldConfigurationBuilder()
+        .with(new EventSystem(), new CofManager(), new StateUpdater(),
+            new VelocityModeChanger(false, true), new DynamicUnitCollisionSystem(false),
+            new VelocityAdder(), factory).build()
+        .register("factory", factory).register("map", new Map(0, 0)));
+    try {
+      int id = world.create();
+      CharData data = CharData.createRemote("SpeedBarbarian", (byte) Riiablo.BARBARIAN);
+      world.getMapper(Player.class).create(id).data = data;
+      world.getMapper(Class.class).create(id).type = Class.Type.PLR;
+      Attributes attrs = attributes();
+      attrs.base().put(Stat.stamina, 100f);
+      attrs.reset();
+      world.getMapper(AttributesWrapper.class).create(id).attrs = attrs;
+      world.getMapper(UnitStates.class).create(id).init(world, id);
+      Position position = world.getMapper(Position.class).create(id);
+      Velocity velocity = world.getMapper(Velocity.class).create(id).setPlayer(6, 9);
+      AnimData animation = world.getMapper(AnimData.class).create(id);
+      CofReference cof = world.getMapper(CofReference.class).create(id)
+          .set("BA", Engine.Player.MODE_NU);
+      world.getMapper(MovementModes.class).create(id)
+          .set(Engine.Player.MODE_NU, Engine.Player.MODE_WL, Engine.Player.MODE_RN);
+      world.setDelta(1f / 25f);
+
+      for (boolean running : new boolean[] {false, true}) {
+        if (running) world.getMapper(Running.class).create(id);
+        velocity.movementRunning = running;
+        for (int level : new int[] {0, 2, 0}) {
+          data.setSkillLevel(SkillId.INCREASED_SPEED, level);
+          velocity.velocity.set(velocity.speed(running), 0);
+          float before = position.position.x;
+          world.process();
+
+          assertEquals(running ? Engine.Player.MODE_RN : Engine.Player.MODE_WL, cof.mode);
+          assertEquals(level == 0 ? 0 : 18, velocity.nativePlayerVelocityBonus, 0.001f);
+          assertEquals(running ? level == 0 ? 151 : 169 : level == 0 ? 213 : 251,
+              animation.override);
+          float expectedStep = running ? level == 0 ? 0.5625f : 0.63f
+              : level == 0 ? 0.375f : 0.4425f;
+          assertEquals(expectedStep, position.position.x - before, 0.0001f);
+        }
+      }
+    } finally {
+      world.dispose();
+    }
+  }
+
   @Test
   void skillMoveRemovalRefreshesPassivesWithoutTickingOtherStates() {
     NoopFactory factory = new NoopFactory();

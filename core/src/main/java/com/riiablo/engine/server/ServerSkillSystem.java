@@ -929,6 +929,10 @@ public class ServerSkillSystem extends PassiveSystem {
         && !mMercenary.has(event.entityId)) return;
     Skills.Entry skill = files().skills.get(event.skillId);
     if (skill == null) return;
+    if (skill.Id == SkillId.DOUBLE_THROW) {
+      spawnDoubleThrow(event, skill);
+      return;
+    }
     if (skill.srvdofunc == 137) {
       applyFenrisRage(event, skill);
       return;
@@ -2155,6 +2159,8 @@ public class ServerSkillSystem extends PassiveSystem {
             + "block={} defense={}", event.entityId, event.skillId, shield.level,
         shield.duration, shield.getStatContributionValue(Stat.toblock),
         shield.getStatContributionValue(Stat.skill_armor_percent));
+    com.riiablo.engine.server.component.Sequence sequence = mSequence.get(event.entityId);
+    if (sequence != null && sequence.playerHolyShield) sequence.holyShieldApplied = true;
   }
 
   /** Native SrvDo018 self buff for Frozen/Shiver/Chilling Armor. */
@@ -3496,7 +3502,12 @@ public class ServerSkillSystem extends PassiveSystem {
           sharedHitTargets, skillLevel);
       if (missileId >= 0) {
         initializeSkillDamage(missileId, skill, event.entityId, skillLevel);
-        if (mMissile.has(missileId)) mMissile.get(missileId).range = range;
+        if (mMissile.has(missileId)) {
+          Missile projectile = mMissile.get(missileId);
+          // State-only waves still need their originating skill in SrvHit.
+          if (projectile.skillId < 0) projectile.skillId = skill.Id;
+          projectile.range = range;
+        }
         if (mVelocity.has(missileId)) {
           mVelocity.get(missileId).velocity.set(direction).setLength(velocity);
         }
@@ -6679,6 +6690,47 @@ public class ServerSkillSystem extends PassiveSystem {
       log.error("[BARBARIAN_FIND_ITEM] gold drop failed source={} corpse={} amount={}",
           source, corpseId, amount, t);
     }
+  }
+
+  private void spawnDoubleThrow(SkillDoEvent event, Skills.Entry skill) {
+    com.riiablo.engine.server.component.Sequence sequence = mSequence.get(event.entityId);
+    Player player = mPlayer.get(event.entityId);
+    if (sequence == null || !sequence.doubleThrow || player == null || player.data == null) return;
+    boolean left = (sequence.doubleSwingCursor >>> 8) >= AnimStepper.DOUBLE_THROW_SECOND_HIT;
+    ItemData items = player.data.getItems();
+    Item weapon = items.getEquippedThrowableWeapon(left ? BodyLoc.LARM : BodyLoc.RARM);
+    if (!hasQuantity(weapon) || !(weapon.base instanceof com.riiablo.codec.excel.Weapons.Entry)) return;
+    int type = ((com.riiablo.codec.excel.Weapons.Entry) weapon.base).missiletype;
+    Missiles.Entry row = type > 0 ? files().Missiles.get(type) : null;
+    if (row == null || !mAttributesWrapper.has(event.entityId)) return;
+    int level = Math.max(1, getSkillLevel(event.entityId, skill.Id));
+    Vector2 origin = mPosition.get(event.entityId).position;
+    Vector2 direction = resolveTargetPoint(event, origin, new Vector2()).sub(origin);
+    if (direction.isZero()) direction.set(Vector2.X);
+    int id = createMissile(row, direction.nor(), origin, event.entityId, null, level);
+    if (id < 0 || !mMissile.has(id)) return;
+    Missile projectile = mMissile.get(id);
+    Attributes owner = mAttributesWrapper.get(event.entityId).attrs;
+    com.riiablo.engine.server.combat.WeaponAttackSource source =
+        new com.riiablo.engine.server.combat.WeaponAttackSource(owner, items, weapon, false, true);
+    MissileDamageResolver.initializeOrdinaryWeapon(files(), projectile, owner, source,
+        stateList(event.entityId), level, true, NativeUnitRandom.unit(world, gameSeed(), event.entityId));
+    int toHit = skill.ToHit + (level - 1) * skill.LevToHit;
+    int damage = SkillFormula.evaluate(skill.calc1, skill, level,
+        name -> getBaseSkillLevel(event.entityId, name));
+    if (projectile.damage != null) {
+      projectile.damage.base().add(Stat.tohit, toHit);
+      projectile.damage.reset();
+    }
+    if (projectile.nativePhysical != null) {
+      projectile.nativePhysical = projectile.nativePhysical.withAdditionalDamagePercent(damage);
+    }
+    projectile.skillId = skill.Id;
+    projectile.damageLevel = level;
+    int remaining = weapon.attrs.base().get(Stat.quantity).asInt() - 1;
+    weapon.attrs.base().put(Stat.quantity, remaining);
+    StatRef aggregate = weapon.attrs.aggregate().get(Stat.quantity);
+    if (aggregate != null) aggregate.set(remaining);
   }
 
   private String resolveThrowableMissile(int entityId, int skillId, Skills.Entry skill) {

@@ -205,6 +205,8 @@ public class Actioneer extends PassiveSystem {
     if (!mVelocity.has(entityId)) {
       return;
     }
+    Casting casting = mCasting.get(entityId);
+    if (casting != null && casting.chargeInitialized) cancelCasting(entityId, "movement_order");
     // A ground command replaces entity-follow/interaction intent. Leaving the
     // old Target attached lets release handling revive a stale target while
     // the player is already following a new ground path.
@@ -221,6 +223,8 @@ public class Actioneer extends PassiveSystem {
       mTarget.remove(entityId);
       moveTo(entityId, null);
     } else {
+      Casting casting = mCasting.get(entityId);
+      if (casting != null && casting.chargeInitialized) cancelCasting(entityId, "movement_order");
       mTarget.create(entityId).target = targetId;
       Vector2 destination = mPosition.get(targetId).position;
       // NPCs, waypoints and objects are interaction targets, not walkable
@@ -310,7 +314,13 @@ public class Actioneer extends PassiveSystem {
     boolean hadCasting = mCasting.has(entityId);
     boolean hadSequence = mSequence.has(entityId);
     boolean arctic = hadSequence && mSequence.get(entityId).nativeArcticBlast;
-    if (hadCasting && mCasting.get(entityId).diabRun != null) pathfinder.findPath(entityId, null);
+    if (hadCasting && mCasting.get(entityId).skillId == SkillId.CONCENTRATE) {
+      clearConcentrate(entityId);
+    }
+    if (hadCasting) {
+      Casting casting = mCasting.get(entityId);
+      if (casting.diabRun != null || casting.chargeInitialized) pathfinder.findPath(entityId, null);
+    }
     if (hadCasting) mCasting.remove(entityId);
     if (hadSequence) mSequence.remove(entityId);
     if (arctic) {
@@ -439,6 +449,13 @@ public class Actioneer extends PassiveSystem {
       }
     }
 
+    if (skillId == SkillId.DOUBLE_SWING && (!hasTwoFrenzyWeapons(entityId)
+        || !isInMeleeRangeAtTick(entityId, targetId, 0, snapshotTick))) return;
+    if (skillId == SkillId.DOUBLE_THROW && (!mPlayer.has(entityId)
+        || mPlayer.get(entityId).data == null
+        || !hasPositiveQuantity(mPlayer.get(entityId).data.getItems().getEquippedThrowableWeapon(BodyLoc.RARM))
+        || !hasPositiveQuantity(mPlayer.get(entityId).data.getItems().getEquippedThrowableWeapon(BodyLoc.LARM)))) return;
+
     if (skill != null && skill.srvdofunc == 9 && !hasTwoFrenzyWeapons(entityId)) {
       log.info("[FRENZY] phase=cast_reject entity={} skill={} reason=requires_two_melee_weapons",
           entityId, skillId);
@@ -505,6 +522,18 @@ public class Actioneer extends PassiveSystem {
     mAngle.get(entityId).target.set(targetVec).sub(entityPos).nor();
     Sequence actionSequence = mSequence.create(entityId)
         .sequence(mode, mMovementModes.get(entityId).NU);
+    actionSequence.doubleSwing = type == Class.Type.PLR
+        && (skillId == SkillId.DOUBLE_SWING || skillId == SkillId.FRENZY);
+    actionSequence.doubleThrow = type == Class.Type.PLR && skillId == SkillId.DOUBLE_THROW;
+    actionSequence.playerSmite = type == Class.Type.PLR && skillId == SkillId.SMITE;
+    actionSequence.playerZeal = type == Class.Type.PLR && skillId == SkillId.ZEAL;
+    actionSequence.playerSacrifice = type == Class.Type.PLR && skillId == SkillId.SACRIFICE;
+    actionSequence.playerVengeance = type == Class.Type.PLR && skillId == SkillId.VENGEANCE;
+    actionSequence.playerConversion = type == Class.Type.PLR && skillId == SkillId.CONVERSION;
+    actionSequence.playerHolyShield = type == Class.Type.PLR && skillId == SkillId.HOLY_SHIELD;
+    actionSequence.playerHolyBolt = type == Class.Type.PLR && skillId == SkillId.HOLY_BOLT;
+    actionSequence.playerBlessedHammer = type == Class.Type.PLR && skillId == SkillId.BLESSED_HAMMER;
+    actionSequence.playerFistOfHeavens = type == Class.Type.PLR && skillId == SkillId.FIST_OF_THE_HEAVENS;
     if (type == Class.Type.PLR && nativeArcticBlast(skill)) {
       actionSequence.nativeArcticBlast = true;
       actionSequence.nativeArcticFirstTick = true;
@@ -552,6 +581,7 @@ public class Actioneer extends PassiveSystem {
       case MON: return type.getMode(skill.monanim);
       case PLR: {
         if (nativeArcticBlast(skill)) return Engine.Player.MODE_S1;
+        if (skill.Id == SkillId.DOUBLE_THROW) return Engine.Player.MODE_TH;
         if (skill.Id == SkillId.LEAP || skill.Id == SkillId.LEAP_ATTACK) return Engine.Player.MODE_S1;
         int mode = type.getMode(skill.anim);
         // Player SQ is a hard-coded native sequence rather than a COF mode.
@@ -867,6 +897,9 @@ public class Actioneer extends PassiveSystem {
     // requires one, so it must still execute on the animation keyframe.
     boolean frenzyRetarget = BarbarianSkills.isFrenzy(skill)
         && casting.frenzyInitialized && (casting.frenzyStrikeIndex & 1) != 0;
+    Sequence swing = skill.Id == SkillId.DOUBLE_SWING ? mSequence.get(event.entityId) : null;
+    boolean doubleSwingRetarget = swing != null && swing.doubleSwing
+        && (swing.doubleSwingCursor >>> 8) >= AnimStepper.DOUBLE_SWING_SECOND_HIT;
     boolean furyRetarget = DruidSkills.isFury(skill)
         && casting.furyInitialized && casting.furyRemainingStrikes > 0;
     boolean zealRetarget = skill != null && skill.Id == SkillId.ZEAL
@@ -878,7 +911,8 @@ public class Actioneer extends PassiveSystem {
     // SrvDo094 only consumes the unit's own sequence action. Its prey pointer
     // is not dereferenced by native Submerge and must not gate the final hold.
     if (!targetDead || skill.srvdofunc == 94 || skill.srvdofunc == 104 || NativeDiabWall.supports(skill)
-        || allowsDeadTarget(skill) || frenzyRetarget || furyRetarget
+        || allowsDeadTarget(skill) || frenzyRetarget || doubleSwingRetarget || furyRetarget
+        || skill.Id == SkillId.DOUBLE_THROW
         || zealRetarget || fendRetarget || telekinesisItem) {
       if (skill.srvdofunc == 116) casting.shapeShiftProcessed = true;
       srvdofunc(event.entityId, skill.srvdofunc, casting.targetId, casting.targetVec);
@@ -1005,18 +1039,20 @@ public class Actioneer extends PassiveSystem {
           ? casting.chargeTargetId : casting.targetId;
       if (chargeTarget == Engine.INVALID_ENTITY || !isAlive(chargeTarget)
           || !mPosition.has(chargeTarget)) {
-        if (mVelocity.has(event.entityId)) mVelocity.get(event.entityId).clearModeSpeedBonus();
-        mCasting.remove(event.entityId);
-        if (mSequence.has(event.entityId)) mSequence.remove(event.entityId);
+        cancelCasting(event.entityId, "charge_target_dead_or_missing");
         log.info("[PALADIN_CHARGE] phase=cancel source={} target={} reason=target_dead_or_missing",
             event.entityId, chargeTarget);
         return;
       }
-      if (!isInMeleeRangeAtTick(event.entityId, chargeTarget, 3, currentCombatTick())) {
+      if (!isInLiveMeleeRange(event.entityId, chargeTarget)) {
         // Refresh the target path on every animation cycle. This mirrors the
         // native dynamic-target branch and also recovers a path that was
         // consumed when the unit reached an obstructed waypoint.
-        pathfinder.findPath(event.entityId, mPosition.get(chargeTarget).position, true, chargeTarget);
+        if (!pathfinder.findPath(
+            event.entityId, mPosition.get(chargeTarget).position, true, chargeTarget)) {
+          cancelCasting(event.entityId, "charge_unreachable_target");
+          return;
+        }
         if (mSequence.has(event.entityId) && completedSkill != null && mClass.has(event.entityId)
             && mMovementModes.has(event.entityId)) {
           mSequence.get(event.entityId).sequence(
@@ -1087,14 +1123,6 @@ public class Actioneer extends PassiveSystem {
           casting.furyRemainingStrikes, casting.furyStrikeIndex + 1);
       return;
     }
-    if (casting.zealInitialized
-        && casting.zealRemainingStrikes > 0
-        && casting.zealStrikeProcessed) {
-      log.info("[PALADIN_ZEAL] phase=continue source={} nextTarget={} remaining={} nextStrike={}",
-          event.entityId, casting.zealCurrentTargetId,
-          casting.zealRemainingStrikes, casting.zealStrikeIndex + 1);
-      return;
-    }
     if (casting.fendInitialized
         && casting.fendRemainingStrikes > 0
         && casting.fendStrikeProcessed) {
@@ -1108,18 +1136,18 @@ public class Actioneer extends PassiveSystem {
           event.entityId, casting.skillId);
       return;
     }
-    // Charge's velocity bonus belongs only to the active charge attempt.  If
-    // the impact callback was skipped (for example a blocked/missed keyframe),
-    // the normal animation cleanup still has to remove it before retiring the
-    // cast; otherwise the player keeps the Charge movement speed permanently.
-    if (casting.chargeInitialized && mVelocity.has(event.entityId)) {
-      mVelocity.get(event.entityId).clearModeSpeedBonus();
-    }
+    if (casting.chargeInitialized) pathfinder.findPath(event.entityId, null);
+    if (casting.skillId == SkillId.CONCENTRATE) clearConcentrate(event.entityId);
     mCasting.remove(event.entityId);
     
-    if (targetDead && mSequence.has(event.entityId)) {
+    // These casts target corpses from the start. Their sequence still owns the
+    // return to neutral.
+    if (targetDead && (completedSkill == null
+        || completedSkill.Id != SkillId.GRIM_WARD && completedSkill.Id != SkillId.FIND_POTION
+            && completedSkill.Id != SkillId.FIND_ITEM)
+        && mSequence.has(event.entityId)) {
       log.trace("Target {} is dead, stopping attack sequence for {}", completedTargetId, event.entityId);
-      mSequence.remove(event.entityId);
+      if (!casting.chargeInitialized) mSequence.remove(event.entityId);
       if (mTarget.has(event.entityId)) {
         mTarget.remove(event.entityId);
       }
@@ -1190,6 +1218,7 @@ public class Actioneer extends PassiveSystem {
         if (states != null && states.stateList != null) {
           states.stateList.removeState(StateId.WHIRLWIND);
           states.stateList.removeState(StateId.BERSERK);
+          states.stateList.removeState(StateId.CONCENTRATE);
         }
       }
       log.info("[PLAYER_DEATH] action state cleared entity={} killer={}", event.victim, event.killer);
@@ -1714,16 +1743,15 @@ public class Actioneer extends PassiveSystem {
           charge.targetId = targetId;
           charge.targetVec.set(mPosition.get(targetId).position);
           charge.chargeVelocityBonusPercent = PaladinSkills.getChargeVelocityBonus(chargeSkill);
-          if (mVelocity.has(entityId)) {
-            mVelocity.get(entityId).setModeSpeedBonusPercent(charge.chargeVelocityBonusPercent);
-          }
-          boolean inRange = isInMeleeRangeAtTick(entityId, targetId, 3, currentCombatTick());
+          boolean inRange = isInLiveMeleeRange(entityId, targetId);
           if (!inRange) {
             boolean path = pathfinder.findPath(entityId, mPosition.get(targetId).position, true, targetId);
+            if (path && mSequence.has(entityId)) mSequence.get(entityId).mode1 = Engine.Player.MODE_RN;
             log.info("[PALADIN_CHARGE] phase=start source={} target={} level={} inRange={} path={} "
                     + "velocityBonus={} damagePct={}", entityId, targetId, level, inRange, path,
                 charge.chargeVelocityBonusPercent,
                 PaladinSkills.getChargeDamagePercent(chargeSkill, level));
+            if (!path) cancelCasting(entityId, "charge_unreachable_target");
           } else {
             log.info("[PALADIN_CHARGE] phase=start source={} target={} level={} inRange=true "
                     + "damagePct={}", entityId, targetId, level,
@@ -2011,6 +2039,7 @@ public class Actioneer extends PassiveSystem {
       case 52: // Dragon Flight finisher hit
       case 2: // Berserk and other native SrvDo002 melee skills
       case 9: // player Frenzy
+      case 70: // Double Swing
       case 109: { // monster Frenzy / BloodLordFrenzy
         Casting vengeanceCasting = mCasting.get(entityId);
         Skills.Entry vengeanceSkill = vengeanceCasting != null
@@ -2036,6 +2065,23 @@ public class Actioneer extends PassiveSystem {
         boolean frenzyAttack = srvdofunc == 9 || srvdofunc == 109;
         int frenzyStrike = -1;
         Item frenzyWeapon = null;
+        Item doubleSwingWeapon = null;
+        boolean leftSwing = false;
+        if (srvdofunc == 70) {
+          Sequence swing = mSequence.get(entityId);
+          if (activeCasting == null || swing == null || !swing.doubleSwing
+              || !hasTwoFrenzyWeapons(entityId)) break;
+          leftSwing = (swing.doubleSwingCursor >>> 8) >= AnimStepper.DOUBLE_SWING_SECOND_HIT;
+          if (leftSwing) {
+            targetId = findNextMeleeSearchTarget(entityId, targetId);
+            if (targetId == Engine.INVALID_ENTITY) break;
+            activeCasting.targetId = targetId;
+            activeCasting.targetVec.set(mPosition.get(targetId).position);
+          }
+          if (targetId == Engine.INVALID_ENTITY
+              || !isInMeleeRange(entityId, targetId, leftSwing ? 3 : 0)) break;
+          doubleSwingWeapon = frenzyWeapon(entityId, leftSwing ? 1 : 0);
+        }
         boolean dragonTalon = srvdofunc == 42;
         boolean dragonTalonLastKick = false;
         boolean dragonClaw = srvdofunc == 46;
@@ -2330,6 +2376,10 @@ public class Actioneer extends PassiveSystem {
           activeCasting.weaponSkillCombat = null;
           activeCasting.weaponSkillPrepared = false;
           activeCasting.weaponSkillProcessed = true;
+        } else if (doubleSwingWeapon != null) {
+          combat = rollWeaponSkill(entityId, targetId, activeSkill, activeSkillLevel, leftSwing);
+          log.info("[DOUBLE_SWING] entity={} target={} hand={} hit={} blocked={}",
+              entityId, targetId, leftSwing ? "left" : "right", combat.hit, combat.blocked);
         } else if (frenzyAttack && srvdofunc == 9 && frenzyWeapon != null) {
           combat = rollWeaponSkill(entityId, targetId, activeSkill, activeSkillLevel,
               (frenzyStrike & 1) != 0);
@@ -2552,6 +2602,10 @@ public class Actioneer extends PassiveSystem {
           break;
         }
 
+        if (barbarianWeaponSkill && activeSkill.Id == SkillId.CONCENTRATE) {
+          dispatchSkillHitOverlay(targetId, activeSkill.Id);
+        }
+
         if (frenzyAttack) {
           mFrenzyRuntime.create(entityId).set(activeCasting.skillId, true);
         }
@@ -2561,7 +2615,8 @@ public class Actioneer extends PassiveSystem {
         // unblocked combat record: players may wear down the active weapon,
         // and only player defenders may wear down armor.  Hireling equipment
         // deliberately stays outside this player-only durability path.
-        Item durabilityWeapon = frenzyWeapon != null ? frenzyWeapon
+        Item durabilityWeapon = doubleSwingWeapon != null ? doubleSwingWeapon
+            : frenzyWeapon != null ? frenzyWeapon
             : berserkWeapon != null ? berserkWeapon
             : dragonClawWeapon != null ? dragonClawWeapon
             : activeAttackWeapon(entityId);
@@ -2678,16 +2733,17 @@ public class Actioneer extends PassiveSystem {
               damage, appliedDamage, hpBefore, hpAfter, attackingMonster.resurrected,
               attackingMonster.resurrectedBy, attackingMonster.playerRevive);
         }
-        if (hpAfter > 0f) HitReactionResolver.queueMonsterMeleeDamage(
-            world, files(), entityId, targetId, combat, gameSeed());
-
-        // Bash carries the native knockback result flag. Apply it only after
-        // a successful, unblocked hit so misses never move the target.
-        if (barbarianWeaponSkill && activeSkill.Id == SkillId.BASH
-            && mPosition.has(entityId) && mPosition.has(targetId)) {
-          StatusEffectApplier.forWorld(world).applyKnockback(entityId, targetId,
-              mPosition.get(entityId).position.x, mPosition.get(entityId).position.y,
-              mPosition.get(targetId).position.x, mPosition.get(targetId).position.y);
+        if (hpAfter > 0f) {
+          boolean bash = barbarianWeaponSkill && activeSkill.Id == SkillId.BASH;
+          if (barbarianWeaponSkill && activeSkill.Id == SkillId.STUN) {
+            applyBarbarianStun(entityId, targetId, activeSkill, activeSkillLevel);
+          }
+          if (!bash || !startBashKnockback(entityId, targetId)) {
+            HitReactionResolver.queueMonsterMeleeDamage(
+                world, files(), entityId, targetId, combat, gameSeed());
+          }
+          if (bash) events.dispatch(com.riiablo.engine.server.event.UnitOverlayEvent.obtain(
+              targetId, "bash"));
         }
 
         if (progressiveRelease != null && progressiveRelease.hasEffects()) {
@@ -2971,6 +3027,8 @@ public class Actioneer extends PassiveSystem {
             state != null ? state.maxStaminaModifier : 0);
         break;
       }
+      case 74: // Double Throw projectiles are dispatched by ServerSkillSystem.
+        break;
       default:
         log.warn("Unsupported srvdofunc({}) for {}", srvdofunc, entityId);
         // TODO: default case will log an error when all valid cases are enumerated
@@ -3840,15 +3898,19 @@ public class Actioneer extends PassiveSystem {
     casting.fireClawsPrepared = false;
     // Native SrvDo002 selects SrvOverlay from the prepared successful-hit
     // record, including zero-damage hits. A blocked hit clears that flag.
-    com.riiablo.codec.excel.NativeSkills.Entry skill = files().NativeSkills == null
-        ? null : files().NativeSkills.get(SkillId.FIRE_CLAWS);
-    String overlay = skill == null ? null : skill.string("srvoverlay");
-    if (combat.hit && !combat.blocked && isAlive(targetId)
-        && overlay != null && !overlay.isEmpty()) {
-      events.dispatch(com.riiablo.engine.server.event.UnitOverlayEvent.obtain(
-          targetId, overlay));
+    if (combat.hit && !combat.blocked && isAlive(targetId)) {
+      dispatchSkillHitOverlay(targetId, SkillId.FIRE_CLAWS);
     }
     resolveDruidElementalMeleeDamage(entityId, targetId, combat, "FIRE_CLAWS");
+  }
+
+  private void dispatchSkillHitOverlay(int targetId, int skillId) {
+    com.riiablo.codec.excel.NativeSkills.Entry skill = files().NativeSkills == null
+        ? null : files().NativeSkills.get(skillId);
+    String overlay = skill == null ? null : skill.string("srvoverlay");
+    if (overlay != null && !overlay.isEmpty()) {
+      events.dispatch(com.riiablo.engine.server.event.UnitOverlayEvent.obtain(targetId, overlay));
+    }
   }
 
   /**
@@ -3902,8 +3964,19 @@ public class Actioneer extends PassiveSystem {
     }
     if (casting.zealRemainingStrikes > 0) {
       int next = findNextFrenzyTarget(entityId, target);
-      if (next != Engine.INVALID_ENTITY) casting.zealCurrentTargetId = next;
-      else casting.zealRemainingStrikes = 0;
+      if (next != Engine.INVALID_ENTITY) {
+        casting.zealCurrentTargetId = next;
+        AnimData anim = mAnimData.get(entityId);
+        if (anim != null && mSequence.has(entityId) && skill.Param != null && skill.Param.length > 1) {
+          // SrvDo013 rolls back the elapsed whole frames at the attack marker.
+          int rollback = Math.max(0, Math.min(100, skill.Param[1]));
+          int frame = anim.frame >>> 8;
+          int rewound = frame * (100 - rollback) / 100;
+          if (rewound < frame) anim.frame = rewound << 8;
+        }
+      } else {
+        casting.zealRemainingStrikes = 0;
+      }
     }
     log.info("[PALADIN_ZEAL] phase=strike source={} index={} target={} result={} damage={} hp={} -> {} remaining={}",
         entityId, casting.zealStrikeIndex, target,
@@ -4608,6 +4681,50 @@ public class Actioneer extends PassiveSystem {
             skill, level, name -> baseSkillLevel(entityId, name)));
   }
 
+  private void applyBarbarianStun(int attacker, int target, Skills.Entry skill, int level) {
+    int duration = BarbarianSkills.getStunDuration(skill, level, name -> baseSkillLevel(attacker, name));
+    if (duration <= 0) return;
+    Monster monster = mMonster.get(target);
+    int uniqueRoll = monster != null && MonsterRank.isUnique(monster.rank)
+        ? NativeUnitRandom.unit(world, gameSeed(), attacker).nextInt(100) : 99;
+    duration = BarbarianSkills.resolveWarCryStunDuration(
+        monster, mPlayer.has(target), mMercenary.has(target), duration, uniqueRoll);
+    if (duration <= 0) return;
+    if (!mUnitStates.has(target)) mUnitStates.create(target).init(world, target);
+    UnitState stun = mUnitStates.get(target).stateList.addState(StateId.STUNNED, duration, level, attacker);
+    if (stun == null) return;
+    // The native hit replaces the expiry even when the new stun is shorter.
+    stun.duration = duration;
+    stun.initialDuration = duration;
+    stun.sourceEntityId = attacker;
+    stun.skillId = skill.Id;
+    stun.needsSync = true;
+  }
+
+  private boolean startBashKnockback(int attacker, int target) {
+    Monster monster = mMonster.get(target);
+    CofReference reference = mCofReference.get(target);
+    CofManager manager = world.getSystem(CofManager.class);
+    if (monster != null && monster.monstats2 != null && monster.monstats2.mMode != null
+        && monster.monstats2.mMode.length > Engine.Monster.MODE_KNOCKBACK
+        && monster.monstats2.mMode[Engine.Monster.MODE_GH]
+        && monster.monstats2.mMode[Engine.Monster.MODE_KNOCKBACK]
+        && reference != null && manager != null && pathfinder != null) {
+      mCasting.remove(target);
+      pathfinder.findNativeKnockbackServer(target, attacker, 5);
+      mSequence.create(target).sequence(Engine.Monster.MODE_KNOCKBACK, Engine.Monster.MODE_GH).started = true;
+      manager.setMode(target, Engine.Monster.MODE_KNOCKBACK, true);
+      return true;
+    }
+    if (monster == null && mPosition.has(attacker) && mPosition.has(target)) {
+      Vector2 source = mPosition.get(attacker).position;
+      Vector2 victim = mPosition.get(target).position;
+      StatusEffectApplier.forWorld(world).applyKnockback(attacker, target,
+          source.x, source.y, victim.x, victim.y);
+    }
+    return false;
+  }
+
   /** Native SrvSt32 setup for player Bash/Stun/Concentrate. */
   private void prepareBarbarianWeaponSkill(int entityId, int targetId) {
     Casting casting = mCasting.get(entityId);
@@ -4633,6 +4750,20 @@ public class Actioneer extends PassiveSystem {
     casting.weaponSkillCombat = rollWeaponSkill(entityId, targetId, skill, level, false);
     casting.weaponSkillTargetId = targetId;
     casting.weaponSkillPrepared = true;
+    if (skill.Id == SkillId.CONCENTRATE && "concentrate".equalsIgnoreCase(skill.aurastate)) {
+      UnitStates states = mUnitStates.create(entityId);
+      if (states.stateList == null) states.init(world, entityId);
+      UnitState state = states.stateList.addState(StateId.CONCENTRATE, 0, level, entityId);
+      if (state != null) {
+        state.skillId = skill.Id;
+        String formula = skill.aurastatcalc == null || skill.aurastatcalc.length == 0
+            ? null : skill.aurastatcalc[0];
+        int defense = SkillFormula.evaluate(formula, skill, level,
+            name -> baseSkillLevel(entityId, name));
+        state.setNativeModifier(Stat.skill_armor_percent, defense);
+        state.needsSync = true;
+      }
+    }
     log.info("[BARBARIAN_MELEE] phase=start source={} target={} skill={} level={} "
             + "damagePercent={} attackRating={} chance={} hit={}",
         entityId, targetId, skill.skill, level,
@@ -4640,6 +4771,11 @@ public class Actioneer extends PassiveSystem {
             skill, level, name -> baseSkillLevel(entityId, name)).enhancedDamage,
         casting.weaponSkillCombat.attackRating, casting.weaponSkillCombat.hitChance,
         casting.weaponSkillCombat.hit);
+  }
+
+  private void clearConcentrate(int entityId) {
+    StateList states = stateList(entityId);
+    if (states != null) states.removeState(StateId.CONCENTRATE);
   }
 
   private static boolean isBarbarianSrvDo002Skill(Skills.Entry skill) {
@@ -4849,8 +4985,24 @@ public class Actioneer extends PassiveSystem {
     drainPlayerMeleeDurability(attackerId, weapon, targetId);
   }
 
+  boolean selectLeapAttackLandingTarget(int entityId) {
+    Casting casting = mCasting.get(entityId);
+    if (casting == null || casting.skillId != SkillId.LEAP_ATTACK) return false;
+    int target = casting.targetId;
+    if (target != Engine.INVALID_ENTITY && isAlive(target)
+        && mPosition.has(target) && isValidFrenzyTarget(entityId, target)) return true;
+    // SrvDo078 searches melee range + 4 around the landing point if the
+    // original target is unavailable.
+    casting.targetId = findNextMeleeSearchTarget(entityId, Engine.INVALID_ENTITY);
+    return casting.targetId != Engine.INVALID_ENTITY;
+  }
+
   /** D2MOO sub_6FD107F0: next GUID in melee+4 range, wrapping to the first. */
   private int findNextFrenzyTarget(int sourceId, int previousTargetId) {
+    return findNextMeleeSearchTarget(sourceId, previousTargetId);
+  }
+
+  private int findNextMeleeSearchTarget(int sourceId, int previousTargetId) {
     if (!mPosition.has(sourceId)) return Engine.INVALID_ENTITY;
     Vector2 source = mPosition.get(sourceId).position;
     float range = getMeleeRange(sourceId) + 4f;
@@ -6346,9 +6498,8 @@ public class Actioneer extends PassiveSystem {
           entityId, resolvedTarget);
       return;
     }
-    // Charge impact is evaluated on the tick where the unit reaches the target,
-    // not on the cast-start snapshot (the latter is intentionally out of range).
-    if (!isInMeleeRangeAtTick(entityId, resolvedTarget, 3, currentCombatTick())) {
+    // SrvDo067 uses the player's live weapon range with no range bonus.
+    if (!isInLiveMeleeRange(entityId, resolvedTarget)) {
       log.info("[PALADIN_CHARGE] phase=hit_reject source={} target={} reason=not_in_range",
           entityId, resolvedTarget);
       return;
@@ -6367,13 +6518,13 @@ public class Actioneer extends PassiveSystem {
         weaponMastery(entityId, weapon, false), nativeDifficultyContext());
     casting.chargeHitProcessed = true;
     casting.chargeTargetId = resolvedTarget;
+    pathfinder.findPath(entityId, null);
     int bonus = Math.max(0, PaladinSkills.getChargeDamagePercent(skill, level));
     float multiplier = (100f + bonus) / 100f;
     events.dispatch(MeleeAttackEvent.obtain(
         entityId, resolvedTarget, combat.hit, combat.blocked));
     if (!combat.hit || combat.blocked) {
       if (combat.blocked) queueHitReaction(resolvedTarget, combat);
-      if (mVelocity.has(entityId)) mVelocity.get(entityId).clearModeSpeedBonus();
       log.info("[PALADIN_CHARGE] phase=hit_result source={} target={} result={} chance={} bonusPct={}",
           entityId, resolvedTarget, combat.blocked ? "blocked" : "miss", combat.hitChance, bonus);
       return;
@@ -6390,7 +6541,6 @@ public class Actioneer extends PassiveSystem {
     DamageSettlement.commit(world, damageEvent);
     if (hp.asFixed() < 0f) hp.set(0f);
     applyCombatStates(entityId, resolvedTarget, combat);
-    if (mVelocity.has(entityId)) mVelocity.get(entityId).clearModeSpeedBonus();
     log.info("[PALADIN_CHARGE] phase=hit_result source={} target={} result=hit chance={} "
             + "damage={} hp={} -> {} bonusPct={} attackRating={}", entityId, resolvedTarget,
         combat.hitChance, applied, before, hp.asFixed(), bonus, attackRating);

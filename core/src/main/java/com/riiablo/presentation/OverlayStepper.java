@@ -33,6 +33,17 @@ public class OverlayStepper extends IntervalIteratingSystem {
         overlay.animation.setFrameDelta(delta);
         overlay.animation.setFrame((int) Math.min(frames - 1, (long) overlay.nativeFrame * delta >> 8));
       }
+    } else if (overlay.entry != null && ("taunt".equalsIgnoreCase(overlay.entry.overlay)
+        || "battlecry".equalsIgnoreCase(overlay.entry.overlay)
+        || "warcry".equalsIgnoreCase(overlay.entry.overlay)
+        || "bash".equalsIgnoreCase(overlay.entry.overlay)
+        || "stun".equalsIgnoreCase(overlay.entry.overlay)
+        || "berserkfront".equalsIgnoreCase(overlay.entry.overlay)
+        || "berserkback".equalsIgnoreCase(overlay.entry.overlay)
+        || "curse_hit".equalsIgnoreCase(overlay.entry.overlay)
+        || "curseterror".equalsIgnoreCase(overlay.entry.overlay))) {
+      // The native 8.8 clock accumulates AnimRate without float tick drift.
+      overlay.animation.updateNativeFrames(1);
     } else overlay.animation.update(SimulationClock.STEP_SECONDS);
   }
 }

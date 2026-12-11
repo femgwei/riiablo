@@ -578,7 +578,21 @@ public final class BarbarianSkills {
         + (Math.max(1, skillLevel) - 1) * skill.Param[1]);
   }
 
-  /** D2Game SUNITDMG stun eligibility/caps used after SrvDmg07. */
+  /** D2Common SKILLS_GetElementalLength uses three level bands and a percent synergy. */
+  public static int getStunDuration(Skills.Entry skill, int level, ToIntFunction<String> baseLevel) {
+    if (skill == null || level <= 0 || !"stun".equalsIgnoreCase(skill.EType)) return 0;
+    int length = skill.ELen;
+    int[] levelsPerBand = {Math.min(7, level - 1), Math.max(0, Math.min(8, level - 8)), Math.max(0, level - 16)};
+    if (skill.ELevLen != null) {
+      for (int band = 0; band < Math.min(levelsPerBand.length, skill.ELevLen.length); band++) {
+        length += levelsPerBand[band] * skill.ELevLen[band];
+      }
+    }
+    int synergy = SkillFormula.evaluate(skill.ELenSymPerCalc, skill, level, baseLevel);
+    return length + length * synergy / 100;
+  }
+
+  /** D2Game SUNITDMG stun eligibility/caps used after melee and missile hits. */
   public static int resolveWarCryStunDuration(
       Monster target, boolean player, boolean hireling, int duration, int uniqueRoll) {
     if (duration <= 0) return 0;

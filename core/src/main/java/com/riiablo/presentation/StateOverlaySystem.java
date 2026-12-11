@@ -6,16 +6,26 @@ import com.artemis.annotations.Wire;
 import com.artemis.systems.IteratingSystem;
 import com.badlogic.gdx.utils.IntMap;
 import com.badlogic.gdx.utils.IntSet;
+import com.badlogic.gdx.math.Vector2;
+import com.d2moo.common.drlg.D2Seed;
+import com.d2moo.common.seed.Seed;
 import com.riiablo.codec.COF;
 import com.riiablo.codec.Index;
 import com.riiablo.codec.Animation;
 import com.riiablo.engine.Dirty;
+import com.riiablo.engine.EntityFactory;
 import com.riiablo.engine.server.CofManager;
 import com.riiablo.engine.server.component.CofTransforms;
+import com.riiablo.engine.server.component.Missile;
+import com.riiablo.engine.server.component.Position;
 import com.riiablo.engine.server.component.UnitStates;
+import com.riiablo.engine.server.component.Velocity;
+import com.riiablo.engine.server.skill.SkillId;
 import com.riiablo.engine.server.state.StateId;
 import com.riiablo.engine.server.state.UnitState;
 import com.riiablo.presentation.component.AnimationWrapper;
+import com.riiablo.presentation.component.CorpseFragment;
+import com.riiablo.codec.excel.Missiles;
 import com.riiablo.codec.excel.States;
 import com.riiablo.logger.LogManager;
 import com.riiablo.logger.Logger;
@@ -33,6 +43,10 @@ public class StateOverlaySystem extends IteratingSystem {
   private static final Logger log = LogManager.getLogger(StateOverlaySystem.class);
 
   protected ComponentMapper<UnitStates> mUnitStates;
+  protected ComponentMapper<Position> mPosition;
+  protected ComponentMapper<Missile> mMissile;
+  protected ComponentMapper<Velocity> mVelocity;
+  protected ComponentMapper<CorpseFragment> mCorpseFragment;
   protected ComponentMapper<CofTransforms> mCofTransforms;
   protected ComponentMapper<AnimationWrapper> mAnimationWrapper;
   protected ComponentMapper<com.riiablo.engine.server.component.Monster> mMonster;
@@ -53,6 +67,7 @@ public class StateOverlaySystem extends IteratingSystem {
   private final com.badlogic.gdx.utils.IntIntMap cycloneCounts = new com.badlogic.gdx.utils.IntIntMap();
   private final com.badlogic.gdx.utils.IntIntMap cycloneRevisions = new com.badlogic.gdx.utils.IntIntMap();
   private final NativeBoneArmorPresentation boneArmor = new NativeBoneArmorPresentation();
+  private final D2Seed corpseSearchBloodSeed = new D2Seed(0xF131, 666);
 
   /** Native States.txt owns curse/buff visuals; damage is not required to display a state. */
   private void reconcileStateOverlays(int entity, UnitStates states) {
@@ -68,6 +83,11 @@ public class StateOverlaySystem extends IteratingSystem {
       if (id >= StateId.PROGRESSIVE_DAMAGE && id <= StateId.PROGRESSIVE_LIGHTNING)
         continue;
       active.add(id);
+      if (id == StateId.CORPSE_NOSELECT
+          && (state.skillId == SkillId.FIND_POTION || state.skillId == SkillId.FIND_ITEM)
+          && !previous.contains(id)) {
+        playCorpseSearchBlood(entity, state.skillId);
+      }
       States.Entry definition = clientContext.files() == null || clientContext.files().States == null
           ? null : clientContext.files().States.get(id);
       if (id == StateId.BONEARMOR) {
@@ -106,11 +126,11 @@ public class StateOverlaySystem extends IteratingSystem {
           activation |= enchantRevisions.get(entity, -1) != state.presentationRevision;
           enchantRevisions.put(entity, state.presentationRevision);
         }
-        // Captured blindness, Amplify and Weaken show the initial hit effect
-        // before the persistent curse marker. Keep these stages sequential.
+        // These captured effects play the hit overlay before the persistent marker.
+        boolean howl = id == StateId.TERROR && state.skillId == SkillId.HOWL;
         deferPersistent = (id == StateId.DIMVISION || id == StateId.AMPLIFYDAMAGE
-              || id == StateId.WEAKEN)
-              && definition.castOverlay != null
+            || id == StateId.WEAKEN || howl)
+            && definition.castOverlay != null
             && !definition.castOverlay.isEmpty()
             && (activation || overlays.isOneShotActive(entity, definition.castOverlay));
         for (String overlay : definition.overlays) {
@@ -141,6 +161,33 @@ public class StateOverlaySystem extends IteratingSystem {
     if (!active.contains(StateId.CYCLONEARMOR)) {
       cycloneCounts.remove(entity, 0);
       cycloneRevisions.remove(entity, -1);
+    }
+  }
+
+  private void playCorpseSearchBlood(int entity, int skillId) {
+    EntityFactory factory = world.getRegistered("factory");
+    Position corpse = mPosition.get(entity);
+    if (factory == null || corpse == null || clientContext.files() == null) return;
+    Missiles.Entry small = clientContext.files().Missiles.get("blood1");
+    Missiles.Entry large = clientContext.files().Missiles.get("blood2");
+    if (small == null || large == null) return;
+
+    // Both corpse searches emitted five fragments at the corpse, with varying assets
+    // and headings. Keep the cosmetic rolls independent of combat RNG.
+    for (int i = 0; i < 5; i++) {
+      Missiles.Entry row = Seed.rollLimitedRandomNumber(corpseSearchBloodSeed, 2) == 0 ? small : large;
+      Vector2 facing = new Vector2(1, 0).rotateDeg(45 * Seed.rollLimitedRandomNumber(corpseSearchBloodSeed, 8));
+      Vector2 at = corpse.position.cpy();
+      int child = factory instanceof ClientEntityFactory
+          ? ((ClientEntityFactory) factory).createMissilePresentation(row, facing, at)
+          : factory.createMissile(row, facing, at, -1);
+      if (child < 0 || !mMissile.has(child)) continue;
+      Missile visual = mMissile.get(child);
+      visual.authoritative = false;
+      visual.presentationOnly = true;
+      visual.skillId = skillId;
+      mCorpseFragment.create(child).lifetimeFrames = row.Range;
+      NativeCorpseFragmentPresentation.velocity(row, facing, mVelocity.get(child).velocity);
     }
   }
 

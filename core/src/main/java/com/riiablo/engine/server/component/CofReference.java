@@ -31,6 +31,8 @@ public class CofReference extends Component {
   public int animationRestartId;
   /** Explicit source frame for held/seeked player Leap sequences; -1 is ordinary playback. */
   public int sequenceFrame = -1;
+  /** The current mode needs its recovery layers on the same frame. */
+  public boolean immediateRecoveryLayers;
 
   /** Presentation-only shape override; logical entity type remains PLR. */
   public Class.Type visualType;
@@ -42,6 +44,7 @@ public class CofReference extends Component {
     this.token = token;
     this.mode = mode;
     sequenceFrame = -1;
+    immediateRecoveryLayers = false;
     clearVisualOverride();
     return this;
   }

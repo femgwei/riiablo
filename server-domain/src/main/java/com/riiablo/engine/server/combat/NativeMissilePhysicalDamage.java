@@ -40,6 +40,12 @@ public final class NativeMissilePhysicalDamage {
         ownerCriticalCaptured, ownerCritical);
   }
 
+  public NativeMissilePhysicalDamage withAdditionalDamagePercent(int bonus) {
+    return new NativeMissilePhysicalDamage(minimum, maximum, damagePercent + bonus,
+        demonPercent, undeadPercent, bypassUndead, criticalCaptured, creationCritical,
+        ownerCriticalCaptured, ownerCritical);
+  }
+
   /** Restores an already computed packet, without drawing creation critical again. */
   public static NativeMissilePhysicalDamage restore(int minimum, int maximum, int damagePercent,
       int demonPercent, int undeadPercent, boolean bypassUndead, boolean criticalCaptured,

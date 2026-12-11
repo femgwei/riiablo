@@ -481,7 +481,7 @@ public class Animation extends BaseDrawable implements Pool.Poolable {
     if (frame == endIndex - 1) notifyAnimationFinished();
   }
 
-  /** Fixed 25 Hz missile playback using the native 8.8 cursor, without float tick drift. */
+  /** Fixed 25 Hz playback using the native 8.8 cursor, without float tick drift. */
   public void updateNativeFrames(int ticks) {
     if (frameDuration == Float.POSITIVE_INFINITY) return;
     long cursor = Math.round((double) elapsedTime / frameDuration * 256.0)

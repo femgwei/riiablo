@@ -11,6 +11,9 @@ import com.badlogic.gdx.files.FileHandle;
 import com.riiablo.presentation.component.CofDescriptor;
 import com.riiablo.presentation.component.CofWrapper;
 import com.riiablo.engine.server.event.CofChangeEvent;
+import com.riiablo.engine.server.component.Casting;
+import com.riiablo.engine.server.component.CofReference;
+import com.riiablo.engine.server.skill.SkillId;
 import com.riiablo.codec.COF;
 
 import net.mostlyoriginal.api.event.common.Subscribe;
@@ -24,6 +27,8 @@ public class CofLoader extends IteratingSystem {
 
   protected ComponentMapper<CofWrapper> mCofWrapper;
   protected ComponentMapper<CofDescriptor> mCofDescriptor;
+  protected ComponentMapper<Casting> mCasting;
+  protected ComponentMapper<CofReference> mCofReference;
   @com.artemis.annotations.Wire(name = "clientContext")
   protected ClientGameplayContext clientContext ;
 
@@ -55,8 +60,23 @@ public class CofLoader extends IteratingSystem {
     }
 
     clientContext.assets().load(descriptor.descriptor);
+    if (requiresImmediateSequenceLayers(mCasting.get(event.entityId), mCofReference.get(event.entityId))) {
+      clientContext.assets().finishLoadingAsset(descriptor.descriptor.fileName);
+    }
     if (DEBUG) Gdx.app.debug(TAG, "Loading " + descriptor.descriptor.fileName);
     checkLoaded(event.entityId);
+  }
+
+  static boolean requiresImmediateSequenceLayers(Casting casting, CofReference reference) {
+    return (reference != null && reference.immediateRecoveryLayers) || (casting != null
+        && (casting.skillId == SkillId.DOUBLE_SWING || casting.skillId == SkillId.DOUBLE_THROW
+            || casting.skillId == SkillId.FRENZY || casting.skillId == SkillId.WHIRLWIND
+            || casting.skillId == SkillId.SMITE || casting.skillId == SkillId.SACRIFICE
+            || casting.skillId == SkillId.VENGEANCE || casting.skillId == SkillId.CONVERSION
+            || casting.skillId == SkillId.HOLY_SHIELD || casting.skillId == SkillId.HOLY_BOLT
+            || casting.skillId == SkillId.BLESSED_HAMMER
+            || casting.skillId == SkillId.FIST_OF_THE_HEAVENS
+            || casting.zealInitialized || casting.chargeInitialized));
   }
 
   @Override
