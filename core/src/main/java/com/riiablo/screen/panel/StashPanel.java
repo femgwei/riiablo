@@ -205,6 +205,7 @@ public class StashPanel extends WidgetGroup implements Disposable, ItemGrid.Grid
       int value = currentGold == null ? 0 : currentGold.asInt();
       if (!Integer.toString(value).contentEquals(stashgold.getText())) stashgold.setText(Integer.toString(value));
     }
+    grid.syncItems(itemData.toItemArray(itemData.getStore(StoreLoc.STASH)));
     batch.draw(TradeStash, getX(), getY());
     super.draw(batch, a);
   }
@@ -213,6 +214,13 @@ public class StashPanel extends WidgetGroup implements Disposable, ItemGrid.Grid
   public void onDrop(int x, int y) {
     if (!isCurrentSession() || itemController == null) return;
     itemController.cursorToStore(StoreLoc.STASH, x, y);
+  }
+
+  @Override public boolean onQuickMove(Item item) {
+    if (!isCurrentSession() || !isVisible() || isGoldDialogOpen() || itemController == null
+        || !itemController.supportsStorageShortcuts()) return false;
+    itemController.quickMove(item, () -> isCurrentSession() && isVisible());
+    return true;
   }
 
   @Override

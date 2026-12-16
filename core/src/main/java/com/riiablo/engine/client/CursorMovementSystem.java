@@ -18,11 +18,19 @@ import com.riiablo.engine.Engine;
 import com.riiablo.engine.client.component.Hovered;
 import com.riiablo.engine.server.Actioneer;
 import com.riiablo.engine.server.InteractionRange;
+import com.riiablo.engine.server.component.Angle;
+import com.riiablo.engine.server.component.NativePathIdentity;
 import com.riiablo.engine.server.component.AttributesWrapper;
+import java.util.function.BooleanSupplier;
 import com.riiablo.engine.server.component.Interactable;
 import com.riiablo.engine.server.component.MapWrapper;
 import com.riiablo.engine.server.component.Pathfind;
 import com.riiablo.engine.server.component.Position;
+import com.riiablo.engine.server.component.Player;
+import com.riiablo.engine.server.component.UnitStates;
+import com.riiablo.engine.server.skill.NecromancerSkills;
+import com.riiablo.engine.server.skill.SkillFormula;
+import com.riiablo.engine.server.skill.SorceressSkills;
 import com.riiablo.engine.server.component.Networked;
 import com.riiablo.engine.server.component.Size;
 import com.riiablo.engine.server.component.Target;
@@ -44,6 +52,22 @@ public class CursorMovementSystem extends BaseSystem {
   static final int MELEE_APPROACH_RANGE_BONUS = 0;
   private static final float HELD_PATH_REFRESH_DISTANCE = 1.5f;
   private static final float HELD_PATH_DIRECTION_COS = 0.99026805f; // 8 degrees
+
+  private final boolean pollMouse;
+  private int touchTarget = Engine.INVALID_ENTITY;
+  private int touchSkill = Engine.INVALID_ENTITY;
+  private long lastTouch;
+  private NativePathIdentity.Token touchIdentity;
+  private TouchApproach touchApproach;
+  private TouchHold touchHold;
+  private long touchRevision;
+  protected ComponentMapper<NativePathIdentity> mIdentity;
+  protected ComponentMapper<Angle> mAngle;
+  protected TouchpadMovementSystem touchpad;
+
+  public CursorMovementSystem() { this(true); }
+
+  public CursorMovementSystem(boolean pollMouse) { this.pollMouse = pollMouse; }
 
   protected ComponentMapper<Target> mTarget;
   protected ComponentMapper<Networked> mNetworked;
@@ -111,6 +135,11 @@ public class CursorMovementSystem extends BaseSystem {
 
   @Override
   protected void processSystem() {
+    if (!pollMouse) {
+      if (touchHold != null) touchHold.step();
+      if (touchApproach != null) touchApproach.step();
+      return;
+    }
     if (pointerUi != null && pointerUi.blocksWorldInput()) return;
     if (profiler != null && profiler.hit()) {
       traceBlockedClick("profiler");
@@ -207,7 +236,7 @@ public class CursorMovementSystem extends BaseSystem {
 
   /** Samples the input edge once per render frame, before the fixed-step loop. */
   public void capturePointerInput() {
-    if (Gdx.input == null) return;
+    if (!pollMouse || Gdx.input == null) return;
     if (pointerUi != null && pointerUi.blocksWorldInput()) {
       pendingLeftClicks.poll();
       pendingRightClicks.poll();
@@ -643,7 +672,411 @@ public class CursorMovementSystem extends BaseSystem {
     return alignment < HELD_PATH_DIRECTION_COS;
   }
 
+  private NativePathIdentity.Token identity(int id) {
+    NativePathIdentity identity = id < 0 ? null : mIdentity.get(id);
+    return identity == null ? null : identity.token();
+  }
+
+  private boolean inputReady(int player) {
+    return player >= 0 && mPosition.has(player)
+        && (pointerUi == null || !pointerUi.blocksWorldInput())
+        && (lifecycle == null || !lifecycle.isPlayerDead(player)) && canStartCast(player);
+  }
+
+  /** Only repeat actions with explicit support. Never repeat mobility, summon or toggle skills. */
+  private boolean repeatable(int skill) {
+    if (skill == SkillId.CHARGE) return false;
+    if (skill == SkillCodes.attack || isMeleeNormalAttack(skill)) return true;
+    switch (skill) {
+      case SkillId.ARCTIC_BLAST:
+      case SkillId.FIRE_BOLT:
+      case SkillId.FIRE_BALL:
+      case SkillId.CHARGED_BOLT:
+      case SkillId.LIGHTNING:
+      case SkillId.CHAIN_LIGHTNING:
+      case SkillId.ICE_BOLT:
+      case SkillId.ICE_BLAST:
+      case SkillId.MAGIC_ARROW:
+      case SkillId.FIRE_ARROW:
+      case SkillId.COLD_ARROW:
+      case SkillId.BONE_SPEAR:
+      case SkillId.TEETH:
+      case SkillId.TORNADO:
+        return true;
+      default:
+        return false;
+    }
+  }
+
+  /** A hold never synthesizes mouse events or network traffic. */
+  public boolean beginTouchHold(int player, int skill, BooleanSupplier current) {
+    if (pollMouse || socket != null || !current.getAsBoolean() || player < 0
+        || !mPosition.has(player) || !mAngle.has(player) || skillEntry(skill) == null
+        || (pointerUi != null && pointerUi.blocksWorldInput())
+        || (lifecycle != null && lifecycle.isPlayerDead(player))
+        || !repeatable(skill) || !isSkillAllowedForInput(player, skill)) return false;
+    cancelTouchInput();
+    touchHold = new TouchHold(player, skill, current);
+    return true;
+  }
+
+  public boolean holdingTouchSkill() { return touchHold != null; }
+
+  public void cancelTouchInput() {
+    if (touchHold == null) cancelTouchApproach();
+    else endTouchHold();
+  }
+
+  public void endTouchHold() {
+    TouchHold hold = touchHold;
+    if (hold == null) return;
+    touchHold = null;
+    cancelTouchApproach();
+    if (hold.channel && hold.accepted) {
+      enqueueMovement(() -> {
+        if (identity(hold.player) == hold.actor && actioneer.hasArcticBlastSequence(hold.player)) {
+          actioneer.updateArcticBlastInput(hold.player, false, Engine.INVALID_ENTITY, null);
+        }
+      }, "skill.touch.release");
+    }
+  }
+
+  private final class TouchHold {
+    final int player, skill;
+    final NativePathIdentity.Token actor;
+    final BooleanSupplier current;
+    final boolean channel;
+    int locked = Engine.INVALID_ENTITY;
+    NativePathIdentity.Token lockedIdentity;
+    boolean accepted;
+    int delay;
+
+    TouchHold(int player, int skill, BooleanSupplier current) {
+      this.player = player;
+      this.skill = skill;
+      this.current = current;
+      actor = identity(player);
+      channel = skill == SkillId.ARCTIC_BLAST;
+    }
+
+    boolean active() {
+      return touchHold == this && current.getAsBoolean() && socket == null
+          && identity(player) == actor && mPosition.has(player) && mAngle.has(player)
+          && (pointerUi == null || !pointerUi.blocksWorldInput())
+          && (lifecycle == null || !lifecycle.isPlayerDead(player))
+          && isSkillAllowedForInput(player, skill)
+          && (locked < 0 || (lockedIdentity == identity(locked)
+              && hoveredManager.touchCandidate(locked, false, false) && !isTargetDead(locked)));
+    }
+
+    void step() {
+      if (!active()) {
+        endTouchHold();
+        return;
+      }
+      if (channel && accepted) {
+        if (!actioneer.hasArcticBlastSequence(player)) {
+          endTouchHold();
+          return;
+        }
+        Vector2 aim = MobileAim.ground(iso, mPosition.get(player).position,
+            mAngle.get(player).target, touchpad, new Vector2());
+        Runnable update = () -> {
+          if (active() && !actioneer.updateArcticBlastInput(player, true, Engine.INVALID_ENTITY, aim)) {
+            endTouchHold();
+          }
+        };
+        if (simulationTickCoordinator == null) update.run();
+        else if (simulationTickCoordinator.commands().submit(
+            com.riiablo.engine.SimulationCommandEnvelope.builder("client-input", "skill.touch.channel", update)
+                .tick(simulationTickCoordinator.nextCommandTick())) == null) endTouchHold();
+        return;
+      }
+      if (touchApproach != null || delay > 0 || !canStartCast(player)) {
+        if (delay > 0) --delay;
+        return;
+      }
+      // Three intervening ticks provide a floor even for instant or rejected animations.
+      delay = 3;
+      aimTouch(player, skill, this::active, this);
+    }
+  }
+
+  /** Only show an area where the corresponding server callback uses a circular test. */
+  static int previewRadius(Skills.Entry entry, int level) {
+    if (SorceressSkills.isStaticField(entry)) return SorceressSkills.getStaticFieldRadius(entry, level);
+    if (NecromancerSkills.isCorpseExplosion(entry)) {
+      return NecromancerSkills.getCorpseExplosionRadii(entry, level)[1];
+    }
+    switch (entry.srvdofunc) {
+      case 6: // Inner Sight / Slow Missiles
+        int range = SkillFormula.evaluate(entry.aurarangecalc, entry, level);
+        return Math.min(128, range > 0 ? range : 13 + Math.max(0, level - 1));
+      case 30: case 61: // Area curses. Attract (59) is single-target.
+        return Math.max(0, Math.min(128, SkillFormula.evaluate(entry.aurarangecalc, entry, level)));
+      case 51: // Mind Blast
+        return Math.max(0, SkillFormula.evaluate(entry.aurarangecalc, entry, level));
+      default: return 0;
+    }
+  }
+
+  public TouchAim beginTouchAim(int player, int skill, BooleanSupplier current) {
+    if (pollMouse || !current.getAsBoolean() || player < 0 || skill < 0 || !mPosition.has(player)
+        || !mAngle.has(player) || skillEntry(skill) == null || !isSkillAllowedForInput(player, skill)
+        || (pointerUi != null && pointerUi.blocksWorldInput())
+        || (lifecycle != null && lifecycle.isPlayerDead(player))) return null;
+    cancelTouchInput();
+    return new TouchAim(player, skill, current);
+  }
+
+  /** A preview cannot submit commands. Only release can consume this intent, once. */
+  public final class TouchAim {
+    public final MobileAim.Drag drag = new MobileAim.Drag();
+    private final int player, skill;
+    private final BooleanSupplier current;
+    private final NativePathIdentity.Token actor;
+    private final long revision = touchRevision;
+    private final boolean melee, corpse, telekinesis, unit, centered;
+    private final int radius;
+    private final Vector2 destination = new Vector2();
+    private NativePathIdentity.Token targetIdentity;
+    private int target = Engine.INVALID_ENTITY;
+    private boolean finished, ready;
+
+    private TouchAim(int player, int skill, BooleanSupplier current) {
+      this.player = player;
+      this.skill = skill;
+      this.current = current;
+      actor = identity(player);
+      Skills.Entry entry = skillEntry(skill);
+      corpse = NativeSkillResolver.requiresCorpse(entry);
+      melee = isMeleeNormalAttack(skill);
+      telekinesis = skill == SkillId.TELEKINESIS;
+      unit = melee || corpse || telekinesis || NativeSkillResolver.isTargetableOnly(entry);
+      centered = entry.srvdofunc == 6 || SorceressSkills.isStaticField(entry);
+      Player source = world.getMapper(Player.class).get(player);
+      UnitStates states = world.getMapper(UnitStates.class).get(player);
+      int bonus = states == null || states.stateList == null ? 0 : states.stateList.getTotalSkillModifier();
+      int level = source == null || source.data == null ? 1 : Math.max(1, source.data.getSkill(skill) + bonus);
+      radius = previewRadius(entry, level);
+    }
+
+    public boolean centered() { return centered; }
+
+    public boolean active() {
+      return !finished && validActor();
+    }
+
+    private boolean validActor() {
+      return revision == touchRevision && current.getAsBoolean() && actor == identity(player)
+          && mPosition.has(player) && mAngle.has(player)
+          && (pointerUi == null || !pointerUi.blocksWorldInput())
+          && (lifecycle == null || !lifecycle.isPlayerDead(player))
+          && isSkillAllowedForInput(player, skill) && melee == isMeleeNormalAttack(skill);
+    }
+
+    private boolean eligible(int id) {
+      return hoveredManager.touchCandidate(id, corpse, telekinesis)
+          && (corpse || allowsNonLivingSkillTarget(skill, id) || !isTargetDead(id))
+          && (!melee || actioneer.isInMeleeRange(player, id, MELEE_APPROACH_RANGE_BONUS));
+    }
+
+    public boolean ready() { return ready && !finished; }
+    public int target() { return target; }
+    public boolean requiresUnit() { return unit; }
+    public boolean sameTarget() { return target < 0 || targetIdentity == identity(target); }
+    public void cancel() { finished = true; }
+
+    public boolean preview(float w, float h, float dx, float dy) {
+      if (finished) return false;
+      ready = false;
+      target = Engine.INVALID_ENTITY;
+      if (!active()) return false;
+      Vector2 origin = mPosition.get(player).position;
+      drag.area.setZero();
+      if (!drag.project(iso, origin, w, h, dx, dy)) return false;
+      if (unit) {
+        target = hoveredManager.dragTarget(player, origin, drag.world, this::eligible);
+        if (target < 0) return true;
+        targetIdentity = identity(target);
+        destination.set(mPosition.get(target).position);
+        drag.hud(iso, destination, drag.point);
+      } else {
+        destination.set(drag.world);
+      }
+      if (centered) {
+        destination.set(origin);
+        drag.point.set(drag.source);
+      }
+      if (radius > 0) drag.area(radius);
+      ready = canStartCast(player);
+      return true;
+    }
+
+    private boolean validRelease() {
+      return validActor() && (target < 0 || (targetIdentity == identity(target) && eligible(target)));
+    }
+
+    public boolean release() {
+      if (finished) return false;
+      finished = true;
+      if (!ready || !validRelease() || !canStartCast(player)) return false;
+      requestCast(player, skill, target, destination, this::validRelease, null);
+      return true;
+    }
+  }
+
+  /** A tap captures one complete intent. A missing unit must never become a ground cast. */
+  public void castFromTouch(int player, int skillId, BooleanSupplier sessionCurrent) {
+    if (!sessionCurrent.getAsBoolean() || skillId < 0 || !inputReady(player)
+        || !mAngle.has(player) || !isSkillAllowedForInput(player, skillId)) return;
+    Skills.Entry skill = skillEntry(skillId);
+    if (skill == null) return;
+    cancelTouchInput();
+    long revision = touchRevision;
+    aimTouch(player, skillId, () -> revision == touchRevision && sessionCurrent.getAsBoolean(), null);
+  }
+
+  private void aimTouch(int player, int skillId, BooleanSupplier sessionCurrent, TouchHold hold) {
+    Skills.Entry skill = skillEntry(skillId);
+    Vector2 origin = mPosition.get(player).position;
+    Vector2 point = MobileAim.ground(iso, origin, mAngle.get(player).target, touchpad, new Vector2());
+    boolean corpse = NativeSkillResolver.requiresCorpse(skill);
+    boolean melee = isMeleeNormalAttack(skillId);
+    boolean telekinesis = skillId == SkillId.TELEKINESIS;
+    boolean needsTarget = corpse || melee || telekinesis || NativeSkillResolver.isTargetableOnly(skill)
+        || (hold != null && !hold.channel);
+    if (!needsTarget) {
+      touchTarget = Engine.INVALID_ENTITY;
+      requestCast(player, skillId, Engine.INVALID_ENTITY, point, sessionCurrent, hold);
+      return;
+    }
+    long now = TimeUtils.nanoTime();
+    int previous = skillId == touchSkill && now - lastTouch < 100_000_000L
+        && touchIdentity == identity(touchTarget) ? touchTarget : Engine.INVALID_ENTITY;
+    if (hold != null) previous = hold.locked;
+    java.util.function.IntPredicate candidate = id ->
+        hoveredManager.touchCandidate(id, corpse, telekinesis)
+        && (corpse || allowsNonLivingSkillTarget(skillId, id) || !isTargetDead(id));
+    java.util.function.IntPredicate eligible = id -> candidate.test(id)
+        && (!melee || actioneer.isInMeleeRange(player, id, MELEE_APPROACH_RANGE_BONUS));
+    int immediate = hoveredManager.touchTarget(player, origin, point, previous, eligible);
+    boolean approach = immediate < 0 && melee && !pollMouse && socket == null
+        && touchpad != null && touchpad.strength() == 0f;
+    int target = approach
+        ? hoveredManager.touchTarget(player, origin, point, previous, candidate) : immediate;
+    touchTarget = target;
+    touchIdentity = identity(target);
+    touchSkill = skillId;
+    lastTouch = now;
+    if (hold != null) {
+      if (target < 0 || (hold.locked >= 0 && target != hold.locked)) {
+        endTouchHold();
+        return;
+      }
+      hold.locked = target;
+      hold.lockedIdentity = touchIdentity;
+    }
+    if (target < 0) return;
+    if (approach) {
+      touchApproach = new TouchApproach(player, target, skillId, sessionCurrent, hold);
+      enqueueMovement(touchApproach::start, "movement.touch.approach");
+      return;
+    }
+    requestCast(player, skillId, target, mPosition.get(target).position,
+        () -> sessionCurrent.getAsBoolean() && eligible.test(target), hold);
+  }
+
+  public void cancelTouchApproach() {
+    ++touchRevision;
+    TouchApproach pending = touchApproach;
+    touchApproach = null;
+    if (pending != null && pending.started) pending.stop();
+  }
+
+  /** A single melee tap owns only its own follow order and at most one attack. */
+  private final class TouchApproach {
+    final int player, target, skill;
+    final NativePathIdentity.Token actorIdentity, targetIdentity;
+    final BooleanSupplier current;
+    final long revision = touchRevision;
+    final long movement = touchpad.movementRevision();
+    int remaining = 2 * com.riiablo.engine.SimulationClock.TICKS_PER_SECOND;
+    boolean started;
+    boolean releasedFollow;
+
+    final TouchHold hold;
+
+    TouchApproach(int player, int target, int skill, BooleanSupplier current, TouchHold hold) {
+      this.hold = hold;
+      this.player = player;
+      this.target = target;
+      this.skill = skill;
+      this.current = current;
+      actorIdentity = identity(player);
+      targetIdentity = identity(target);
+    }
+
+    boolean valid() {
+      return revision == touchRevision && current.getAsBoolean() && socket == null
+          && touchpad.strength() == 0f && movement == touchpad.movementRevision()
+          && actorIdentity == identity(player) && targetIdentity == identity(target)
+          && inputReady(player) && isSkillAllowedForInput(player, skill)
+          && hoveredManager.touchCandidate(target, false, false) && !isTargetDead(target)
+          && mPosition.get(player).position.dst2(mPosition.get(target).position) <= 12f * 12f;
+    }
+
+    boolean ownsFollow() {
+      if (identity(player) != actorIdentity || !mPosition.has(player)) return false;
+      Target follow = mTarget.get(player);
+      return follow != null && follow.target == target;
+    }
+
+    void start() {
+      if (touchApproach != this) return;
+      if (!valid()) {
+        touchApproach = null;
+        if (hold != null && touchHold == hold) endTouchHold();
+        return;
+      }
+      touchpad.yieldToApproach();
+      closeTradePanelsForMovement();
+      actioneer.moveTo(player, target);
+      started = true;
+    }
+
+    void stop() {
+      enqueueMovement(() -> {
+        if (!ownsFollow()) return;
+        actioneer.moveTo(player, Engine.INVALID_ENTITY);
+        releasedFollow = true;
+      }, "movement.touch.stop");
+    }
+
+    void step() {
+      if (!started) return;
+      if (!ownsFollow() || !valid() || --remaining <= 0) {
+        if (hold != null && touchHold == hold) endTouchHold();
+        else cancelTouchApproach();
+        return;
+      }
+      if (!actioneer.isInMeleeRange(player, target, MELEE_APPROACH_RANGE_BONUS)) return;
+      touchApproach = null;
+      if (hold != null) hold.delay = 3;
+      stop();
+      requestCast(player, skill, target, mPosition.get(target).position, () ->
+          releasedFollow && valid()
+              && actioneer.isInMeleeRange(player, target, MELEE_APPROACH_RANGE_BONUS), hold);
+    }
+  }
+
   private void requestCast(int sourceId, int skillId, int targetId, Vector2 targetVec) {
+    requestCast(sourceId, skillId, targetId, targetVec, () -> true, null);
+  }
+
+  private void requestCast(int sourceId, int skillId, int targetId, Vector2 targetVec,
+      BooleanSupplier stillValid, TouchHold hold) {
+    if (!Float.isFinite(targetVec.x) || !Float.isFinite(targetVec.y)) return;
     clearApproachSkill();
     // The HUD tint is an affordance, not an input gate.  Mouse clicks can hit
     // the world directly, so repeat the native InTown check here before
@@ -654,18 +1087,33 @@ public class CursorMovementSystem extends BaseSystem {
       return;
     }
     final Vector2 capturedTarget = new Vector2(targetVec);
+    final NativePathIdentity.Token actor = identity(sourceId);
+    final NativePathIdentity.Token target = identity(targetId);
+    final int serverId = socket != null && targetId >= 0 && mNetworked.has(targetId)
+        ? mNetworked.get(targetId).serverId : Engine.INVALID_ENTITY;
     Runnable cast = () -> {
+      if (!stillValid.getAsBoolean() || actor != identity(sourceId) || !inputReady(sourceId)
+          || !isSkillAllowedForInput(sourceId, skillId)) return;
+      if (targetId >= 0) {
+        if (target != identity(targetId) || !mPosition.has(targetId)) return;
+        if (NativeSkillResolver.requiresCorpse(skillEntry(skillId))) {
+          if (!hoveredManager.selectableCorpse(targetId)) return;
+        } else if (!allowsNonLivingSkillTarget(skillId, targetId) && isTargetDead(targetId)) return;
+      }
       if (socket == null) {
-        actioneer.cast(sourceId, skillId, targetId, capturedTarget);
+        if (hold == null) {
+          actioneer.cast(sourceId, skillId, targetId, capturedTarget);
+        } else {
+          hold.accepted = actioneer.castAndReport(sourceId, skillId, targetId, capturedTarget);
+          if (!hold.accepted && touchHold == hold) endTouchHold();
+        }
         return;
       }
-      int targetServerId = Engine.INVALID_ENTITY;
-      if (targetId != Engine.INVALID_ENTITY && mNetworked.has(targetId)) {
-        targetServerId = mNetworked.get(targetId).serverId;
-      }
+      if (targetId >= 0 && (serverId == Engine.INVALID_ENTITY || !mNetworked.has(targetId)
+          || serverId != mNetworked.get(targetId).serverId)) return;
       long observedTick = networkReceiver == null ? 0L : networkReceiver.latestServerTick();
       long targetTick = observedTick == 0L ? 0L : observedTick + 2L;
-      NetworkedActionSender.cast(socket, skillId, targetServerId, capturedTarget,
+      NetworkedActionSender.cast(socket, skillId, serverId, capturedTarget,
           NetworkedActionSender.nextCombatSequence(), observedTick, targetTick);
     };
     if (simulationTickCoordinator != null) {
@@ -988,6 +1436,7 @@ public class CursorMovementSystem extends BaseSystem {
       return true; // Entity doesn't exist or has no attributes
     }
     Attributes attrs = mAttributesWrapper.get(targetId).attrs;
+    if (attrs == null) return true;
     com.riiablo.attributes.StatRef hitpoints = attrs.get(Stat.hitpoints);
     if (hitpoints == null) {
       return false; // No hitpoints stat, assume alive

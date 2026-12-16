@@ -1180,6 +1180,13 @@ public class ControlPanel extends Table implements Disposable, EscapeController 
       itemController.cursorToBelt(x, y);
     }
 
+    @Override public boolean onQuickMove(Item item) {
+      if (retired || !isCurrentSession() || itemController == null
+          || !itemController.supportsStorageShortcuts()) return false;
+      itemController.quickMove(item, () -> false);
+      return true;
+    }
+
     @Override
     public boolean onPickup(int i) {
       if (retired || !isCurrentSession() || itemController == null) return false;

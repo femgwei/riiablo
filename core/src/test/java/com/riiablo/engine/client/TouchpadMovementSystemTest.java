@@ -62,4 +62,22 @@ class TouchpadMovementSystemTest {
       verify(input.actioneer, never()).moveTo(anyInt(), any(Vector2.class));
     } finally { world.dispose(); }
   }
+
+  @Test void capturePreservesPushWithoutChangingMovementDirection() {
+    TouchpadMovementSystem input = new TouchpadMovementSystem();
+
+    input.capture(3f, 4f, 0.35f);
+
+    assertEquals(0.35f, input.strength(), 0.0001f);
+  }
+
+  @Test void invalidOrZeroCaptureClearsPush() {
+    TouchpadMovementSystem input = new TouchpadMovementSystem();
+    input.capture(1f, 0f, 0.8f);
+    input.capture(Float.NaN, 0f, 0.8f);
+    assertEquals(0f, input.strength());
+
+    input.capture(0f, 0f, 0.8f);
+    assertEquals(0f, input.strength());
+  }
 }

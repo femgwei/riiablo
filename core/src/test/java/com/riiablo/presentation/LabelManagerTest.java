@@ -85,6 +85,30 @@ class LabelManagerTest {
         "a dense drop must eventually allow native-style visual overlap");
   }
 
+  @Test void mobileNamesFitDenseDropsAndSuppressOverflow() {
+    Array<Rectangle> occupied = new Array<>();
+    for (int i = 0; i < 32; i++) {
+      Rectangle placed = LabelManager.fitLabel(310, -10, 40 + (i % 3) * 12, 14,
+          occupied, 20, 5, 320, 200);
+      assertTrue(placed.x >= 20 && placed.x + placed.width <= 320);
+      assertTrue(placed.y >= 5 && placed.y + placed.height <= 200);
+      for (Rectangle previous : occupied) assertFalse(overlapsWithGap(placed, previous));
+      occupied.add(placed);
+    }
+    occupied.clear();
+    occupied.add(new Rectangle(0, 0, 80, 16));
+    org.junit.jupiter.api.Assertions.assertNull(
+        LabelManager.fitLabel(0, 0, 10, 16, occupied, 0, 0, 80, 16));
+  }
+
+  @Test void verticalBoundaryHasExactlyOneOwner() {
+    com.badlogic.gdx.scenes.scene2d.Actor label = new com.badlogic.gdx.scenes.scene2d.Actor();
+    label.setBounds(0, 0, 50, 10);
+    assertFalse(ClientHoverPresentationAdapter.containsLabelPoint(label, 5, 10));
+    label.setY(10);
+    assertTrue(ClientHoverPresentationAdapter.containsLabelPoint(label, 5, 10));
+  }
+
   private static boolean overlapsWithGap(Rectangle a, Rectangle b) {
     return a.x < b.x + b.width + 2
         && a.x + a.width + 2 > b.x

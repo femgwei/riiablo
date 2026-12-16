@@ -1,0 +1,6 @@
+<resources>
+    <string name="setup">请选择包含 11 个经典版 MPQ 文件的目录。游戏将创建私有副本，存档单独保存。</string>
+    <string name="select_folder">选择游戏目录</string>
+    <string name="copying">正在复制资源，请保持当前页面打开。</string>
+    <string name="failed">无法准备游戏资源</string>
+</resources>

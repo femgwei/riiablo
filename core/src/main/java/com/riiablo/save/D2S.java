@@ -92,6 +92,8 @@ public class D2S {
   ItemData corpse;
   GolemData golem;
 
+  // Only file-backed previews have a source. Names are not unique across save folders.
+  com.badlogic.gdx.files.FileHandle source;
   boolean bodyRead = false;
 
   public boolean bodyRead() {

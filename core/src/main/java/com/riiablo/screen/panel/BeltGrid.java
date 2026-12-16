@@ -135,9 +135,16 @@ public class BeltGrid extends ItemGrid {
     for (Actor child : children) {
       StoredItem item = (StoredItem) child;
       if (item == null) continue;
-      if (item.getY() >= boxHeight) item.setTouchable(touchable);
+      item.setTouchable(item.getY() >= boxHeight ? touchable : Touchable.enabled);
     }
     snapshot.end();
+  }
+
+  @Override public void syncItems(Array<Item> items) {
+    if (!isActive()) return;
+    super.syncItems(items);
+    // A previously hidden upper potion may have moved into the bottom row.
+    updateItems(hidden);
   }
 
   @Override

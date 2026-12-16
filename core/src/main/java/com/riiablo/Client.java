@@ -158,6 +158,10 @@ public class Client extends Game {
     glClearColor = new Color(color, color, color, 1f);
   }
 
+  private Documents documents;
+  public void setDocuments(Documents documents) { this.documents = documents; }
+  public Documents documents() { return documents; }
+
   public Client(FileHandle home) {
     this(home, Riiablo.DESKTOP_VIEWPORT_HEIGHT);
   }
@@ -701,6 +705,8 @@ public class Client extends Game {
     BATCH_RESET.setToOrtho2D(0, 0, width, height);
     console.resize(width, height);
     //viewport.update(width, height, true);
+    if (Gdx.app.getType() == Application.ApplicationType.Android && width > 0 && height > 0)
+      scalingViewport.setWorldSize((float) width / height * viewportHeight, viewportHeight);
     scalingViewport.update(width, height, true);
     extendViewport.update(width, height, true);
     super.resize(width, height);

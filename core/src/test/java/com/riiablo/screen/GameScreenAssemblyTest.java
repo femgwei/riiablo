@@ -222,11 +222,14 @@ class GameScreenAssemblyTest {
         + (local ? "ClientItemManager " : "NetworkedClientItemManager ")
         + "ClientItemIntentSystem ItemManager ClientQuestIntentSystem ClientVendorSystem CofManager EnvironmentSystem ObjectInitializer ObjectInteractor WarpInteractor "
         + "ItemInteractor MenuManager DialogManager SelectableManager ClientHoverPresentationAdapter HoveredManager "
-        + (platform == Application.ApplicationType.Desktop ? "CursorMovementSystem KeyboardMovementSystem " : "")
+        + "CursorMovementSystem "
+        + (platform == Application.ApplicationType.Desktop ? "KeyboardMovementSystem " : "")
         + "TouchpadMovementSystem ClientUnitLifecycleSystem "
         + "StateUpdater StaminaSystem ManaRecoverySystem PotionRecoverySystem MercenaryPotionSystem "
         + "MissileCollisionSystem Actioneer ServerMonsterCorpseSystem UnitLifecycleSystem NativePlayerTargetSlots "
-        + "SkillCastHandler OverlayManager MissileImpactPresentationSystem ElementalHitPresentationSystem "
+        + "SkillCastHandler OverlayManager HurricaneAudioSystem InfernoAudioSystem "
+        + "InfernoPresentationSystem DruidWindPresentationSystem ReferenceElementalPresentationSystem "
+        + "MissileImpactPresentationSystem ElementalHitPresentationSystem "
         + "NativeShrinePresentationSystem OverlayStepper DamageHandler DeathHandler CorpseManager "
         + "Act1QuestDialogController QuestDialogController "
         + (local ? "ActTransitionSystem EnvironmentObjectSystem "
@@ -243,10 +246,11 @@ class GameScreenAssemblyTest {
         + "CofUnloader CofResolver CofLoader CofLayerUnloader CofLayerLoader CofLayerCacher "
         + "CofAlphaHandler CofTransformHandler ItemLoader MissileLoader AnimationStepper "
         + "ObjectCollisionUpdater BoneWallCollisionSystem StateOverlaySystem "
+        + "ProgressiveChargePresentationSystem HydraPresentationSystem "
         + "Box2DDisposer "
         + (local ? "VelocityAdder " : "")
         + "Box2DSynchronizerPre Box2DPhysics Box2DSynchronizerPost VelocityModeChanger "
-        + "DruidShapeShiftResolver ExperienceManager PlayerCorpseRetrievalSystem ZoneChangeTracker "
+        + "DruidShapeShiftResolver AssassinShadowPresentationSystem ExperienceManager PlayerCorpseRetrievalSystem ZoneChangeTracker "
         + "ZoneMovementModesChanger NpcVendorSessionSystem ZoneEntryDisplayer SoundEnvironmentSystem "
         + "FootstepEmitter SoundEventSystem MonsterSoundEmitter BlockSoundEmitter WarpSubstManager "
         + (local ? "WhirlwindSystem " : "")

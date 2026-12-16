@@ -24,7 +24,6 @@ import com.riiablo.codec.StringTBL;
 import com.riiablo.graphics.PaletteIndexedBatch;
 import com.riiablo.loader.DC6Loader;
 import com.riiablo.save.D2S;
-import com.riiablo.save.D2SReader;
 import com.riiablo.widget.CharacterSelectButton;
 import com.riiablo.widget.Label;
 import com.riiablo.widget.TextButton;
@@ -50,6 +49,7 @@ public class SelectCharacterScreen3 extends ScreenAdapter {
   private CharacterSelectButton        selected;
   private final Array<CharacterSelectButton> characters = new Array<>();
 
+  private CharacterSavePages pages;
   private Table deleteConfirm;
   private Button btnDeleteYes;
   private Button btnDeleteNo;
@@ -80,15 +80,17 @@ public class SelectCharacterScreen3 extends ScreenAdapter {
     ChangeListener clickListener = new ChangeListener() {
       @Override
       public void changed(ChangeEvent event, Actor actor) {
-        if (!resources.isVisible()) return;
+        if (!resources.isVisible() || pages.backupsVisible()) return;
         if (actor == btnExit) {
           socket.dispose();
           if (localHost) HostedD2GS.stop();
           Riiablo.client.popScreen();
         } else if (actor == btnOK) {
-          if (selected == null) return;
+          if (selected == null || deleteConfirm.isVisible()) return;
+          D2S character = pages.readSelected(selected);
+          if (character == null) return;
           Riiablo.client.pushScreen(new GameEntryLoadingScreen(
-              Riiablo.charData.clear().load(selected.getD2S()), socket, localHost));
+              Riiablo.charData.clear().load(character), socket, localHost));
         } else if (actor == btnCreateNewCharacter) {
           Riiablo.client.pushScreen(new CreateCharacterScreen(() ->
               Riiablo.client.clearAndSet(new SelectCharacterScreen3(socket, localHost))));
@@ -144,6 +146,8 @@ public class SelectCharacterScreen3 extends ScreenAdapter {
     stage.addActor(btnOK);
 
     createDeleteConfirm(mediumButtonStyle, clickListener);
+    pages = new CharacterSavePages(savesLocation, resources, characters, stage,
+        () -> !deleteConfirm.isVisible(), this::showPage);
     refreshCharacters();
   }
 
@@ -196,29 +200,21 @@ public class SelectCharacterScreen3 extends ScreenAdapter {
   }
 
   private void refreshCharacters() {
+    pages.refresh();
+    showPage();
+  }
+
+  private void showPage() {
     selected = null;
     btnOK.setDisabled(true);
     btnDeleteCharacter.setDisabled(true);
-    CharacterSelectButton[] closing = characters.toArray(CharacterSelectButton.class);
-    characters.clear();
-    try (com.riiablo.util.Disposal cleanup = new com.riiablo.util.Disposal()) {
-      for (CharacterSelectButton button : closing) {
-        cleanup.run(button::remove);
-        cleanup.run(() -> resources.releaseResource(button));
-      }
-    }
-
-    Gdx.app.debug(TAG, "Accessing saves within " + savesLocation.toString());
-    FileHandle[] saves = savesLocation.list(D2S.EXT);
-    CharacterSaveSorter.sort(saves);
-    for (FileHandle save : saves) {
-      Gdx.app.debug(TAG, "Loading " + save.toString());
-      D2S d2s = D2SReader.INSTANCE.readD2S(save);
-      CharacterSelectButton button = resources.ownResource(new CharacterSelectButton(d2s, save, resources.assets));
+    CharacterSelectButton preferred = pages.loadPage();
+    for (CharacterSelectButton button : characters) {
       button.addListener(new ClickListener() {
         @Override
         public void clicked(InputEvent event, float x, float y) {
-          if (!resources.isVisible() || deleteConfirm.isVisible() || !characters.contains(button, true)) return;
+          if (!resources.isVisible() || pages.backupsVisible()
+              || deleteConfirm.isVisible() || !characters.contains(button, true)) return;
           if (getTapCount() >= 2) {
             assert selected == event.getListenerActor();
             btnOK.toggle();
@@ -232,9 +228,8 @@ public class SelectCharacterScreen3 extends ScreenAdapter {
           btnDeleteCharacter.setDisabled(false);
         }
       });
-      characters.add(button);
       stage.addActor(button);
-      if (selected == null) {
+      if (button == preferred) {
         selected = button;
         selected.select();
       }
@@ -249,7 +244,7 @@ public class SelectCharacterScreen3 extends ScreenAdapter {
       if ((i & 1) == 1) y -= CharacterSelectButton.HEIGHT;
     }
 
-    boolean hasChars = characters.size > 0;
+    boolean hasChars = selected != null;
     actionPanel.toFront();
     btnExit.toFront();
     btnOK.toFront();
@@ -264,6 +259,7 @@ public class SelectCharacterScreen3 extends ScreenAdapter {
 
   @Override
   public void hide() {
+    pages.closeBackups();
     resources.hide();
   }
 

@@ -26,7 +26,6 @@ import com.riiablo.codec.excel.DifficultyLevels;
 import com.riiablo.codec.excel.CharStats;
 import com.riiablo.codec.excel.Misc;
 import com.riiablo.codec.excel.Skills;
-import com.riiablo.io.ByteInput;
 import com.riiablo.item.BodyLoc;
 import com.riiablo.item.Item;
 import com.riiablo.item.ItemGenerator;
@@ -225,21 +224,8 @@ public class CharData implements ItemData.UpdateListener, Pool.Poolable {
   }
 
   public CharData load(D2S d2s) {
-    /**
-     * FIXME: designed to call {@link D2SReader#readRemaining} on local clients
-     *        because they will only have had their headers loaded. This is a
-     *        problem because network clients already have their remaining data
-     *        loaded, and this method shouldn't have access to the remaining
-     *        bytes.
-     */
+    d2s = D2SReader.INSTANCE.completePreview(d2s);
     managed = true;
-    if (!d2s.bodyRead()) { // FIXME: workaround -- D2GS doesn't have D2S files, but will when authoritative
-      byte[] data = D2SWriterStub.getBytes(d2s.name);
-      assert data != null : "d2s.bodyRead(" + d2s.bodyRead() + ") but data == null";
-      ByteInput in = ByteInput.wrap(data);
-      in.skipBytes(D2SReader96.HEADER_SIZE);
-      D2SReader.INSTANCE.readRemaining(d2s, in, STAT_READER, ITEM_READER);
-    }
     D2SReader.INSTANCE.copyTo(d2s, this);
     preprocessItems();
     itemData.addUpdateListener(this);
@@ -383,7 +369,7 @@ public class CharData implements ItemData.UpdateListener, Pool.Poolable {
   public byte[] serialize() {
     Validate.isTrue(isManaged(), "Cannot serialize unmanaged data");
     // Serialize the current authoritative CharData instead of returning the
-    // bytes cached by D2SWriterStub when the file was first read.  This keeps
+    // bytes from the original file.  This keeps
     // stat/skill/quest/item changes made during play in the next network or
     // disk save and makes the result a native 1.10f round-trip.
     return D2SWriter.INSTANCE.writeD2S(D2SWriter96.createD2S(this));

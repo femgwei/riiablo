@@ -1,6 +1,6 @@
 package com.riiablo.save;
 
-import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Files.FileType;
 import com.badlogic.gdx.files.FileHandle;
 
 import com.riiablo.Riiablo;
@@ -8,12 +8,17 @@ import com.riiablo.logger.LogManager;
 import com.riiablo.logger.Logger;
 import com.riiablo.logger.MDC;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.FileOutputStream;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import java.util.Arrays;
+
 public enum D2SWriter {
   INSTANCE;
 
   private static final Logger log = LogManager.getLogger(D2SWriter.class);
-
-  private static final int VERSION = D2S.VERSION_110;
 
   private final D2SWriter96 writer96 = new D2SWriter96();
 
@@ -53,19 +58,51 @@ public enum D2SWriter {
     }
 
     try {
-      file.writeBytes(data, false);
-      // Character selection and network reconnect paths can reuse the
-      // header-only D2S object that was cached by D2SReader.  Keep that
-      // compatibility cache in lockstep with the bytes that were just
-      // committed to disk; otherwise CharData.load() may resurrect an older
-      // quest/inventory snapshot after a save (notably A1Q2 after the free
-      // mercenary reward).
-      D2SWriterStub.put(d2s, data);
+      D2SBackups.commit(file, data);
       log.info("Saved character '{}' to {}", d2s.name, file.path());
       return true;
     } catch (Exception e) {
       log.error("Failed to write D2S file: " + file.path(), e);
       return false;
+    }
+  }
+
+  /** Stage on the same filesystem. Never delete the destination to retry a failed move. */
+  static void writeAtomically(FileHandle file, byte[] data) throws IOException {
+    if (file.type() == FileType.Internal || file.type() == FileType.Classpath) {
+      throw new IOException("Read-only save handle: " + file);
+    }
+    File target = file.file().getAbsoluteFile();
+    File parent = target.getParentFile();
+    if (parent == null || (!parent.isDirectory() && !parent.mkdirs() && !parent.isDirectory())) {
+      throw new IOException("Cannot create save directory: " + parent);
+    }
+    File temporary = File.createTempFile("d2s-", ".tmp", parent);
+    boolean committed = false;
+    try {
+      try (FileOutputStream stream = new FileOutputStream(temporary)) {
+        stream.write(data);
+        stream.getFD().sync();
+      }
+      if (!Arrays.equals(data, new FileHandle(temporary).readBytes())) {
+        throw new IOException("Save readback failed: " + temporary);
+      }
+      if (File.separatorChar == '\\') {
+        Windows.replace(temporary, target);
+      } else if (!temporary.renameTo(target)) {
+        throw new IOException("Cannot rename save to " + target);
+      }
+      committed = true;
+    } finally {
+      if (!committed && !temporary.delete()) log.warn("Could not remove {}", temporary);
+    }
+  }
+
+  // Android before API 26 lacks java.nio.file. Its same-directory rename uses POSIX rename.
+  private static final class Windows {
+    static void replace(File source, File target) throws IOException {
+      Files.move(source.toPath(), target.toPath(),
+          StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
     }
   }
 

@@ -256,6 +256,44 @@ public class GameScreen extends ScreenAdapter implements GameLoadingScreen.Loada
   public int player;
   CharData charData;
   boolean characterSavedForExit;
+  private float checkpointIn;
+
+  private boolean canCheckpoint() {
+    return !disposed && mobileControls != null && socket == null && player >= 0
+        && Riiablo.game == this && Riiablo.engine == engine
+        && charData != null && charData.isManaged() && !characterSavedForExit;
+  }
+
+  void tickCheckpoint(float delta) {
+    if (backgrounded || !canCheckpoint() || !(delta > 0) || !Float.isFinite(delta)) return;
+    checkpointIn -= delta;
+    if (checkpointIn <= 0) checkpoint();
+  }
+
+  private void checkpoint() {
+    checkpointIn = 60f;
+    try {
+      com.riiablo.save.D2SBackups.checkpoint(Riiablo.saves, charData);
+    } catch (java.io.IOException | RuntimeException failure) {
+      if (backgrounded) checkpointFailed = true;
+      else mobileControls.showCheckpointError();
+      Gdx.app.error(TAG, "Cannot create checkpoint", failure);
+    }
+  }
+  private boolean backgrounded;
+  private boolean checkpointFailed;
+
+  public boolean mobilePlaying() {
+    if (disposed || backgrounded || Riiablo.game != this || engine == null || player < 0
+        || hasVisibleSidePanel() || input != null && input.isVisible()
+        || helpPanel != null && helpPanel.isVisible()
+        || hireMercenaryPanel != null && hireMercenaryPanel.isVisible()
+        || spellsQuickPanelL != null && spellsQuickPanelL.isVisible()
+        || spellsQuickPanelR != null && spellsQuickPanelR.isVisible()) return false;
+    com.riiablo.presentation.MenuManager menu = engine.getSystem(com.riiablo.presentation.MenuManager.class);
+    com.riiablo.presentation.DialogManager dialog = engine.getSystem(com.riiablo.presentation.DialogManager.class);
+    return (menu == null || menu.getMenu() == null) && (dialog == null || dialog.getDialog() == null);
+  }
   Socket socket;
 
   EngineConfig config;
@@ -419,10 +457,8 @@ public class GameScreen extends ScreenAdapter implements GameLoadingScreen.Loada
       stage.addActor(mobilePanel);
 
       mobileControls = new MobileControls(this);
-      mobileControls.setPosition(
-          stage.getWidth() - mobileControls.getWidth(),
-          mobilePanel.getHeight());
       stage.addActor(mobileControls);
+      mobileControls.layoutForStage(mobilePanel.getHeight());
     }
 
     inventoryPanel = new InventoryPanel(this);
@@ -960,6 +996,11 @@ public class GameScreen extends ScreenAdapter implements GameLoadingScreen.Loada
   @Override
   public void resume() {
     if (disposed) return;
+    backgrounded = false;
+    if (checkpointFailed && mobileControls != null) {
+      mobileControls.showCheckpointError();
+      checkpointFailed = false;
+    }
     discardNextSimulationDelta = true;
     Riiablo.engine = engine;
     Riiablo.game = this;
@@ -988,11 +1029,20 @@ public class GameScreen extends ScreenAdapter implements GameLoadingScreen.Loada
 
   @Override
   public void pause() {
+    if (disposed || backgrounded) return;
+    backgrounded = true;
     discardNextSimulationDelta = true;
     // Do not retain a partial tick across an application pause/background
     // transition. The next visible frame starts from a clean native tick.
     simulationAccumulator.reset();
     simulationTickCoordinator.clear();
+    if (mobileControls != null) {
+      if (mobileControls.choosingDocument()) mobileControls.cancelGestures();
+      else mobileControls.cancelInput();
+      if (stage != null) stage.cancelTouchFocus();
+      if (inventoryPanel != null) inventoryPanel.closeComparison();
+      if (canCheckpoint()) checkpoint();
+    }
   }
 
   @Override
@@ -1004,6 +1054,10 @@ public class GameScreen extends ScreenAdapter implements GameLoadingScreen.Loada
     // the HUD root centered after a window/viewport change; child widgets,
     // including the experience bar, then re-anchor from the new layout.
     stage.getViewport().update(width, height, true);
+    if (mobilePanel != null && mobileControls != null) {
+      mobilePanel.setWidth(stage.getWidth());
+      mobileControls.layoutForStage(mobilePanel.getHeight());
+    }
     if (controlPanel == null) return;
     if (inventoryPanel != null) inventoryPanel.setPosition(
         stage.getWidth() - inventoryPanel.getWidth(),
@@ -1024,6 +1078,35 @@ public class GameScreen extends ScreenAdapter implements GameLoadingScreen.Loada
     }
   }
 
+  /** A touch release can arrive between render samples, including in the same frame as a drag. */
+  public void captureTouchpadForCast() {
+    if (engine != null) captureTouchpad(false);
+  }
+
+  private void captureTouchpad(boolean dismissMenus) {
+    TouchpadMovementSystem touchMovement = engine.getSystem(TouchpadMovementSystem.class);
+    if (touchMovement != null) {
+      tmpVec2b.setZero();
+      float touchPush = 0f;
+      if (touchpad != null && player >= 0 && engine.getMapper(Position.class).has(player)
+          && !clientGameplayContext.movementBlocked()) {
+        tmpVec2.set(touchpad.getKnobPercentX(), touchpad.getKnobPercentY());
+        touchPush = Math.min(1f, tmpVec2.len());
+        tmpVec2.nor();
+        if (!tmpVec2.isZero()) {
+          Vector2 position = engine.getMapper(Position.class).get(player).position;
+          iso.toScreen(tmpVec2b.set(position)).add(tmpVec2);
+          iso.toWorld(tmpVec2b).sub(position).nor();
+          if (dismissMenus) {
+            engine.getSystem(DialogManager.class).setDialog(null);
+            engine.getSystem(MenuManager.class).setMenu(null, Engine.INVALID_ENTITY);
+          }
+        }
+      }
+      touchMovement.capture(tmpVec2b.x, tmpVec2b.y, touchPush);
+    }
+  }
+
   @Override
   public void render(float delta) {
     float rawDelta = delta;
@@ -1039,22 +1122,8 @@ public class GameScreen extends ScreenAdapter implements GameLoadingScreen.Loada
           rawDelta, delta));
     }
 
-    TouchpadMovementSystem touchMovement = engine.getSystem(TouchpadMovementSystem.class);
-    if (touchMovement != null) {
-      tmpVec2b.setZero();
-      if (touchpad != null && player >= 0 && engine.getMapper(Position.class).has(player)
-          && !clientGameplayContext.movementBlocked()) {
-        tmpVec2.set(touchpad.getKnobPercentX(), touchpad.getKnobPercentY()).nor();
-        if (!tmpVec2.isZero()) {
-          Vector2 position = engine.getMapper(Position.class).get(player).position;
-          iso.toScreen(tmpVec2b.set(position)).add(tmpVec2);
-          iso.toWorld(tmpVec2b).sub(position).nor();
-          engine.getSystem(DialogManager.class).setDialog(null);
-          engine.getSystem(MenuManager.class).setMenu(null, Engine.INVALID_ENTITY);
-        }
-      }
-      touchMovement.capture(tmpVec2b.x, tmpVec2b.y);
-    }
+    tickCheckpoint(delta);
+    captureTouchpad(true);
 
     // 检测持续按键：automap 缩放和平移（按住键持续操作）
     if (RenderSystem.isAutomapVisible()
@@ -1507,6 +1576,11 @@ public class GameScreen extends ScreenAdapter implements GameLoadingScreen.Loada
       visibleSubscriptions.add(() -> inputProcessors.addProcessor(processor),
           () -> inputProcessors.removeProcessor(processor));
     }
+    if (mobileControls != null) {
+      InputProcessor names = mobileControls.groundInput();
+      visibleSubscriptions.add(() -> inputProcessors.addProcessor(names),
+          () -> inputProcessors.removeProcessor(names));
+    }
     visibleSubscriptions.add(() -> {
       screenBoundsListener = new Client.ScreenBoundsListener() {
         final float THRESHOLD = 150;
@@ -1545,6 +1619,7 @@ public class GameScreen extends ScreenAdapter implements GameLoadingScreen.Loada
   @Override
   public void hide() {
     if (disposed) return;
+    if (mobileControls != null) mobileControls.cancelInput();
     visibleSubscriptions.deactivate();
     // Persist exploration on every screen transition as well as final
     // disposal.  Waypoint/act loading keeps this GameScreen on the screen
@@ -1619,6 +1694,8 @@ public class GameScreen extends ScreenAdapter implements GameLoadingScreen.Loada
       Gdx.app.error(TAG, "Failed to save native key bindings for " + charData.name);
     }
     characterSavedForExit &= keySaved;
+    if (characterSavedForExit && mobileControls != null && socket == null && Riiablo.game == this)
+      com.riiablo.save.D2SBackups.acknowledge(Riiablo.saves, charData.name);
     return characterSavedForExit;
   }
 

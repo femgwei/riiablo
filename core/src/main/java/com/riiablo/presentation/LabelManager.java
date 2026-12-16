@@ -18,7 +18,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 
-import com.riiablo.Riiablo;
+import com.riiablo.engine.client.PickupFilter;
 import com.riiablo.camera.IsometricCamera;
 import com.riiablo.engine.client.component.Hovered;
 import com.riiablo.presentation.component.Label;
@@ -53,7 +53,40 @@ public class LabelManager extends IteratingSystem {
   private final Array<GroundLabel> groundLabels = new Array<>();
   private final Array<Rectangle> occupiedLabels = new Array<>();
   private final Vector2 labelPointer = new Vector2();
-  private boolean showGroundItems;
+  private boolean showGroundItems, mobileNames;
+  private PickupFilter filter = PickupFilter.ALL;
+
+  public void configurePickup(PickupFilter filter, boolean mobileNames) {
+    this.filter = filter;
+    this.mobileNames = mobileNames;
+    groundLabels.clear();
+  }
+
+  boolean groundNamesEnabled() { return mobileNames; }
+
+  /** Screen coordinates from the mobile input processor after both UI stages declined the tap. */
+  public int mobileItemAt(float x, float y) {
+    if (!mobileNames || menuManager.getMenu() != null) return -1;
+    iso.unproject(labelPointer.set(x, y));
+    for (int i = 0; i < groundLabels.size; i++) {
+      GroundLabel entry = groundLabels.get(i);
+      if (ClientHoverPresentationAdapter.containsLabelPoint(entry.actor, labelPointer.x, labelPointer.y)
+          && containsVisibleLabel(entry.id, labelPointer.x, labelPointer.y)) return entry.id;
+    }
+    return -1;
+  }
+
+  boolean containsVisibleLabel(int entityId, float x, float y) {
+    if (!showGroundItems || !mItem.has(entityId) || !mLabel.has(entityId)) return false;
+    for (int i = 0; i < groundLabels.size; i++) {
+      GroundLabel entry = groundLabels.get(i);
+      if (entry.id == entityId && entry.item == mItem.get(entityId).item
+          && entry.actor == mLabel.get(entityId).actor) {
+        return ClientHoverPresentationAdapter.containsLabelPoint(entry.actor, x, y);
+      }
+    }
+    return false;
+  }
 
   private static final float LABEL_GAP = 2f;
   /** Ground labels can share their vertical edge; the native stack is compact. */
@@ -70,7 +103,12 @@ public class LabelManager extends IteratingSystem {
     final float desiredX;
     final float desiredY;
 
-    GroundLabel(Actor actor) {
+    final int id;
+    final com.riiablo.item.Item item;
+
+    GroundLabel(int id, com.riiablo.item.Item item, Actor actor) {
+      this.id = id;
+      this.item = item;
       this.actor = actor;
       desiredX = actor.getX();
       desiredY = actor.getY();
@@ -90,7 +128,9 @@ public class LabelManager extends IteratingSystem {
 
   @Override
   protected boolean checkProcessing() {
-    return menuManager.getMenu() == null;
+    if (menuManager.getMenu() == null) return true;
+    groundLabels.clear();
+    return false;
   }
 
   @Override
@@ -98,7 +138,7 @@ public class LabelManager extends IteratingSystem {
     labels.clear();
     groundLabels.clear();
     occupiedLabels.clear();
-    showGroundItems = Gdx.input.isKeyPressed(Input.Keys.ALT_LEFT)
+    showGroundItems = mobileNames || Gdx.input.isKeyPressed(Input.Keys.ALT_LEFT)
         || Gdx.input.isKeyPressed(Input.Keys.ALT_RIGHT);
   }
 
@@ -129,9 +169,14 @@ public class LabelManager extends IteratingSystem {
       return;
     }
 
+    if (mItem.has(entityId) && !filter.accepts(mItem.get(entityId).item)) return;
     renderer.copyPosition(entityId, tmpVec2);
     iso.toScreen(tmpVec2);
 
+    // Do not pin out-of-view drops to the viewport edge or spend the visible name cap on them.
+    if (mobileNames && mItem.has(entityId) && (tmpVec2.x < renderer.getMinX()
+        || tmpVec2.x >= renderer.getMaxX() || tmpVec2.y < renderer.getMinY()
+        || tmpVec2.y >= renderer.getMaxY())) return;
     Label label = mLabel.get(entityId);
     // Ground gold can be partially picked up without replacing its entity.
     // Refresh the cached header so the displayed amount follows quantity.
@@ -152,7 +197,7 @@ public class LabelManager extends IteratingSystem {
     // overlay measures labels, otherwise new labels can look zero-sized.
     if (actor instanceof Table) ((Table) actor).validate();
     labels.add(actor);
-    if (mItem.has(entityId)) groundLabels.add(new GroundLabel(actor));
+    if (mItem.has(entityId)) groundLabels.add(new GroundLabel(entityId, mItem.get(entityId).item, actor));
   }
 
   private void updateHoveredGroundLabelBackgrounds() {
@@ -162,16 +207,11 @@ public class LabelManager extends IteratingSystem {
       if (!(groundLabel.actor instanceof Table)) continue;
       Table table = (Table) groundLabel.actor;
       boolean hovered = showGroundItems
-          && containsLabelPoint(table, labelPointer);
+          && ClientHoverPresentationAdapter.containsLabelPoint(table, labelPointer.x, labelPointer.y);
       table.setBackground(hovered
           ? hoveredGroundLabelBackground
           : PaletteIndexedColorDrawable.MODAL_FONT16);
     }
-  }
-
-  private static boolean containsLabelPoint(Actor actor, Vector2 pointer) {
-    return actor.getX() <= pointer.x && pointer.x <= actor.getX() + actor.getWidth()
-        && actor.getY() <= pointer.y && pointer.y <= actor.getY() + actor.getHeight();
   }
 
   /**
@@ -185,7 +225,7 @@ public class LabelManager extends IteratingSystem {
     // Diablo II only resolves collisions for the Alt overlay, where several
     // ground labels are shown at once; moving a single hovered label makes the
     // tooltip appear to drift away from the item under the cursor.
-    if (!shouldLayoutGroundLabels(showGroundItems, groundLabels.size)) return;
+    if (!mobileNames && !shouldLayoutGroundLabels(showGroundItems, groundLabels.size)) return;
 
     for (Actor label : labels) {
       if (containsGroundLabel(label)) continue;
@@ -199,26 +239,59 @@ public class LabelManager extends IteratingSystem {
       return y != 0 ? y : Float.compare(a.desiredX, b.desiredX);
     });
 
-    Array<GroundLabel> placedGroundLabels = new Array<>();
-    for (GroundLabel groundLabel : groundLabels) {
-      Actor actor = groundLabel.actor;
-      Array<Rectangle> localOccupied = new Array<>();
-      localOccupied.addAll(occupiedLabels);
-      // Use the actual label rectangles, including long names. The bounded
-      // search below still permits overlap once a dense cluster exhausts its
-      // local candidates, matching native D2 rather than forcing a global UI
-      // layout.
-      for (GroundLabel previous : placedGroundLabels) {
-        localOccupied.add(new Rectangle(previous.actor.getX(), previous.actor.getY(),
-            previous.actor.getWidth(), previous.actor.getHeight()));
+    for (int i = 0; i < groundLabels.size; ++i) {
+      GroundLabel entry = groundLabels.get(i);
+      Actor actor = entry.actor;
+      Rectangle placed = mobileNames
+          ? fitLabel(entry.desiredX, entry.desiredY, actor.getWidth(), actor.getHeight(),
+              occupiedLabels, renderer.getMinX(), renderer.getMinY(), renderer.getMaxX(), renderer.getMaxY())
+          : findGroundLabelPosition(entry.desiredX, entry.desiredY, actor.getWidth(), actor.getHeight(),
+              occupiedLabels, renderer.getMinX(), renderer.getMinY(), renderer.getMaxX(), renderer.getMaxY());
+      if (placed == null) {
+        labels.removeValue(actor, true);
+        groundLabels.removeIndex(i--);
+        continue;
       }
-      Rectangle placed = findGroundLabelPosition(
-          groundLabel.desiredX, groundLabel.desiredY,
-          actor.getWidth(), actor.getHeight(), localOccupied,
-          renderer.getMinX(), renderer.getMinY(), renderer.getMaxX(), renderer.getMaxY());
       actor.setPosition(placed.x, placed.y);
-      placedGroundLabels.add(groundLabel);
+      occupiedLabels.add(placed);
     }
+  }
+
+  /** Sweep obstacle edges in screen space. A full screen has no invisible hit targets. */
+  static Rectangle fitLabel(float x, float y, float w, float h, Array<Rectangle> occupied,
+      float left, float bottom, float right, float top) {
+    if (w <= 0 || h <= 0 || w > right - left || h > top - bottom) return null;
+    float preferredX = MathUtils.clamp(x, left, right - w);
+    float preferredY = MathUtils.clamp(y, bottom, top - h);
+    Rectangle best = null;
+    float distance = Float.POSITIVE_INFINITY;
+    for (int i = -1; i < occupied.size * 2; ++i) {
+      Rectangle edge = i < 0 ? null : occupied.get(i / 2);
+      float row = edge == null ? preferredY : i % 2 == 0 ? edge.y - h : edge.y + edge.height;
+      float dy = Math.abs(row - preferredY);
+      if (row < bottom || row + h > top || dy >= distance) continue;
+      for (int direction = -1; direction <= 1; direction += 2) {
+        float col = preferredX;
+        while (col >= left && col + w <= right && dy + Math.abs(col - preferredX) < distance) {
+          float next = col;
+          for (int j = 0; j < occupied.size; ++j) {
+            Rectangle r = occupied.get(j);
+            if (row >= r.y + r.height || row + h <= r.y
+                || col >= r.x + r.width + LABEL_GAP || col <= r.x - LABEL_GAP - w) continue;
+            next = direction < 0 ? Math.min(next, r.x - LABEL_GAP - w)
+                : Math.max(next, r.x + r.width + LABEL_GAP);
+          }
+          if (next == col) {
+            if (best == null) best = new Rectangle();
+            best.set(col, row, w, h);
+            distance = dy + Math.abs(col - preferredX);
+            break;
+          }
+          col = next;
+        }
+      }
+    }
+    return best;
   }
 
   private void limitGroundLabels() {

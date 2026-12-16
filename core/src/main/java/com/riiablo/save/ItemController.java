@@ -4,6 +4,12 @@ import com.riiablo.item.BodyLoc;
 import com.riiablo.item.StoreLoc;
 
 public interface ItemController {
+  default boolean supportsStorageShortcuts() { return false; }
+  default boolean quickMove(com.riiablo.item.Item item, java.util.function.BooleanSupplier stashOpen) {
+    return false;
+  }
+  default boolean organizeInventory() { return false; }
+
   void groundToCursor(int entityId);
   void cursorToGround();
   void storeToCursor(int i);

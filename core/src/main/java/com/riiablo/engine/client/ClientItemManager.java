@@ -189,7 +189,11 @@ public class ClientItemManager extends PassiveSystem implements ItemController {
     clientContext.charData().cursorToGround();
 
     Vector2 position = freeGroundPosition(player, mPosition.get(player).position);
-    factory.createItem(item, position);
+    markManualDrop(factory.createItem(item, position));
+  }
+
+  private void markManualDrop(int id) {
+    if (id >= 0 && mItem != null && mItem.has(id)) mItem.get(id).manualPickupOnly = true;
   }
 
   private Vector2 freeGroundPosition(int playerId, Vector2 origin) {
@@ -275,7 +279,9 @@ public class ClientItemManager extends PassiveSystem implements ItemController {
     int player = clientContext.playerId();
     if (player < 0 || mPosition == null || mPosition.get(player) == null) return false;
     Vector2 position = freeGroundPosition(player, mPosition.get(player).position, pendingBeltDrops);
-    if (factory.createItem(item, position) < 0) return false;
+    int id = factory.createItem(item, position);
+    if (id < 0) return false;
+    markManualDrop(id);
     pendingBeltDrops.add(GroundDropPosition.key(Math.round(position.x), Math.round(position.y)));
     return true;
   }
@@ -434,6 +440,7 @@ public class ClientItemManager extends PassiveSystem implements ItemController {
     Vector2 dropPosition = freeGroundPosition(player, position.position);
     int entityId = factory.createItem(gold, dropPosition);
     if (entityId >= 0) {
+      markManualDrop(entityId);
       VendorPricing.dropCarriedGold(clientContext.charData(), amount);
     }
   }

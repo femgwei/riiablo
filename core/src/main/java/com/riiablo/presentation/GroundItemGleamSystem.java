@@ -87,7 +87,7 @@ public final class GroundItemGleamSystem extends BaseEntitySystem {
 
   @Override
   protected void processSystem() {
-    if (disposed || assets == null || !assets.isLoaded(GLEAM_DESCRIPTOR)
+    if (gleamBudget < .5f || disposed || assets == null || !assets.isLoaded(GLEAM_DESCRIPTOR)
         || iso == null || batch == null) return;
 
     DCC dcc = assets.get(GLEAM_DESCRIPTOR);
@@ -118,7 +118,7 @@ public final class GroundItemGleamSystem extends BaseEntitySystem {
       if (!state.playing && elapsed >= state.nextAt) {
         state.animation.restart();
         state.playing = true;
-        state.nextAt = elapsed + PERIOD_SECONDS;
+        state.nextAt = elapsed + PERIOD_SECONDS / gleamBudget;
       }
       if (!state.playing) continue;
 
@@ -134,6 +134,9 @@ public final class GroundItemGleamSystem extends BaseEntitySystem {
   }
 
   private float elapsed;
+  private float gleamBudget = 1f;
+
+  public void setGleamBudget(float scale) { gleamBudget = scale; }
 
   @Override protected void dispose() {
     if (disposed) return;

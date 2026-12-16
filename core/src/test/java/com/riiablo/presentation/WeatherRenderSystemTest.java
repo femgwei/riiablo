@@ -16,6 +16,21 @@ import com.riiablo.engine.SimulationClock;
 
 class WeatherRenderSystemTest {
   @Test
+  void renderBudgetIsBoundedAndLeavesNativeWeatherIntensityAlone() {
+    WeatherRenderSystem weather = new WeatherRenderSystem();
+    int count = WeatherRenderSystem.activeRainParticles(1f);
+    assertEquals(count, weather.visibleParticles(count));
+    weather.setParticleScale(.5f);
+    assertEquals((count + 1) / 2, weather.visibleParticles(count));
+    weather.setParticleScale(-1);
+    assertEquals(25, weather.visibleParticles(100));
+    assertEquals(0, weather.visibleParticles(0));
+    weather.setParticleScale(Float.NaN);
+    assertEquals(count, weather.visibleParticles(count));
+    assertEquals(1f, WeatherRenderSystem.rainVolume(WeatherRenderSystem.Mode.RAIN, 1f));
+  }
+
+  @Test
   void selectsWeatherFromLevelsRainAndAct() {
     assertEquals(WeatherRenderSystem.Mode.NONE, WeatherRenderSystem.modeFor(null));
 

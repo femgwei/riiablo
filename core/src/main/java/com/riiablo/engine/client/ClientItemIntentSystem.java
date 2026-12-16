@@ -16,6 +16,15 @@ import java.util.function.IntConsumer;
 @Wire(failOnNull = false)
 public final class ClientItemIntentSystem extends BaseSystem implements ItemController {
   private final ClientItemManager owner;
+  private MobileAssist assist;
+  protected AutoInteracter autoInteracter;
+  private boolean manualPickup;
+
+  private boolean mergeStacks;
+  public void configureAssist(MobileAssist assist, boolean mergeStacks) {
+    this.assist = supportsStorageShortcuts() ? assist : null;
+    this.mergeStacks = this.assist != null && mergeStacks;
+  }
   private final ArrayDeque<Runnable> pending = new ArrayDeque<>();
   @Wire(name = "simulationTickCoordinator", failOnNull = false)
   protected com.riiablo.engine.SimulationTickCoordinator simulationTickCoordinator;
@@ -99,21 +108,33 @@ public final class ClientItemIntentSystem extends BaseSystem implements ItemCont
   }
 
   @Override protected void processSystem() {
-    if (simulationTickCoordinator != null) return;
-    for (int count = pending.size(); count > 0; count--) pending.removeFirst().run();
+    if (simulationTickCoordinator == null) {
+      for (int count = pending.size(); count > 0; count--) pending.removeFirst().run();
+    }
+    boolean picked = manualPickup;
+    manualPickup = false;
+    if (assist == null || picked) return;
+    int player = owner.clientContext.playerId();
+    if (player >= 0 && (lifecycle == null || !lifecycle.isPlayerDead(player)))
+      assist.tick(owner, autoInteracter);
   }
   @Override protected void dispose() {
+    assist = null;
     pending.clear();
   }
 
   @Override public void groundToCursor(int entity) {
     if (entity < 0 || mGround == null || !mGround.has(entity) || mGround.get(entity).item == null) return;
-    int id = mGround.get(entity).item.id;
+    Item captured = mGround.get(entity).item;
+    int id = captured.id;
     com.riiablo.engine.server.component.NativePathIdentity.Token token =
         mIdentity != null && mIdentity.has(entity) ? mIdentity.get(entity).token() : null;
     enqueue(() -> {
-      if (mGround.has(entity) && mGround.get(entity).item != null && mGround.get(entity).item.id == id
-          && (token == null || token.isCurrent(world, entity))) owner.groundToCursor(entity);
+      if (mGround.has(entity) && mGround.get(entity).item == captured && captured.id == id
+          && (token == null || token.isCurrent(world, entity))) {
+        manualPickup = true;
+        owner.groundToCursor(entity);
+      }
     }, true);
   }
   /** The legacy protocol has no weapon-set operation; remote replicas cannot settle it. */
@@ -121,6 +142,30 @@ public final class ClientItemIntentSystem extends BaseSystem implements ItemCont
     return !(owner instanceof NetworkedClientItemManager)
         && enqueue(() -> character().getItems().alternate(), false);
   }
+  @Override public boolean supportsStorageShortcuts() {
+    return !(owner instanceof NetworkedClientItemManager);
+  }
+
+  @Override public boolean quickMove(Item selected, java.util.function.BooleanSupplier stashOpen) {
+    if (!supportsStorageShortcuts() || character() == null || selected == null
+        || !character().getItems().contains(selected) || character().getItems().getCursor() != null)
+      return false;
+    boolean stash = stashOpen.getAsBoolean();
+    com.riiablo.item.Location location = selected.location;
+    StoreLoc store = selected.storeLoc;
+    int x = selected.gridX, y = selected.gridY;
+    return enqueue(() -> {
+      if (stash == stashOpen.getAsBoolean() && selected.location == location
+          && selected.storeLoc == store && selected.gridX == x && selected.gridY == y)
+        character().getItems().quickMove(selected, stash);
+    }, true);
+  }
+
+  @Override public boolean organizeInventory() {
+    return supportsStorageShortcuts() && character() != null && character().getItems().getCursor() == null
+        && enqueue(() -> character().getItems().organizeInventory(mergeStacks), true);
+  }
+
   @Override public void cursorToGround() { enqueue(owner::cursorToGround, true); }
   @Override public void storeToCursor(int i) { indexed(i, owner::storeToCursor, true); }
   @Override public boolean inventoryToBelt(int i) {
@@ -164,7 +209,9 @@ public final class ClientItemIntentSystem extends BaseSystem implements ItemCont
     int id = item.id;
     enqueue(() -> {
       Item current = character().getItems().getBeltPotion(column);
-      if (current != null && current.id == id) owner.useBeltSlot(column);
+      if (current == null || current.id != id || assist != null && current != item) return;
+      if (assist == null) owner.useBeltSlot(column);
+      else assist.consume(owner, current, column);
     }, false);
   }
   @Override public boolean useCursorPotionOnMercenary() {

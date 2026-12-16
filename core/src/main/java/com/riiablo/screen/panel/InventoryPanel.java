@@ -105,6 +105,16 @@ public class InventoryPanel extends WidgetGroup implements Disposable, ItemGrid.
   protected AttributesUpdater updater = new AttributesUpdater(); // TODO: inject
   final BodyPart[] bodyParts = new BodyPart[BodyLocs.NUM_LOCS];
   ItemGrid grid;
+  private Label organize, compare;
+  private EquipmentComparison comparison;
+  private boolean comparing;
+
+  public void closeComparison() {
+    if (comparison != null) comparison.remove();
+    comparison = null;
+    comparing = false;
+    if (compare != null) compare.setColor(Riiablo.colors.gold);
+  }
 
   public InventoryPanel() {
     this(null);
@@ -324,6 +334,36 @@ public class InventoryPanel extends WidgetGroup implements Disposable, ItemGrid.
         inventory.gridLeft - inventory.invLeft,
         getHeight() - inventory.gridTop - grid.getHeight());
     addActor(grid);
+    if (Gdx.app != null && Gdx.app.getType() == com.badlogic.gdx.Application.ApplicationType.Android) {
+      organize = new Label(Riiablo.bundle.get("pad_sort"), Riiablo.fonts.font16,
+          com.badlogic.gdx.utils.Align.center).setAutoSize(false);
+      organize.setBounds(200, 14, 54, 36);
+      compare = new Label(Riiablo.bundle.get("pad_compare"), Riiablo.fonts.font16,
+          com.badlogic.gdx.utils.Align.center).setAutoSize(false);
+      compare.setBounds(256, 14, 63, 36);
+      compare.setTouchable(Touchable.enabled);
+      compare.getStyle().background = Label.MODAL;
+      compare.setColor(Riiablo.colors.gold);
+      compare.addListener(new ClickListener() {
+        @Override public void clicked(InputEvent event, float x, float y) {
+          if (!isCurrentSession() || !isVisible() || itemData.getCursor() != null || isGoldDialogOpen()) return;
+          comparing = !comparing;
+          compare.setColor(comparing ? Riiablo.colors.green : Riiablo.colors.gold);
+        }
+      });
+      addActor(compare);
+      organize.setTouchable(Touchable.enabled);
+      organize.getStyle().background = Label.MODAL;
+      organize.setColor(Riiablo.colors.gold);
+      organize.setVisible(false);
+      organize.addListener(new ClickListener() {
+        @Override public void clicked(InputEvent event, float x, float y) {
+          if (isCurrentSession() && isVisible() && !isGoldDialogOpen() && itemController != null)
+            itemController.organizeInventory();
+        }
+      });
+      addActor(organize);
+    }
 
     StatRef gold = character.getStats().get(Stat.gold);
     invgold = new Label(Integer.toString(gold != null ? gold.asInt() : 0), Riiablo.fonts.font16);
@@ -393,6 +433,7 @@ public class InventoryPanel extends WidgetGroup implements Disposable, ItemGrid.
     if (disposed) return;
     disposed = true;
     try (Disposal cleanup = new Disposal()) {
+      cleanup.run(this::closeComparison);
       cleanup.run(() -> super.setVisible(false));
       cleanup.run(() -> setTouchable(Touchable.disabled));
       if (alternateListener != null) cleanup.run(() -> itemData.removeAlternateListener(alternateListener));
@@ -412,6 +453,7 @@ public class InventoryPanel extends WidgetGroup implements Disposable, ItemGrid.
       invchar = invcharTabR = invcharTabL = null;
       inv_armor = inv_belt = inv_boots = inv_helm_glove = inv_ring_amulet = inv_weapons = null;
       alternateListener = null; itemController = null; depositGoldToStash = false;
+      compare = organize = null;
       owner = null; world = null;
       btnExit = null; btnDropGold = null; goldDialog = null; invgold = null; grid = null; fill = null;
     }
@@ -443,6 +485,7 @@ public class InventoryPanel extends WidgetGroup implements Disposable, ItemGrid.
   @Override
   public void setVisible(boolean visible) {
     if (disposed || visible && !isCurrentSession()) return;
+    if (!visible) closeComparison();
     if (!visible && goldDialog != null) goldDialog.close();
     super.setVisible(visible);
   }
@@ -454,6 +497,14 @@ public class InventoryPanel extends WidgetGroup implements Disposable, ItemGrid.
   @Override
   public void draw(Batch batch, float a) {
     if (!isCurrentSession()) return;
+    if (compare != null) {
+      boolean available = itemData.getCursor() == null && !isGoldDialogOpen()
+          && (game() == null || game().vendorPanel == null || !game().vendorPanel.isVisible());
+      if (!available && comparing) closeComparison();
+      compare.setVisible(available);
+    }
+    if (organize != null) organize.setVisible(itemController != null
+        && itemController.supportsStorageShortcuts() && itemData.getCursor() == null);
     StatRef gold = character.getStats().get(Stat.gold);
     int carriedGold = gold == null ? 0 : gold.asInt();
     if (!Integer.toString(carriedGold).contentEquals(invgold.getText())) {
@@ -483,6 +534,30 @@ public class InventoryPanel extends WidgetGroup implements Disposable, ItemGrid.
   public void onDrop(int x, int y) {
     if (!isCurrentSession() || itemController == null) return;
     itemController.cursorToStore(StoreLoc.INVENTORY, x, y);
+  }
+
+  @Override public boolean onInspect(Item item) {
+    if (!comparing || !isCurrentSession() || !isVisible() || getStage() == null) return false;
+    if (item != null && itemData.contains(item) && item.location == com.riiablo.item.Location.STORED
+        && item.storeLoc == StoreLoc.INVENTORY && itemData.getCursor() == null && !isGoldDialogOpen()) {
+      if (comparison != null) comparison.remove();
+      comparison = new EquipmentComparison(getStage(), itemData, item, updater,
+          () -> isCurrentSession() && isVisible() && comparing);
+      getStage().addActor(comparison);
+    }
+    return true;
+  }
+
+  @Override public boolean onQuickMove(Item item) {
+    GameScreen game = game();
+    if (!isCurrentSession() || !isVisible() || itemController == null || game == null
+        || !itemController.supportsStorageShortcuts() || isGoldDialogOpen()
+        || game.vendorPanel != null && game.vendorPanel.isVisible()) return false;
+    if ((game.stashPanel == null || !game.stashPanel.isVisible())
+        && (item.type == null || !item.type.is(com.riiablo.item.Type.POTI))) return false;
+    itemController.quickMove(item, () -> isCurrentSession() && game.stashPanel != null
+        && game.stashPanel.isVisible());
+    return true;
   }
 
   @Override

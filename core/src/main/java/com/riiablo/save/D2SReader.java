@@ -39,14 +39,24 @@ public enum D2SReader {
     }
   }
 
-  // TODO: rewrite this function without stubbing serialization
-  @SuppressWarnings("deprecation")
   public D2S readD2S(FileHandle handle) {
     byte[] bytes = handle.readBytes();
     D2S d2s = readD2S(ByteInput.wrap(bytes));
     validateEnvelope(d2s, bytes, ByteInput.wrap(bytes));
-    D2SWriterStub.put(d2s, bytes);
+    d2s.source = handle;
     return d2s;
+  }
+
+  /** Reopen a preview at selection time so later saves to that file are visible. */
+  public D2S completePreview(D2S preview) {
+    if (preview.bodyRead()) return preview;
+    if (preview.source == null) throw new IllegalArgumentException("Missing D2S preview source");
+    D2S current = readComplete(preview.source.readBytes());
+    if (!current.name.equals(preview.name) || current.charClass != preview.charClass
+        || current.createTime != preview.createTime) {
+      throw new IllegalStateException("Character changed since preview: " + preview.source);
+    }
+    return current;
   }
 
   public D2S readD2S(ByteInput in) {

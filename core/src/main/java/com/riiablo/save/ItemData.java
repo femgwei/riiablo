@@ -1012,6 +1012,110 @@ public class ItemData implements com.riiablo.engine.server.quest.QuestInventory 
     return -1;
   }
 
+  public boolean organizeInventory() { return organizeInventory(false); }
+
+  public boolean organizeInventory(boolean merge) {
+    if (getCursor() != null) return false;
+    java.util.IdentityHashMap<Item, Integer> planned = new java.util.IdentityHashMap<>();
+    if (merge) {
+      // Fill earlier quivers first. Only loose scrolls feed books, never other books.
+      for (int i = itemData.size - 1; i >= 0; --i) {
+        Item source = itemData.get(i);
+        if (!stackCandidate(source)) continue;
+        boolean scroll = "isc".equalsIgnoreCase(source.code) || "tsc".equalsIgnoreCase(source.code);
+        if (!scroll && (source.type == null || !source.type.is(Type.BOWQ) && !source.type.is(Type.XBOQ)))
+          continue;
+        int count = planned.getOrDefault(source, scroll ? quantity(source) : stat(source.attrs, Stat.quantity));
+        if (count <= 0 || !scroll && count > maxStack(source)) continue;
+        for (int j = 0; j < itemData.size && count > 0; ++j) {
+          Item target = itemData.get(j);
+          if (!stackCandidate(target)) continue;
+          if (scroll ? !isScrollTomePair(source, target)
+              : j >= i || !isCompatibleAmmoStack(source, target) || !areStackablesEqual(source, target))
+            continue;
+          int current = planned.getOrDefault(target, stat(target.attrs, Stat.quantity));
+          int moved = Math.min(count, maxStack(target) - current);
+          if (moved <= 0) continue;
+          planned.put(target, current + moved);
+          count -= moved;
+          planned.put(source, count);
+        }
+      }
+    }
+    if (!StorageLayout.organize(this, planned)) return false;
+    for (int i = itemData.size - 1; i >= 0; --i) {
+      Item item = itemData.get(i);
+      Integer count = planned.get(item);
+      if (count == null || count == 0) continue;
+      setQuantity(item, count);
+    }
+    for (int i = itemData.size - 1; i >= 0; --i) {
+      Item item = itemData.get(i);
+      if (planned.getOrDefault(item, 1) != 0) continue;
+      notifyStoreRemoved(item);
+      setLocation(item, null);
+      remove(i);
+    }
+    if (planned.isEmpty()) notifyUpdated();
+    else updateStats();
+    return true;
+  }
+
+  private static boolean stackCandidate(Item item) {
+    return item != null && item.location == Location.STORED && item.storeLoc == StoreLoc.INVENTORY
+        && item.base != null && item.base.quest == 0 && item.attrs != null && item.socketsFilled == 0
+        && (item.quality == Quality.NORMAL || item.quality == Quality.NONE);
+  }
+
+  /** Move one whole item. Stash access must be checked by the caller on the execution tick. */
+  public boolean quickMove(Item item, boolean stashOpen) {
+    if (item == null || !contains(item) || getCursor() != null || item.base == null) return false;
+    boolean belt = item.location == Location.BELT;
+    boolean fromStash = item.location == Location.STORED && item.storeLoc == StoreLoc.STASH;
+    boolean inventory = item.location == Location.STORED && item.storeLoc == StoreLoc.INVENTORY;
+    if (!belt && !inventory && !fromStash || fromStash && !stashOpen) return false;
+    StorageLayout pack = StorageLayout.read(this, StoreLoc.INVENTORY, 10, 4);
+    if (pack == null) return false;
+    if (belt || inventory && !stashOpen) {
+      int occupied = 0;
+      for (Item other : itemData) {
+        if (other == null || other.location != Location.BELT) continue;
+        if (other.gridX < 0 || other.gridX >= 4 || other.gridY < 0 || other.gridY >= getBeltRows())
+          return false;
+        int cell = 1 << (other.gridY * 4 + other.gridX);
+        if ((occupied & cell) != 0) return false;
+        occupied |= cell;
+      }
+    }
+    if (inventory && !stashOpen) {
+      int slot = findFreeBeltSlot(item);
+      return slot >= 0 && movePotionToBelt(item, slot & 3, slot >>> 2);
+    }
+    StorageLayout target = pack;
+    if (inventory || fromStash) {
+      com.riiablo.codec.excel.Inventory.Entry bank = Riiablo.files.inventory.get("Big Bank Page 1");
+      if (bank == null) return false;
+      StorageLayout stash = StorageLayout.read(this, StoreLoc.STASH, bank.gridX, bank.gridY);
+      if (stash == null) return false;
+      if (inventory) target = stash;
+    }
+    int slot = target.firstFit(item);
+    if (slot < 0) return false;
+    if (belt) {
+      compactBeltColumn(item);
+    } else {
+      notifyStoreRemoved(item);
+    }
+    item.bodyLoc = BodyLoc.NONE;
+    item.storeLoc = inventory ? StoreLoc.STASH : StoreLoc.INVENTORY;
+    item.gridX = (byte) (slot % target.width);
+    item.gridY = (byte) (slot / target.width);
+    setLocation(item, Location.STORED);
+    notifyStoreAdded(item);
+    updateStats();
+    return true;
+  }
+
   /** Moves an already-owned inventory potion into an explicit belt slot. */
   public boolean movePotionToBelt(Item item, int x, int y) {
     if (item == null || indexOf(item) == INVALID_ITEM
@@ -1110,6 +1214,36 @@ public class ItemData implements com.riiablo.engine.server.quest.QuestInventory 
       if (best == null || item.gridY < best.gridY) best = item;
     }
     return best;
+  }
+
+  private static boolean sameRefillFamily(Item used, Item other) {
+    return used.typeEntry != null && other.typeEntry != null && used.typeEntry.Code != null
+        && used.typeEntry.Code.equalsIgnoreCase(other.typeEntry.Code) && sameNativePotionType(used, other);
+  }
+
+  /** Replace only the dose just used. Never change a mixed column or reach into the stash. */
+  public boolean refillBeltColumn(int column, Item consumed) {
+    if (consumed == null || contains(consumed) || getCursor() != null
+        || column < 0 || column >= 4) return false;
+    int row = 0;
+    for (Item other : itemData) {
+      if (other.location != Location.BELT || other.gridX != column) continue;
+      if (!sameRefillFamily(consumed, other)) return false;
+      row = Math.max(row, other.gridY + 1);
+    }
+    if (row >= getBeltRows()) return false;
+    Item match = null;
+    for (int i = 0; i < itemData.size; i++) {
+      Item other = itemData.get(i);
+      if (other.location != Location.STORED || other.storeLoc != StoreLoc.INVENTORY
+          || !sameRefillFamily(consumed, other) || !canStoreInBelt(other, column, row)) continue;
+      if (match == null) match = other;
+      if (consumed.code != null && consumed.code.equalsIgnoreCase(other.code)) {
+        match = other;
+        break;
+      }
+    }
+    return match != null && movePotionToBelt(match, column, row);
   }
 
   /** Removes one belt potion and shifts the remaining column toward row zero. */
@@ -1344,17 +1478,15 @@ public class ItemData implements com.riiablo.engine.server.quest.QuestInventory 
   void pickupBelt(int i) {
     assert cursor == INVALID_ITEM;
     Item item = itemData.get(i);
-    if (item.location == Location.BELT) {
-      int column = item.gridX;
-      int row = item.gridY;
-      for (Item other : itemData) {
-        if (other != null && other != item && other.location == Location.BELT
-            && other.gridX == column && other.gridY > row) {
-          other.gridY--;
-        }
-      }
-    }
+    if (item.location == Location.BELT) compactBeltColumn(item);
     pickup(i);
+  }
+
+  private void compactBeltColumn(Item item) {
+    for (Item other : itemData) {
+      if (other != null && other != item && other.location == Location.BELT
+          && other.gridX == item.gridX && other.gridY > item.gridY) other.gridY--;
+    }
   }
 
   void storeCursor(StoreLoc storeLoc, int x, int y) {

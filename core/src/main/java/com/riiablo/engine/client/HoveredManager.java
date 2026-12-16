@@ -119,6 +119,77 @@ public class HoveredManager extends IteratingSystem {
     setHovered(entityId, b);
   }
 
+  boolean selectableCorpse(int id) {
+    AttributesWrapper attrs = mAttributes.get(id);
+    UnitStates states = mStates.get(id);
+    return CorpseConsumption.selectable(mCorpse.get(id), mMonster.get(id),
+        attrs == null ? null : attrs.attrs, states == null ? null : states.stateList);
+  }
+
+  boolean touchCandidate(int id, boolean corpse, boolean telekinesis) {
+    if (!mPosition.has(id) || mSummonedPet.has(id)) return false;
+    if (corpse) return selectableCorpse(id);
+    if (!mSelectable.has(id) || mCorpse.has(id)) return false;
+    if (telekinesis && mItem.has(id)) return true;
+    Monster monster = mMonster.get(id);
+    return monster != null && monster.monstats != null
+        && monster.monstats.Align == 0 && monster.monstats.killable
+        && !monster.monstats.npc && !monster.monstats.inTown;
+  }
+
+  /** Use world distances here. Isometric foreshortening only applies when projecting a point. */
+  int touchTarget(int player, Vector2 origin, Vector2 point, int previous,
+      java.util.function.IntPredicate eligible) {
+    float dx = point.x - origin.x, dy = point.y - origin.y;
+    float limit = dx * dx + dy * dy;
+    if (!(limit > 0f) || !Float.isFinite(limit)) return Engine.INVALID_ENTITY;
+    float best = Float.POSITIVE_INFINITY;
+    int result = Engine.INVALID_ENTITY;
+    IntBag ids = selectableSubscriber.getEntities();
+    for (int i = 0; i < ids.size(); ++i) {
+      int id = ids.get(i);
+      if (id == player || !mPosition.has(id)) continue;
+      Vector2 pos = mPosition.get(id).position;
+      float x = pos.x - origin.x, y = pos.y - origin.y;
+      float distance = x * x + y * y;
+      if (!(distance <= limit)) continue;
+      boolean retained = id == previous;
+      if (!(retained ? MobileAim.keepsTarget(x, y, dx, dy, 30f)
+          : MobileAim.inCone(x, y, dx, dy, 30f)) || !eligible.test(id)) continue;
+      if (retained) return id;
+      // Prefer an aligned enemy over a slightly closer one near the edge.
+      // Cross product / ray length gives the lateral error in world units.
+      float cross = x * dy - y * dx;
+      float score = distance + 3f * cross * cross / limit;
+      if (score < best || (score == best && id < result)) {
+        result = id;
+        best = score;
+      }
+    }
+    return result;
+  }
+
+  /** A deliberate drag picks the eligible unit closest to the indicated point.
+   * Unlike a tap, dragging past a nearby unit can explicitly select a farther one. */
+  int dragTarget(int player, Vector2 origin, Vector2 point, java.util.function.IntPredicate eligible) {
+    int result = Engine.INVALID_ENTITY;
+    float best = Float.POSITIVE_INFINITY;
+    IntBag ids = selectableSubscriber.getEntities();
+    for (int i = 0; i < ids.size(); ++i) {
+      int id = ids.get(i);
+      if (id == player || !mPosition.has(id)) continue;
+      Vector2 pos = mPosition.get(id).position;
+      float score = pos.dst2(point);
+      if (!(score <= 9f) || !MobileAim.inCone(pos.x - origin.x, pos.y - origin.y,
+          point.x - origin.x, point.y - origin.y, 30f) || !eligible.test(id)) continue;
+      if (score < best || (score == best && id < result)) {
+        best = score;
+        result = id;
+      }
+    }
+    return result;
+  }
+
   /** Performs the same hit test used for hover at a captured pointer position. */
   public int getHoveredAt(int sourceId, float screenX, float screenY) {
     return getHoveredAt(sourceId, screenX, screenY, false);
@@ -134,21 +205,18 @@ public class HoveredManager extends IteratingSystem {
     boolean selectedInteractable = false;
     float selectedDst2 = Float.POSITIVE_INFINITY;
     IntBag selectable = selectableSubscriber.getEntities();
-    boolean altDown = isAltDown();
+    boolean altDown = isAltDown() || hoverPresentation != null && hoverPresentation.groundNamesEnabled();
     for (int i = 0, size = selectable.size(); i < size; i++) {
       int candidate = selectable.get(i);
       if (candidate == sourceId) continue;
       if (corpseSkill) {
-        AttributesWrapper attrs = mAttributes.get(candidate);
-        UnitStates states = mStates.get(candidate);
-        if (!CorpseConsumption.selectable(mCorpse.get(candidate), mMonster.get(candidate),
-            attrs == null ? null : attrs.attrs, states == null ? null : states.stateList)) continue;
+        if (!selectableCorpse(candidate)) continue;
       } else if (!mSelectable.has(candidate) || mCorpse.has(candidate)) continue;
       if (mSummonedPet.has(candidate) && !isUnsummonSelected()) continue;
       Position candidatePosition = mPosition.get(candidate);
       if (candidatePosition == null) continue;
       ClientHoverBounds box = hoverPresentation == null ? null : hoverPresentation.bounds(candidate);
-      if (box == null) continue;
+      if (box == null && !(altDown && mItem.has(candidate))) continue;
 
       iso.toScreen(hitEntityScreen.set(candidatePosition.position));
       // While Alt is held, native D2 selects ground items through their
@@ -161,10 +229,11 @@ public class HoveredManager extends IteratingSystem {
       // the visible label bounds as an additional pickup hit area. The label
       // is only eligible while it is actually shown (Alt or normal hover),
       // which avoids leaving a stale, invisible actor clickable.
-      boolean hitLabel = altDown && isVisibleItemLabel(candidate)
+      boolean hitLabel = altDown && mItem.has(candidate)
           && hoverPresentation != null
           && hoverPresentation.containsLabel(candidate, hitCoords.x, hitCoords.y);
-      if (!hitAnimation && !hitLabel) continue;
+      if (hitLabel) return candidate;
+      if (!hitAnimation) continue;
 
       boolean candidateInteractable = mInteractable.has(candidate);
       float candidateDst2 = sourcePosition == null
@@ -188,10 +257,6 @@ public class HoveredManager extends IteratingSystem {
         || !mSummonedPet.has(event.entityId)) return;
     setHovered(event.entityId, false);
     if (mSelectable.has(event.entityId)) mSelectable.remove(event.entityId);
-  }
-
-  private boolean isVisibleItemLabel(int entityId) {
-    return mItem.has(entityId) && isAltDown();
   }
 
   private boolean isAltDown() {

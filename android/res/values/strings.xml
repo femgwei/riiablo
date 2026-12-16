@@ -3,4 +3,8 @@
 
     <string name="app_name">Riiablo</string>
 
+    <string name="setup">Select the folder containing your 11 classic MPQ files.\nA private copy will be made. Saves stay separate.</string>
+    <string name="select_folder">Choose game folder</string>
+    <string name="copying">Copying game files… Keep this screen open.</string>
+    <string name="failed">Cannot prepare game files</string>
 </resources>

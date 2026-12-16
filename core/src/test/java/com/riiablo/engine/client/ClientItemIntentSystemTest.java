@@ -112,6 +112,36 @@ class ClientItemIntentSystemTest extends RiiabloTest {
       assertTrue(data.getItems().contains(item));
     } catch (Exception e) { throw new AssertionError(e); }
   }
+  @Test void shortcutsRejectRemoteOwnersAndRecheckStashAndItemAtExecution() {
+    CharData data = character();
+    Item item = ClientInventoryQuestReceiverTest.item(11);
+    data.getItems().addToInventory(item);
+    ClientItemIntentSystem local = owner(data).intents();
+    boolean[] open = {true};
+    assertTrue(local.quickMove(item, () -> open[0]));
+    open[0] = false;
+    local.processSystem();
+    assertEquals(StoreLoc.INVENTORY, item.storeLoc);
+    assertTrue(local.quickMove(item, () -> true));
+    item.gridX = 4;
+    local.processSystem();
+    assertEquals(StoreLoc.INVENTORY, item.storeLoc);
+    ClientItemIntentSystem remote = new NetworkedClientItemManager(
+        new ClientItemContextAdapter(context(data))).intents();
+    assertFalse(remote.quickMove(item, () -> true));
+    assertFalse(remote.organizeInventory());
+    remote.processSystem();
+    assertEquals(4, item.gridX);
+    assertTrue(local.organizeInventory());
+    assertEquals(4, item.gridX);
+    local.processSystem();
+    assertEquals(0, item.gridX);
+    assertTrue(local.quickMove(item, () -> true));
+    assertEquals(StoreLoc.INVENTORY, item.storeLoc);
+    local.processSystem();
+    assertEquals(StoreLoc.STASH, item.storeLoc);
+  }
+
   private static CharData character() { return CharData.obtain().clear().set(0, false, "Intent", Riiablo.AMAZON); }
   private static ClientGameplayContext context(CharData data) {
     ClientGameplayContext context = mock(ClientGameplayContext.class);

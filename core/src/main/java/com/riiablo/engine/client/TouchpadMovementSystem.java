@@ -23,11 +23,40 @@ public class TouchpadMovementSystem extends BaseSystem {
   private final Vector2 direction = new Vector2();
   private final Vector2 target = new Vector2();
   private boolean moving;
+  private float strength;
+  private long movementRevision;
 
   public void capture(float worldX, float worldY) {
-    if (!Float.isFinite(worldX) || !Float.isFinite(worldY)) direction.setZero();
-    else direction.set(worldX, worldY).nor();
+    capture(worldX, worldY, 1f);
   }
+
+  /** Captures a direction and preserves the raw touch-pad push for aiming. */
+  public void capture(float worldX, float worldY, float push) {
+    if (!Float.isFinite(worldX) || !Float.isFinite(worldY) || !Float.isFinite(push) || push <= 0f) {
+      direction.setZero();
+      strength = 0f;
+      return;
+    }
+    float length = (float) Math.hypot(worldX, worldY);
+    if (!Float.isFinite(length) || length <= 0f) {
+      direction.setZero();
+      strength = 0f;
+      return;
+    }
+    if (strength == 0f) ++movementRevision;
+    direction.set(worldX / length, worldY / length);
+    strength = Math.min(1f, push);
+  }
+
+  /** Returns the normalized touch-pad push captured with the current intent. */
+  public float strength() { return strength; }
+
+  long movementRevision() { return movementRevision; }
+
+  // A new follow order supersedes the single stop normally sent on release.
+  void yieldToApproach() { moving = false; }
+
+  Vector2 direction(Vector2 out) { return out.set(direction); }
 
   @Override
   protected void processSystem() {

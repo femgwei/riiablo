@@ -412,6 +412,8 @@ public class ItemGrid extends Group implements Disposable {
     void onDrop(int x, int y);
     boolean onPickup(int i);
     void onSwap(int i, int x, int y);
+    default boolean onInspect(Item item) { return false; }
+    default boolean onQuickMove(Item item) { return false; }
     default boolean onUse(Item item) { return false; }
   }
 
@@ -455,11 +457,28 @@ public class ItemGrid extends Group implements Disposable {
       setSize(entry.invwidth * boxWidth, entry.invheight * boxHeight);
       item.wrapper.setSocketGridSize(boxWidth, boxHeight);
       addListener(clickListener = new ClickListener(Input.Buttons.LEFT) {
+        private long pressedAt;
+        @Override public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+          if (!super.touchDown(event, x, y, pointer, button)) return false;
+          pressedAt = itemData.getCursor() == null ? com.badlogic.gdx.utils.TimeUtils.nanoTime() : 0;
+          return true;
+        }
+
         @Override
         public void clicked(InputEvent event, float x, float y) {
           if (!isCurrentItem()) return;
           if (item.hasFlag2(Item.ITEMFLAG2_INSTORE)) {
             if (onStoredItemClicked(item, false)) removeActor(StoredItem.this);
+            event.handle();
+            return;
+          }
+          if (itemData.getCursor() == null && gridListener != null && gridListener.onInspect(item)) {
+            event.handle();
+            return;
+          }
+          if (pressedAt != 0 && com.badlogic.gdx.utils.TimeUtils.nanoTime() - pressedAt >= 500_000_000L
+              && Gdx.app != null && Gdx.app.getType() == com.badlogic.gdx.Application.ApplicationType.Android
+              && gridListener != null && gridListener.onQuickMove(item)) {
             event.handle();
             return;
           }

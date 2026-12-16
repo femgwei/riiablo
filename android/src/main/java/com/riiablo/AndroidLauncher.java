@@ -15,6 +15,18 @@ import com.riiablo.cvar.Cvar;
 import com.riiablo.cvar.CvarStateAdapter;
 
 public class AndroidLauncher extends AndroidApplication {
+  private final AndroidDocuments documents = new AndroidDocuments(this);
+
+  @Override protected void onActivityResult(int code, int result, android.content.Intent data) {
+    super.onActivityResult(code, result, data);
+    documents.result(code, result, data);
+  }
+
+  @Override protected void onDestroy() {
+    documents.dispose();
+    super.onDestroy();
+  }
+
   @Override
   protected void onCreate (Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
@@ -25,11 +37,14 @@ public class AndroidLauncher extends AndroidApplication {
     config.useRotationVectorSensor = false;
     config.maxSimultaneousSounds   = 16;
 
-    FileHandle home = new FileHandle(getContext().getExternalFilesDir(null));
-    final Client client = new Client(home, 360);
+    FileHandle home = new FileHandle(SetupActivity.home(this));
+    FileHandle saves = new FileHandle(SetupActivity.root(this)).child("Save");
+    final Client client = new Client(home, saves, 360);
+    client.setDocuments(documents);
+    config.useImmersiveMode = true;
     initialize(client, config);
 
-    Cvars.Client.Display.StatusBar.addStateListener(new CvarStateAdapter<Boolean>() {
+    CvarStateAdapter<Boolean> status = new CvarStateAdapter<Boolean>() {
       @Override
       public void onChanged(Cvar<Boolean> cvar, Boolean from, final Boolean to) {
         getHandler().post(new Runnable() {
@@ -43,18 +58,20 @@ public class AndroidLauncher extends AndroidApplication {
           }
         });
       }
-    });
+    };
+    Cvars.Client.Display.StatusBar.addStateListener(status);
 
+    final View content = findViewById(android.R.id.content);
     final ViewTreeObserver.OnGlobalLayoutListener globalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() {
       @Override
       public void onGlobalLayout() {
         Rect visibleDisplayFrame = new Rect();
         getWindow().getDecorView().getWindowVisibleDisplayFrame(visibleDisplayFrame);
-        int height = /*content.getRootView().getHeight() -*/ Gdx.graphics.getHeight() - visibleDisplayFrame.height();
-        client.updateScreenBounds(0, height, 0, 0); // TODO: other params are unused for now
+        if (android.os.Build.VERSION.SDK_INT >= 28) fitSurface(content);
+        int height = Math.max(0, content.getHeight() - visibleDisplayFrame.height());
+        postRunnable(() -> client.updateScreenBounds(0, height, 0, 0));
       }
     };
-    final View content = getWindow().getDecorView().findViewById(android.R.id.content);
     content.getViewTreeObserver().addOnGlobalLayoutListener(globalLayoutListener);
     Gdx.app.addLifecycleListener(new LifecycleListener() {
       @Override
@@ -65,8 +82,45 @@ public class AndroidLauncher extends AndroidApplication {
 
       @Override
       public void dispose() {
-        content.getViewTreeObserver().removeOnGlobalLayoutListener(globalLayoutListener);
+        Cvars.Client.Display.StatusBar.removeStateListener(status);
+        runOnUiThread(() -> {
+          ViewTreeObserver observer = content.getViewTreeObserver();
+          if (observer.isAlive()) observer.removeOnGlobalLayoutListener(globalLayoutListener);
+        });
       }
     });
+  }
+
+  // Fit the GL surface itself so touch input, HUD and menus use the same coordinate origin.
+  @android.annotation.TargetApi(28)
+  private static void fitSurface(View content) {
+    android.view.WindowInsets insets = content.getRootWindowInsets();
+    if (insets == null) return;
+    android.view.DisplayCutout cutout = insets.getDisplayCutout();
+    int l = 0, t = 0, r = 0, b = 0;
+    if (cutout != null) {
+      l = cutout.getSafeInsetLeft();
+      t = cutout.getSafeInsetTop();
+      r = cutout.getSafeInsetRight();
+      b = cutout.getSafeInsetBottom();
+    }
+    if (android.os.Build.VERSION.SDK_INT >= 29) {
+      android.graphics.Insets gestures = insets.getMandatorySystemGestureInsets();
+      l = Math.max(l, gestures.left);
+      t = Math.max(t, gestures.top);
+      r = Math.max(r, gestures.right);
+      b = Math.max(b, gestures.bottom);
+    }
+    int[] origin = new int[2];
+    content.getLocationInWindow(origin);
+    View root = content.getRootView();
+    l = Math.max(0, l - origin[0]);
+    t = Math.max(0, t - origin[1]);
+    r = Math.max(0, r - (root.getWidth() - origin[0] - content.getWidth()));
+    b = Math.max(0, b - (root.getHeight() - origin[1] - content.getHeight()));
+    if (l + r < content.getWidth() && t + b < content.getHeight()
+        && (content.getPaddingLeft() != l || content.getPaddingTop() != t
+            || content.getPaddingRight() != r || content.getPaddingBottom() != b))
+      content.setPadding(l, t, r, b);
   }
 }

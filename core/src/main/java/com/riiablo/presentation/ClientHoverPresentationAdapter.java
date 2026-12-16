@@ -32,16 +32,21 @@ public final class ClientHoverPresentationAdapter extends BaseSystem
   }
 
   @Override public boolean containsLabel(int entityId, float screenX, float screenY) {
-    if (!mLabel.has(entityId) || mLabel.get(entityId).actor == null) return false;
-    return containsLabelPoint(mLabel.get(entityId).actor, screenX, screenY);
+    LabelManager manager = world.getSystem(LabelManager.class);
+    return manager != null && manager.containsVisibleLabel(entityId, screenX, screenY);
+  }
+
+  @Override public boolean groundNamesEnabled() {
+    LabelManager manager = world.getSystem(LabelManager.class);
+    return manager != null && manager.groundNamesEnabled();
   }
 
   static boolean containsLabelPoint(com.badlogic.gdx.scenes.scene2d.Actor actor,
       float screenX, float screenY) {
     float x = actor.getX();
     float y = actor.getY();
-    return x <= screenX && screenX <= x + actor.getWidth()
-        && y <= screenY && screenY <= y + actor.getHeight();
+    return x <= screenX && screenX < x + actor.getWidth()
+        && y <= screenY && screenY < y + actor.getHeight();
   }
 
   @Override public void setHighlighted(int entityId, boolean highlighted) {

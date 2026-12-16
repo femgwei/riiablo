@@ -1502,7 +1502,12 @@ public class RenderSystem extends BaseEntitySystem {
     }
   }
 
+  private float shadowBudget = 1f;
+
+  public void setShadowBudget(float scale) { shadowBudget = scale; }
+
   void drawShadows(PaletteIndexedBatch batch, Map.Zone zone, int tx, int ty, float px, float py, Array<Integer>[] cache) {
+    if (shadowBudget < .5f) return;
     // D2MOO submits map/unit shadows through ShadowTileDraw/CelDrawShadow,
     // which is separate from the ordinary lit tile path. Keep the authored
     // shadow alpha/silhouette and do not feed it through local light radii.
@@ -1524,6 +1529,10 @@ public class RenderSystem extends BaseEntitySystem {
       batch.draw(texture, px, py, texture.getRegionWidth(), texture.getRegionHeight());
     }
     */
+    if (shadowBudget < 1f) {
+      batch.resetBlendMode();
+      return;
+    }
     for (Array<Integer> c : cache) {
       for (int entity : c) {
 //        CofComponent cofComponent = this.cofComponent.get(entity);

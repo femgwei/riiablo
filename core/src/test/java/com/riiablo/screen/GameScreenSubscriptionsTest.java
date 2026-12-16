@@ -390,6 +390,30 @@ class GameScreenSubscriptionsTest {
     }
   }
 
+  @Test void backgroundSnapshotRunsOncePerPauseWithoutCompletingExitSave() throws Exception {
+    GameScreen screen = screen();
+    Riiablo.game = screen;
+    Riiablo.engine = screen.engine;
+    screen.mobileControls = mock(com.riiablo.screen.panel.MobileControls.class);
+    screen.characterSavedForExit = false;
+    when(screen.charData.isManaged()).thenReturn(true);
+    set(screen, "simulationAccumulator", new com.riiablo.engine.client.FixedStepAccumulator(.04f, 4));
+    set(screen, "simulationTickCoordinator", new com.riiablo.engine.SimulationTickCoordinator());
+    try (org.mockito.MockedStatic<com.riiablo.save.D2SBackups> history =
+             mockStatic(com.riiablo.save.D2SBackups.class)) {
+      screen.pause();
+      screen.pause();
+      verify(screen.mobileControls).cancelInput();
+      verify(screen.stage).cancelTouchFocus();
+      assertFalse(screen.mobilePlaying());
+      assertFalse(screen.characterSavedForExit);
+      history.verify(() -> com.riiablo.save.D2SBackups.checkpoint(Riiablo.saves, screen.charData));
+      screen.resume();
+      screen.pause();
+      history.verify(() -> com.riiablo.save.D2SBackups.checkpoint(Riiablo.saves, screen.charData), times(2));
+    }
+  }
+
   private GameScreen screen() throws Exception {
     // Bypass the asset-heavy constructor only; invoke the real production methods below.
     GameScreen screen = mock(GameScreen.class, CALLS_REAL_METHODS);
@@ -467,5 +491,29 @@ class GameScreenSubscriptionsTest {
     return new MappedKey[] {Keys.Esc, Keys.Help, Keys.Enter, Keys.Run, Keys.Inventory,
         Keys.Character, Keys.Hireling, Keys.Spells, Keys.Quests, Keys.SwapWeapons,
         Keys.Stash, Keys.Vendor, Keys.Belt1, Keys.Belt2, Keys.Belt3, Keys.Belt4};
+  }
+
+  @Test void periodicSnapshotsAreLocalAndNeverReplaceExitSave() throws Exception {
+    GameScreen screen = screen();
+    Riiablo.game = screen;
+    Riiablo.engine = screen.engine;
+    screen.mobileControls = mock(com.riiablo.screen.panel.MobileControls.class);
+    screen.characterSavedForExit = false;
+    when(screen.charData.isManaged()).thenReturn(true);
+    try (org.mockito.MockedStatic<com.riiablo.save.D2SBackups> history =
+             mockStatic(com.riiablo.save.D2SBackups.class)) {
+      screen.tickCheckpoint(Float.NaN);
+      screen.tickCheckpoint(.1f);
+      screen.tickCheckpoint(59);
+      history.verify(() -> com.riiablo.save.D2SBackups.checkpoint(Riiablo.saves, screen.charData));
+      screen.tickCheckpoint(1);
+      assertFalse(screen.characterSavedForExit);
+      screen.characterSavedForExit = true;
+      screen.tickCheckpoint(61);
+      screen.characterSavedForExit = false;
+      Riiablo.game = null;
+      screen.tickCheckpoint(61);
+      history.verify(() -> com.riiablo.save.D2SBackups.checkpoint(Riiablo.saves, screen.charData), times(2));
+    }
   }
 }

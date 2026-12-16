@@ -1,5 +1,14 @@
 apply plugin: 'com.android.application'
 
+// Only ship application assets. Local caches may contain data generated from a user's MPQs.
+def appAssets = tasks.register('stageAppAssets', Sync) {
+  from rootProject.file('assets')
+  include '*.fnt', '*.png', '(listfile)*', 'sound_file_names.txt', 'd2_cof_keys.txt'
+  include 'lang/*.properties', 'data/*.txt', 'textures/*.png', 'shaders/*.vert', 'shaders/*.frag'
+  include 'profiler/uiskin.*'
+  into "$buildDir/appAssets"
+}
+
 android {
   compileSdkVersion 30
   sourceSets {
@@ -9,11 +18,27 @@ android {
       aidl.srcDirs = ['src/main/java']
       renderscript.srcDirs = ['src/main/java']
       res.srcDirs = ['res']
-      assets.srcDirs = [rootProject.file('assets').path]
+      assets.srcDirs = ["$buildDir/appAssets"]
       jniLibs.srcDirs = ['libs']
     }
   }
   packagingOptions {
+    // core also publishes its resource directory as Java resources.
+    exclude 'cache/**'
+    exclude '(listfile)*'
+    exclude 'sound_file_names.txt'
+    exclude 'd2_cof_keys.txt'
+    exclude 'data/*.txt'
+    exclude 'lang/Client*.properties'
+    exclude 'shaders/*'
+    exclude 'profiler/uiskin.*'
+    exclude 'textures/*.png'
+    exclude '*.fnt'
+    exclude '*.png'
+    exclude 'META-INF/native/*.jnilib'
+    exclude '**/*.mpq'
+    exclude '**/*.d2s'
+    exclude 'ds1edit.dt1'
     exclude 'META-INF/robovm/ios/robovm.xml'
   }
   defaultConfig {
@@ -31,6 +56,7 @@ android {
     }
   }
   compileOptions {
+    coreLibraryDesugaringEnabled true
     sourceCompatibility JavaVersion.VERSION_1_8
     targetCompatibility JavaVersion.VERSION_1_8
   }
@@ -38,9 +64,11 @@ android {
   }
 }
 
+preBuild.dependsOn appAssets
 configurations { natives }
 
 dependencies {
+  coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:1.1.5'
   implementation project(":core")
   implementation "com.badlogicgames.gdx:gdx-backend-android:$gdxVersion"
   natives "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-armeabi-v7a"
@@ -109,5 +137,5 @@ task run(type: Exec) {
   }
 
   def adb = path + "/platform-tools/adb"
-  commandLine "$adb", 'shell', 'am', 'start', '-n', 'com.riiablo/com.riiablo.AndroidLauncher'
+  commandLine "$adb", 'shell', 'am', 'start', '-n', 'com.riiablo/com.riiablo.SetupActivity'
 }

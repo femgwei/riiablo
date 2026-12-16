@@ -147,8 +147,9 @@ public final class ClientSimulationAssembly {
         .with(new ClientHoverPresentationAdapter())
         .with(new HoveredManager())
         ;
+    // Both inputs share skill validation and dispatch. Only desktop polls mouse buttons.
+    builder.with(new CursorMovementSystem(desktopInput));
     if (desktopInput) {
-      builder.with(new CursorMovementSystem());
       builder.with(new KeyboardMovementSystem()); // 键盘方向键移动支持
     }
     builder.with(new TouchpadMovementSystem());

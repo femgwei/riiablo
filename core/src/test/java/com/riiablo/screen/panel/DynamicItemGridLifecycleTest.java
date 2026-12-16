@@ -77,9 +77,45 @@ class DynamicItemGridLifecycleTest {
     ItemGrid grid = grid(); Item item = item(1); ItemGrid.StoredItem old = grid.addItem(item); Array<ClickListener> saved = clicks(old);
     grid.syncItems(null); grid.syncItems(Array.with(item)); ItemGrid.StoredItem current = (ItemGrid.StoredItem) grid.getChild(0);
     assertNotSame(old, current); retired(old, saved); assertSame(item, ItemGrid.targetItem(current));
-    when(items.indexOf(item)).thenReturn(7); when(listener.onPickup(7)).thenReturn(true);
+    when(items.indexOf(item)).thenReturn(7); when(listener.onPickup(7)).thenAnswer(call -> {
+      when(items.getCursor()).thenReturn(item);
+      return true;
+    });
     InputEvent event = new InputEvent(); current.clickListener.clicked(event, 0, 0);
     verify(listener).onPickup(7); assertTrue(event.isHandled()); assertNull(current.getParent());
+  }
+
+  @Test void androidHoldRoutesToQuickMoveWithoutPickingUpAgain() throws Exception {
+    when(Gdx.app.getType()).thenReturn(Application.ApplicationType.Android);
+    ItemGrid grid = grid();
+    Item item = item(1);
+    ItemGrid.StoredItem current = grid.addItem(item);
+    when(listener.onQuickMove(item)).thenReturn(true);
+    InputEvent event = new InputEvent();
+    assertTrue(current.clickListener.touchDown(event, 8, 8, 0, 0));
+    Field pressed = current.clickListener.getClass().getDeclaredField("pressedAt");
+    pressed.setAccessible(true);
+    pressed.setLong(current.clickListener, com.badlogic.gdx.utils.TimeUtils.nanoTime() - 600_000_000L);
+    current.clickListener.clicked(event, 8, 8);
+    verify(listener).onQuickMove(item);
+    verify(listener, never()).onPickup(anyInt());
+    assertTrue(event.isHandled());
+    assertSame(grid, current.getParent());
+  }
+
+  @Test void queuedPickupKeepsViewUntilOwnershipChanges() {
+    ItemGrid grid = grid();
+    Item item = item(1);
+    ItemGrid.StoredItem current = grid.addItem(item);
+    when(items.indexOf(item)).thenReturn(7);
+    when(listener.onPickup(7)).thenReturn(true);
+    InputEvent event = new InputEvent();
+    current.clickListener.clicked(event, 0, 0);
+    verify(listener).onPickup(7);
+    assertTrue(event.isHandled());
+    assertSame(grid, current.getParent());
+    grid.syncItems(null);
+    assertNull(current.getParent());
   }
 
   @Test void retainedItemsKeepTheirActorAndUpdateCoordinatesWithoutRebuild() {

@@ -95,8 +95,11 @@ public class StatListWriter {
     if (signed) {
       if (width <= 32) bits.write32(value, width);
       else bits.write64(value, width);
+    } else {
+      // The reader stores unsigned 32-bit stats (including level 99 XP) in an int.
+      // Widen the bit pattern without sign extension, retaining narrower field checks.
+      bits.write63u(Integer.toUnsignedLong(value), width);
     }
-    else bits.write63u(value, width);
   }
 
   private static int highestList(int flags) {

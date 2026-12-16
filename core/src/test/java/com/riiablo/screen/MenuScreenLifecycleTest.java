@@ -413,11 +413,20 @@ class MenuScreenLifecycleTest {
   }
 
   @ParameterizedTest @ValueSource(ints = {1, 2, 3})
-  void characterSelectionMalformedSecondSaveRollsBackAlreadyBuiltList(int variant) throws Exception {
+  void characterSelectionSkipsMalformedSavesAndReleasesGoodPreviews(int variant) throws Exception {
     FileHandle broken = headerFile("ZBroken");
     when(broken.readBytes()).thenReturn(new byte[2]);
     prepareCharacters(headerFile("First"), broken);
-    assertThrows(RuntimeException.class, () -> selection(variant));
+    Screen screen = selection(variant);
+    Array<CharacterSelectButton> characters = field(screen, "characters");
+    assertEquals(1, characters.size);
+    assertEquals("First", characters.first().getD2S().name());
+    when(Riiablo.saves.list(D2S.EXT)).thenReturn(new FileHandle[] {broken});
+    refresh(screen);
+    assertTrue(characters.isEmpty());
+    assertTrue(((com.badlogic.gdx.scenes.scene2d.ui.Button) field(screen, "btnOK")).isDisabled());
+    verify(broken, never()).delete();
+    screen.dispose();
     assertEquals(0, owner.getLoadedAssets());
     verify(stages.constructed().get(0)).dispose();
     assertTrue(input.getProcessors().isEmpty());
@@ -433,6 +442,132 @@ class MenuScreenLifecycleTest {
     assertSame(failure, assertThrows(AssertionError.class, screen::dispose));
     assertEquals(0, owner.getLoadedAssets());
     assertTrue(input.getProcessors().isEmpty());
+    screen.dispose();
+  }
+
+  @ParameterizedTest @ValueSource(ints = {1, 2, 3})
+  void selectionPagesOnlyReadVisibleFilesAndRejectInvalidBodyBeforeSwitch(int variant) throws Exception {
+    FileHandle[] saves = new FileHandle[50];
+    for (int i = 0; i < saves.length; ++i) saves[i] = headerFile("Hero" + (100 + i));
+    when(saves[0].readBytes()).thenReturn(new byte[2]);
+    prepareCharacters(saves);
+    Screen screen = selection(variant);
+    screen.show();
+    Array<CharacterSelectButton> characters = field(screen, "characters");
+    assertEquals(7, characters.size);
+    verify(saves[8], never()).readBytes();
+    CharacterSavePages pages = field(screen, "pages");
+    assertNull(pages.readSelected(characters.first()));
+    verifyNoInteractions(Riiablo.client);
+    CharacterSelectButton old = characters.first();
+    com.badlogic.gdx.scenes.scene2d.Actor next = field(pages, "next");
+    com.badlogic.gdx.scenes.scene2d.utils.ClickListener click =
+        (com.badlogic.gdx.scenes.scene2d.utils.ClickListener) next.getListeners().first();
+    click.clicked(null, 0, 0);
+    assertNull(field(old, "character"));
+    assertEquals(8, characters.size);
+    assertEquals("Hero108", characters.first().getD2S().name());
+    screen.hide();
+    click.clicked(null, 0, 0);
+    verify(saves[16], never()).readBytes();
+    screen.dispose();
+    assertEquals(0, owner.getLoadedAssets());
+  }
+
+  @ParameterizedTest @ValueSource(ints = {1, 2, 3})
+  void backupBrowserWorksEvenWithoutLiveCharacters(int variant,
+      @org.junit.jupiter.api.io.TempDir java.nio.file.Path directory) throws Exception {
+    prepareCharacters();
+    Riiablo.saves = new FileHandle(directory.toFile());
+    Screen screen = selection(variant);
+    CharacterSavePages pages = field(screen, "pages");
+    CharacterBackupDialog dialog = field(pages, "backups");
+    screen.show();
+    dialog.open();
+    assertTrue(dialog.isVisible());
+    assertFalse(((com.badlogic.gdx.scenes.scene2d.Actor) field(dialog, "restore")).isVisible());
+    dialog.close();
+    Riiablo.saves.child(".riiablo-backups/Bad.1700000000000.bak").writeBytes(new byte[] {1}, false);
+    dialog.open();
+    assertFalse(((com.badlogic.gdx.scenes.scene2d.Actor) field(dialog, "restore")).isVisible());
+    refresh(screen);
+    assertFalse(dialog.isVisible());
+    screen.hide();
+    dialog.open();
+    assertFalse(dialog.isVisible());
+    screen.dispose();
+    assertEquals(0, owner.getLoadedAssets());
+  }
+
+  @ParameterizedTest @ValueSource(ints = {1, 2, 3})
+  void restoringRequiresConfirmationAndSelectsTheCopy(int variant,
+      @org.junit.jupiter.api.io.TempDir java.nio.file.Path directory) throws Exception {
+    prepareCharacters();
+    Riiablo.saves = new FileHandle(directory.toFile());
+    FileHandle backup = Riiablo.saves.child(".riiablo-backups/First.1700000000000.bak");
+    byte[] bytes = com.riiablo.save.D2SWriter.INSTANCE.writeD2S(
+        D2SReader.INSTANCE.readD2S(headerFile("First")));
+    backup.writeBytes(bytes, false);
+    FileHandle original = Riiablo.saves.child("First.d2s");
+    original.writeBytes(new byte[] {1}, false);
+    Screen screen = selection(variant);
+    screen.show();
+    CharacterSavePages pages = field(screen, "pages");
+    CharacterBackupDialog dialog = field(pages, "backups");
+    dialog.open();
+    com.badlogic.gdx.scenes.scene2d.Actor restore = field(dialog, "restore");
+    assertTrue(restore.isVisible());
+    com.badlogic.gdx.scenes.scene2d.utils.ClickListener click =
+        (com.badlogic.gdx.scenes.scene2d.utils.ClickListener) restore.getListeners().first();
+    click.clicked(null, 0, 0);
+    assertEquals(1, Riiablo.saves.list(D2S.EXT).length);
+    screen.hide();
+    screen.show();
+    assertFalse(dialog.isVisible());
+    dialog.open();
+    click.clicked(null, 0, 0);
+    assertEquals(1, Riiablo.saves.list(D2S.EXT).length);
+    click.clicked(null, 0, 0);
+    assertFalse(dialog.isVisible());
+    assertEquals(2, Riiablo.saves.list(D2S.EXT).length);
+    CharacterSelectButton selected = field(screen, "selected");
+    assertEquals("FirstR1", selected.getD2S().name());
+    assertEquals(1, original.readBytes().length);
+    assertEquals(bytes.length, backup.readBytes().length);
+    screen.dispose();
+    assertEquals(0, owner.getLoadedAssets());
+  }
+
+  @Test void managerExportsBacksUpAndImportsACopy(@org.junit.jupiter.api.io.TempDir
+      java.nio.file.Path root) throws Exception {
+    prepareCharacters();
+    Riiablo.saves = new FileHandle(root.toFile());
+    byte[] bytes = com.riiablo.save.D2SWriter.INSTANCE.writeD2S(
+        D2SReader.INSTANCE.readD2S(headerFile("First")));
+    Riiablo.saves.child("First.d2s").writeBytes(bytes, false);
+    Screen screen = selection(1);
+    screen.show();
+    CharacterSavePages pages = field(screen, "pages");
+    CharacterBackupDialog dialog = field(pages, "backups");
+    dialog.open();
+    dialog.browse(com.riiablo.save.D2SBackups.Source.LIVE);
+    for (String name : new String[] {"restore", "export"}) {
+      com.badlogic.gdx.scenes.scene2d.Actor action = field(dialog, name);
+      assertTrue(action.isVisible());
+      ((com.badlogic.gdx.scenes.scene2d.utils.ClickListener) action.getListeners().first()).clicked(null, 0, 0);
+    }
+    assertEquals(1, com.riiablo.save.D2SBackups.list(Riiablo.saves).length);
+    FileHandle exported = Riiablo.saves.child("Exports").list()[0];
+    Riiablo.saves.child("Imports/First.d2s").writeBytes(exported.readBytes(), false);
+    dialog.browse(com.riiablo.save.D2SBackups.Source.IMPORT);
+    com.badlogic.gdx.scenes.scene2d.Actor restore = field(dialog, "restore");
+    com.badlogic.gdx.scenes.scene2d.utils.ClickListener click =
+        (com.badlogic.gdx.scenes.scene2d.utils.ClickListener) restore.getListeners().first();
+    click.clicked(null, 0, 0);
+    assertFalse(Riiablo.saves.child("FirstR1.d2s").exists());
+    click.clicked(null, 0, 0);
+    assertTrue(Riiablo.saves.child("FirstR1.d2s").exists());
+    assertFalse(dialog.isVisible());
     screen.dispose();
   }
 
@@ -882,5 +1017,63 @@ class MenuScreenLifecycleTest {
     Field field = type.getDeclaredField(name);
     field.setAccessible(true);
     field.set(target, value);
+  }
+
+  @Test void systemPickerIgnoresStaleAndCancelledRepliesAndPreviewsWithoutOverwriting(
+      @org.junit.jupiter.api.io.TempDir java.nio.file.Path root) throws Exception {
+    prepareCharacters();
+    Riiablo.saves = new FileHandle(root.toFile());
+    byte[] bytes = com.riiablo.save.D2SWriter.INSTANCE.writeD2S(
+        D2SReader.INSTANCE.readD2S(headerFile("First")));
+    when(Gdx.app.getType()).thenReturn(Application.ApplicationType.Android);
+    com.riiablo.Documents documents = mock(com.riiablo.Documents.class);
+    when(Riiablo.client.documents()).thenReturn(documents);
+    java.util.List<java.util.function.Consumer<byte[]>> replies = new java.util.ArrayList<>();
+    doAnswer(call -> { replies.add(call.getArgument(1)); return null; })
+        .when(documents).open(anyInt(), any());
+    Screen screen = selection(1);
+    screen.show();
+    CharacterSavePages pages = field(screen, "pages");
+    CharacterBackupDialog dialog = field(pages, "backups");
+    dialog.open();
+    com.badlogic.gdx.scenes.scene2d.Actor picker = field(dialog, "picker");
+    com.badlogic.gdx.scenes.scene2d.utils.ClickListener click =
+        (com.badlogic.gdx.scenes.scene2d.utils.ClickListener) picker.getListeners().first();
+    click.clicked(null, 0, 0);
+    screen.hide();
+    screen.show();
+    dialog.open();
+    replies.get(0).accept(bytes);
+    click.clicked(null, 0, 0);
+    replies.get(1).accept(null);
+    assertFalse(Riiablo.saves.child("Imports").exists());
+    click.clicked(null, 0, 0);
+    replies.get(2).accept(bytes);
+    assertEquals(1, Riiablo.saves.child("Imports").list().length);
+    assertEquals(0, Riiablo.saves.list(D2S.EXT).length);
+    assertTrue(((com.badlogic.gdx.scenes.scene2d.Actor) field(dialog, "restore")).isVisible());
+    screen.dispose();
+  }
+
+  @Test void interruptedSessionPromptsAfterShowAndRetainsCheckpoint(
+      @org.junit.jupiter.api.io.TempDir java.nio.file.Path root) throws Exception {
+    prepareCharacters();
+    Riiablo.saves = new FileHandle(root.toFile());
+    FileHandle pending = Riiablo.saves.child(".riiablo-resume/First.pending");
+    FileHandle checkpoint = Riiablo.saves.child(".riiablo-resume/First.d2s");
+    checkpoint.writeBytes(com.riiablo.save.D2SWriter.INSTANCE.writeD2S(
+        D2SReader.INSTANCE.readD2S(headerFile("First"))), false);
+    pending.writeBytes(new byte[] {1}, false);
+    Screen screen = selection(1);
+    CharacterSavePages pages = field(screen, "pages");
+    CharacterBackupDialog dialog = field(pages, "backups");
+    screen.show();
+    dialog.act(.1f);
+    assertTrue(dialog.isVisible());
+    assertEquals("First", (String) field(dialog, "recovery"));
+    screen.hide();
+    assertTrue(pending.exists());
+    assertTrue(checkpoint.exists());
+    screen.dispose();
   }
 }

@@ -101,6 +101,14 @@ public final class WeatherRenderSystem extends BaseSystem {
   private WeatherCycles weatherCycles;
   private ControlMode controlMode = ControlMode.AUTO;
   private Audio.Instance rainAmbience;
+  private float particleScale = 1f;
+
+  /** Rendering budget only. Preserve weather cycles, particle simulation and audio. */
+  public void setParticleScale(float value) {
+    particleScale = Float.isFinite(value) ? MathUtils.clamp(value, .25f, 1f) : 1f;
+  }
+
+  int visibleParticles(int count) { return MathUtils.ceil(count * particleScale); }
 
   @Override
   protected void processSystem() {
@@ -200,7 +208,7 @@ public final class WeatherRenderSystem extends BaseSystem {
 
   private void drawRain(float intensity) {
     float alpha = particles.alpha();
-    int activeParticles = activeRainParticles(intensity);
+    int activeParticles = visibleParticles(activeRainParticles(intensity));
     for (int i = 0; i < activeParticles; i++) {
       float x = MathUtils.lerp(particles.previousX[i], particles.x[i], alpha);
       float y = MathUtils.lerp(particles.previousY[i], particles.y[i], alpha);
@@ -233,7 +241,7 @@ public final class WeatherRenderSystem extends BaseSystem {
 
   private void drawSnow(float intensity) {
     float alpha = particles.alpha();
-    int activeParticles = activeParticles(intensity);
+    int activeParticles = visibleParticles(activeParticles(intensity));
     for (int i = 0; i < activeParticles; i++) {
       float x = MathUtils.lerp(particles.previousX[i], particles.x[i], alpha);
       float y = MathUtils.lerp(particles.previousY[i], particles.y[i], alpha);
